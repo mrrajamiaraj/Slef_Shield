@@ -223,7 +223,7 @@ export default function ActionsPage() {
             onKeyDown={(e) => onTabKey(e, i)}
             className={cn(
               "-mb-px flex shrink-0 items-center gap-2 border-b-2 pb-3 body-sm",
-              tab === t.id ? "border-primary body-sm-strong text-ink" : "border-transparent text-ink-muted hover:text-ink",
+              tab === t.id ? "border-zone-accent body-sm-strong text-ink" : "border-transparent text-ink-muted hover:text-ink",
             )}
           >
             {t.label}
@@ -235,7 +235,7 @@ export default function ActionsPage() {
       <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`} className="flex flex-col gap-6">
         {tab === "pending" && (
           <>
-            <p className="board-label text-primary">
+            <p className="board-label text-zone-deep">
               Now boarding · {pendingCount ? `1 of ${pendingCount}` : "0"} awaiting you
             </p>
             {transfer === "pending" || transfer === "executing" ? (

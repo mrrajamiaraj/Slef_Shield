@@ -38,9 +38,9 @@ export default function RecoveryPage() {
     <>
       <section
         aria-label="Recovery mode"
-        className="-mt-2 flex flex-col gap-4 rounded-xl bg-primary-pressed px-5 py-4 text-on-primary sm:flex-row sm:items-center"
+        className="-mt-2 flex flex-col gap-4 rounded-xl bg-zone-deep px-5 py-4 text-on-primary sm:flex-row sm:items-center"
       >
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-pill bg-primary max-sm:hidden">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-pill bg-zone-accent max-sm:hidden">
           <Icon name="heart" size={20} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -62,9 +62,9 @@ export default function RecoveryPage() {
 
       <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-[minmax(0,1fr)_350px]">
         <div className="flex min-w-0 flex-col gap-6">
-          <section aria-labelledby="step-h" className="flex flex-col gap-5 rounded-xl border border-primary-line bg-surface p-5 sm:p-7">
+          <section aria-labelledby="step-h" className="flex flex-col gap-5 rounded-xl border border-zone-accent bg-surface p-5 sm:p-7">
             <div className="flex items-center gap-3">
-              <p className="flex-1 overline text-primary">
+              <p className="flex-1 overline text-zone-deep">
                 Next 72 hours · Step {Math.min(step + 1, total)} of {total}
               </p>
               <ol className="flex items-center gap-1.5" aria-label={`Step ${Math.min(step + 1, total)} of ${total}`}>
@@ -74,7 +74,7 @@ export default function RecoveryPage() {
                     aria-current={i === step ? "step" : undefined}
                     className={cn(
                       "h-1.5 rounded-pill",
-                      i === step ? "w-5 bg-primary" : i < step ? "w-1.5 bg-primary" : "w-1.5 bg-primary-line",
+                      i === step ? "w-5 bg-zone-accent" : i < step ? "w-1.5 bg-zone-accent" : "w-1.5 bg-zone-accent opacity-30",
                     )}
                   >
                     <span className="sr-only">

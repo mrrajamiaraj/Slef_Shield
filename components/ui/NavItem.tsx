@@ -1,8 +1,14 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
+import type { Terminal } from "@/lib/terminals";
+import GateChip from "./GateChip";
 import Icon, { type IconName } from "./Icon";
 
-/** Sidebar destination. Default and Active; optional count badge; collapses to icon-only in the rail. */
+/**
+ * Sidebar destination. Default and Active; optional count badge; collapses to icon-only in the rail.
+ * With `terminal`, the item carries its own data-terminal and gate chip (outline, filled when active),
+ * and the active item gets a 3 px zone-accent bar on the left. In the rail the chip stands in for the icon.
+ */
 export default function NavItem({
   href,
   onClick,
@@ -10,6 +16,7 @@ export default function NavItem({
   label,
   active = false,
   count,
+  terminal,
   className,
 }: {
   href?: string;
@@ -18,6 +25,7 @@ export default function NavItem({
   label: string;
   active?: boolean;
   count?: number;
+  terminal?: Terminal;
   className?: string;
 }) {
   const classes = cn(
@@ -26,11 +34,13 @@ export default function NavItem({
     active
       ? "border border-rule bg-surface body-sm-strong text-ink shadow-level-1"
       : "body-sm text-ink-soft hover:bg-primary-wash",
+    terminal && active && "before:absolute before:-left-px before:inset-y-1.5 before:w-[3px] before:rounded-r-sm before:bg-zone-accent",
     className,
   );
   const inner = (
     <>
-      <Icon name={icon} size={20} className="shrink-0" />
+      {terminal && <GateChip gate={terminal.gate} variant={active ? "filled" : "outline"} />}
+      <Icon name={icon} size={20} className={cn("shrink-0", terminal && "max-xl:hidden")} />
       <span className="min-w-0 flex-1 truncate max-xl:sr-only">{label}</span>
       {count !== undefined && (
         <span
@@ -47,13 +57,13 @@ export default function NavItem({
   );
   if (href) {
     return (
-      <Link href={href} aria-current={active ? "page" : undefined} className={classes} title={label}>
+      <Link href={href} data-terminal={terminal?.id} aria-current={active ? "page" : undefined} className={classes} title={label}>
         {inner}
       </Link>
     );
   }
   return (
-    <button type="button" onClick={onClick} className={classes} title={label}>
+    <button type="button" data-terminal={terminal?.id} onClick={onClick} className={classes} title={label}>
       {inner}
     </button>
   );

@@ -280,7 +280,7 @@ export default function OnboardingPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-bg lg:flex-row">
-      <aside className="flex shrink-0 flex-col gap-6 bg-primary-pressed px-6 py-8 text-on-primary lg:sticky lg:top-0 lg:h-screen lg:w-[420px] lg:gap-8 lg:px-12 lg:py-14">
+      <aside className="flex shrink-0 flex-col gap-6 bg-primary-pressed px-6 py-8 text-on-primary lg:sticky lg:top-[var(--preview-bar)] lg:h-[calc(100vh_-_var(--preview-bar))] lg:w-[420px] lg:gap-8 lg:px-12 lg:py-14">
         <div className="flex items-center gap-2.5">
           <span className="flex size-8 items-center justify-center rounded-md bg-surface text-primary">
             <Icon name="shield-check" size={20} />

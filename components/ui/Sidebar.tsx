@@ -6,6 +6,7 @@ import { useAssistant } from "@/components/assistant/AssistantContext";
 import { cn } from "@/lib/cn";
 import { student } from "@/lib/mock-data";
 import { primaryNav } from "@/lib/nav";
+import { terminal } from "@/lib/terminals";
 import Icon from "./Icon";
 import Logo from "./Logo";
 import NavItem from "./NavItem";
@@ -23,7 +24,7 @@ export default function Sidebar({ className }: { className?: string }) {
     <aside
       aria-label="Main navigation"
       className={cn(
-        "sticky top-0 hidden h-screen shrink-0 flex-col gap-1 overflow-y-auto border-r border-rule bg-surface-alt px-3 py-6 md:flex md:w-[72px] xl:w-[248px] xl:px-4",
+        "sticky top-[var(--preview-bar)] hidden h-[calc(100vh_-_var(--preview-bar))] shrink-0 flex-col gap-1 overflow-y-auto border-r border-rule bg-surface-alt px-3 py-6 md:flex md:w-[72px] xl:w-[248px] xl:px-4",
         className,
       )}
     >
@@ -34,9 +35,9 @@ export default function Sidebar({ className }: { className?: string }) {
 
       <nav className="flex flex-col gap-1" aria-label="Primary">
         {primaryNav.map((item) => (
-          <NavItem key={item.href} {...item} active={isActive(item.href)} />
+          <NavItem key={item.href} {...item} terminal={terminal(item.terminal)} active={isActive(item.href)} />
         ))}
-        <NavItem icon="assistant" label="Assistant" onClick={openAssistant} />
+        <NavItem icon="assistant" label="Assistant" terminal={terminal("assistant")} onClick={openAssistant} />
       </nav>
 
       <div className="flex-1" />
@@ -62,7 +63,7 @@ export default function Sidebar({ className }: { className?: string }) {
       </Link>
 
       <div className="h-3" />
-      <NavItem href="/settings" icon="settings" label="Settings" active={isActive("/settings")} />
+      <NavItem href="/settings" icon="settings" label="Settings" terminal={terminal("settings")} active={isActive("/settings")} />
       <div className="h-4" />
 
       <div className="flex items-center gap-2.5 border-t border-rule pt-4 max-xl:justify-center xl:pl-2">

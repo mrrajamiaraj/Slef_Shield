@@ -13,7 +13,17 @@ const tokens = [
   "board-bg", "board-flap", "board-seam", "board-ink", "board-muted", "board-amber", "board-go", "board-stop", "board-glow",
 ] as const;
 
-const colors = Object.fromEntries(tokens.map((t) => [t, `var(--${t})`]));
+const colors = {
+  ...Object.fromEntries(tokens.map((t) => [t, `var(--${t})`])),
+  // Terminal colours: set per section by [data-terminal] (see lib/terminals.ts).
+  zone: {
+    accent: "var(--zone-accent)",
+    deep: "var(--zone-deep)",
+    soft: "var(--zone-soft)",
+    "chip-bg": "var(--zone-chip-bg)",
+    "chip-text": "var(--zone-chip-text)",
+  },
+};
 
 const serif = "var(--font-serif), Georgia, serif";
 const sans = "var(--font-sans), system-ui, sans-serif";

@@ -5,10 +5,14 @@ import Button from "@/components/ui/Button";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import SimulatedBadge from "@/components/ui/SimulatedBadge";
 import StatusPill from "@/components/ui/StatusPill";
+import TerminalBadge from "@/components/ui/TerminalBadge";
+import TerminalBand from "@/components/ui/TerminalBand";
+import TerminalWash from "@/components/ui/TerminalWash";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 import { recovery, scenarios } from "@/lib/mock-data";
+import { terminal } from "@/lib/terminals";
 
 const card = "rounded-xl border border-rule bg-surface";
 
@@ -45,8 +49,8 @@ export default function AdminPage() {
   const [loaded, setLoaded] = useState(personas[0].name);
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg md:flex-row">
-      <aside className="flex shrink-0 flex-col gap-2 bg-ink px-4 py-5 text-bg md:sticky md:top-0 md:h-screen md:w-[248px]">
+    <div data-terminal="settings" className="flex min-h-screen flex-col bg-bg md:flex-row">
+      <aside className="flex shrink-0 flex-col gap-2 bg-ink px-4 py-5 text-bg md:sticky md:top-[var(--preview-bar)] md:h-[calc(100vh_-_var(--preview-bar))] md:w-[248px]">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-2.5 rounded-md bg-primary-pressed px-3.5 py-2.5 text-on-primary">
             <span className="flex size-8 items-center justify-center rounded-md bg-surface text-primary">
@@ -86,9 +90,12 @@ export default function AdminPage() {
         </p>
       </aside>
 
-      <main id="main" className="flex min-w-0 flex-1 flex-col gap-6 px-4 py-8 sm:px-10">
+      <main id="main" className="relative isolate flex min-w-0 flex-1 flex-col gap-6 px-4 py-8 sm:px-10">
+        <TerminalBand className="absolute inset-x-0 top-0" />
+        <TerminalWash />
         <div id="rules" className="flex scroll-mt-6 flex-wrap items-start gap-4">
           <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <TerminalBadge terminal={terminal("settings")} className="mb-1" />
             <h1 className="heading-2 text-ink">Country rules</h1>
             <p className="body-sm text-ink-muted">Work-hour limits by host country and visa · versioned configuration, never hard-coded (NFR-MNT-03)</p>
           </div>

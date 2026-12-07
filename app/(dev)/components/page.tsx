@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import ActionCard from "@/components/ui/ActionCard";
 import BlockedNotice from "@/components/ui/BlockedNotice";
 import BoardingPass from "@/components/ui/BoardingPass";
@@ -8,6 +8,7 @@ import Button from "@/components/ui/Button";
 import CardHeader from "@/components/ui/CardHeader";
 import ChatMessage from "@/components/ui/ChatMessage";
 import DepartureRow from "@/components/ui/DepartureRow";
+import GateChip from "@/components/ui/GateChip";
 import Icon, { icons, type IconName } from "@/components/ui/Icon";
 import InputField from "@/components/ui/InputField";
 import Logo from "@/components/ui/Logo";
@@ -24,6 +25,8 @@ import SimulatedBadge from "@/components/ui/SimulatedBadge";
 import SplitFlap from "@/components/ui/SplitFlap";
 import StatTile from "@/components/ui/StatTile";
 import StatusPill from "@/components/ui/StatusPill";
+import TerminalBadge from "@/components/ui/TerminalBadge";
+import TerminalBand from "@/components/ui/TerminalBand";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import TierBadge from "@/components/ui/TierBadge";
 import Ticker, { TickerCompact } from "@/components/ui/Ticker";
@@ -33,6 +36,7 @@ import { useToast } from "@/components/ui/Toast";
 import {
   accounts, approvalLimitCad, departures, fx, pendingTransfer, runway, runwayTrend, runwayWarning, student, tickerItems,
 } from "@/lib/mock-data";
+import { terminalPalette, terminals } from "@/lib/terminals";
 import { transferPassProps } from "@/lib/transfer-pass";
 
 function Section({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
@@ -44,6 +48,61 @@ function Section({ title, note, children }: { title: string; note?: string; chil
       </div>
       {children}
     </section>
+  );
+}
+
+/**
+ * The light panel must stay light when the page itself is dark, so its tokens are set inline
+ * (values from app/globals.css :root). The dark panel just uses data-theme="dark".
+ */
+const lightPanel = {
+  "--bg": "#fffaf6",
+  "--surface": "#ffffff",
+  "--ink": "#2a1e1a",
+  "--ink-muted": "#6b5b55",
+  "--rule": "#f3e2d8",
+  colorScheme: "light",
+} as CSSProperties;
+
+function TerminalsPanel({ mode }: { mode: "light" | "dark" }) {
+  return (
+    <div
+      data-theme={mode === "dark" ? "dark" : undefined}
+      style={mode === "light" ? lightPanel : undefined}
+      className="flex flex-col gap-3 rounded-xl border border-rule bg-bg p-4 text-ink"
+    >
+      <p className="overline text-ink-muted">{mode === "light" ? "Light" : "Dark"}</p>
+      <ul className="flex flex-col gap-2">
+        {terminals.map((t) => {
+          const c = terminalPalette[t.id][mode];
+          const vars =
+            mode === "light"
+              ? ({ "--zone-accent": c.accent, "--zone-deep": c.deep, "--zone-soft": c.soft, "--zone-chip-bg": c.deep, "--zone-chip-text": "#FFFFFF" } as CSSProperties)
+              : undefined;
+          return (
+            <li key={t.id} data-terminal={t.id} style={vars} className="flex flex-col gap-2 rounded-lg border border-rule bg-surface p-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <GateChip gate={t.gate} />
+                <GateChip gate={t.gate} variant="outline" />
+                <TerminalBadge terminal={t} scoped={false} className="ml-1" />
+                <span className="flex-1" />
+                <span className="caption-strong text-ink">{t.feeling}</span>
+              </div>
+              <TerminalBand className="rounded-pill" />
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 mono text-[11px] leading-4 text-ink-muted">
+                {(["accent", "deep", "soft"] as const).map((k) => (
+                  <span key={k} className="inline-flex items-center gap-1.5">
+                    <span aria-hidden className="size-3 rounded-sm border border-rule" style={{ background: c[k] }} />
+                    {k} {c[k]}
+                  </span>
+                ))}
+                <span className="basis-full caption text-ink-muted">{t.why}</span>
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
@@ -64,6 +123,16 @@ export default function ComponentsPage() {
           <SimulatedBadge />
           <ThemeToggle />
         </header>
+
+        <Section
+          title="Terminals · wayfinding colours"
+          note="Each section is a terminal with a gate and a feeling. Zone colours are for wayfinding and mood only: status colours and primary buttons never change. Every zone cue also shows the gate letter or section name."
+        >
+          <div className="grid gap-4 lg:grid-cols-2">
+            <TerminalsPanel mode="light" />
+            <TerminalsPanel mode="dark" />
+          </div>
+        </Section>
 
         <Section title="Icons · 24 grid · 1.75 stroke" note="lucide-react equivalents of the custom Figma set.">
           <ul className="grid grid-cols-4 gap-3 sm:grid-cols-8 lg:grid-cols-12">
@@ -125,7 +194,7 @@ export default function ComponentsPage() {
 
         <Section title="Sidebar · desktop" note="248 px at ≥1280 px, 72 px rail from 768 px, hidden below 768 px.">
           <div className="h-[760px] overflow-hidden rounded-lg border border-rule">
-            <Sidebar className="!sticky !h-full" />
+            <Sidebar className="!sticky !top-0 !h-full" />
           </div>
         </Section>
 

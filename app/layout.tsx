@@ -6,6 +6,7 @@ import {
   Source_Sans_3,
   Source_Serif_4,
 } from "next/font/google";
+import DesignPreview from "@/components/preview/DesignPreview";
 import { AssistantProvider } from "@/components/assistant/AssistantContext";
 import AssistantPanel from "@/components/assistant/AssistantPanel";
 import { ToastProvider } from "@/components/ui/Toast";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to main content
         </a>
+        {process.env.NEXT_PUBLIC_DESIGN_PREVIEW !== "off" && <DesignPreview />}
         <ToastProvider>
           <AssistantProvider>
             {children}

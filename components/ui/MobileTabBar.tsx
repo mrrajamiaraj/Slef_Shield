@@ -5,25 +5,31 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useAssistant } from "@/components/assistant/AssistantContext";
 import { cn } from "@/lib/cn";
+import { terminal, type TerminalId } from "@/lib/terminals";
 import Dialog from "./Dialog";
+import GateChip from "./GateChip";
 import Icon, { type IconName } from "./Icon";
 import ThemeToggle from "./ThemeToggle";
 
-const tabs: Array<{ href: string; label: string; icon: IconName; dot?: boolean }> = [
-  { href: "/dashboard", label: "Home", icon: "dashboard" },
-  { href: "/plan", label: "Plan", icon: "plan" },
-  { href: "/actions", label: "Actions", icon: "actions", dot: true },
-  { href: "/recovery", label: "Recovery", icon: "recovery" },
+const tabs: Array<{ href: string; label: string; icon: IconName; terminal: TerminalId; dot?: boolean }> = [
+  { href: "/dashboard", label: "Home", icon: "dashboard", terminal: "home" },
+  { href: "/plan", label: "Plan", icon: "plan", terminal: "plan" },
+  { href: "/actions", label: "Actions", icon: "actions", terminal: "actions", dot: true },
+  { href: "/recovery", label: "Recovery", icon: "recovery", terminal: "recovery" },
 ];
 
-const moreLinks: Array<{ href: string; label: string; icon: IconName }> = [
-  { href: "/scenarios", label: "Scenarios", icon: "scenarios" },
-  { href: "/credit", label: "Credit", icon: "credit" },
-  { href: "/settings", label: "Settings", icon: "settings" },
-  { href: "/family", label: "Family view", icon: "family" },
+const moreLinks: Array<{ href: string; label: string; icon: IconName; terminal: TerminalId }> = [
+  { href: "/scenarios", label: "Scenarios", icon: "scenarios", terminal: "scenarios" },
+  { href: "/credit", label: "Credit", icon: "credit", terminal: "credit" },
+  { href: "/settings", label: "Settings", icon: "settings", terminal: "settings" },
+  { href: "/family", label: "Family view", icon: "family", terminal: "family" },
 ];
 
-/** Bottom tab bar below 768 px: Home, Plan, Actions, Recovery, More. */
+/**
+ * Bottom tab bar below 768 px: Home, Plan, Actions, Recovery, More. Each tab carries its own
+ * data-terminal; the active one gets a 3 px zone-accent top indicator and zone-deep icon and label.
+ * "More" takes the colours of the page it is on.
+ */
 export default function MobileTabBar({ className }: { className?: string }) {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
@@ -33,7 +39,9 @@ export default function MobileTabBar({ className }: { className?: string }) {
   const itemCls = (active: boolean) =>
     cn(
       "relative flex h-full flex-1 flex-col items-center justify-center gap-1 caption",
-      active ? "caption-strong text-primary" : "text-ink-muted",
+      active
+        ? "caption-strong text-zone-deep before:absolute before:inset-x-3 before:top-0 before:h-[3px] before:rounded-b-sm before:bg-zone-accent"
+        : "text-ink-muted",
     );
 
   return (
@@ -48,7 +56,7 @@ export default function MobileTabBar({ className }: { className?: string }) {
         {tabs.map((t) => {
           const active = pathname.startsWith(t.href);
           return (
-            <Link key={t.href} href={t.href} aria-current={active ? "page" : undefined} className={itemCls(active)}>
+            <Link key={t.href} href={t.href} data-terminal={t.terminal} aria-current={active ? "page" : undefined} className={itemCls(active)}>
               <span className="relative">
                 <Icon name={t.icon} size={22} />
                 {t.dot && (
@@ -72,25 +80,29 @@ export default function MobileTabBar({ className }: { className?: string }) {
             <li key={l.href}>
               <Link
                 href={l.href}
+                data-terminal={l.terminal}
                 onClick={() => setMoreOpen(false)}
                 className="flex h-12 items-center gap-3 rounded-md px-2 body-sm text-ink hover:bg-surface-alt"
               >
                 <Icon name={l.icon} size={20} className="text-ink-muted" />
-                {l.label}
+                <span className="flex-1">{l.label}</span>
+                <GateChip gate={terminal(l.terminal).gate} variant="outline" />
               </Link>
             </li>
           ))}
           <li>
             <button
               type="button"
+              data-terminal="assistant"
               onClick={() => {
                 setMoreOpen(false);
                 openAssistant();
               }}
-              className="flex h-12 w-full items-center gap-3 rounded-md px-2 body-sm text-ink hover:bg-surface-alt"
+              className="flex h-12 w-full items-center gap-3 rounded-md px-2 text-left body-sm text-ink hover:bg-surface-alt"
             >
               <Icon name="assistant" size={20} className="text-ink-muted" />
-              Assistant
+              <span className="flex-1">Assistant</span>
+              <GateChip gate={terminal("assistant").gate} variant="outline" />
             </button>
           </li>
         </ul>

@@ -48,7 +48,7 @@ function Card({ id, icon, title, caption, children }: { id: string; icon: IconNa
   return (
     <section id={id} aria-labelledby={`${id}-h`} className={cn(card, "flex scroll-mt-6 flex-col gap-2 p-5 sm:p-6")}>
       <div className="mb-2 flex items-start gap-3">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary-wash text-primary">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-zone-soft text-zone-deep">
           <Icon name={icon} size={18} />
         </span>
         <div className="flex min-w-0 flex-col gap-0.5">
@@ -90,7 +90,7 @@ export default function SettingsPage() {
 
   return (
     <div className="-mt-2 grid gap-6 [&>*]:min-w-0 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)]">
-      <nav aria-label="Settings sections" className="lg:sticky lg:top-6 lg:self-start">
+      <nav aria-label="Settings sections" className="lg:sticky lg:top-[calc(var(--preview-bar)_+_1.5rem)] lg:self-start">
         <ul className="no-scrollbar relative flex gap-1 overflow-x-auto lg:flex-col">
           {sections.map((x) => (
             <li key={x.id} className="shrink-0">

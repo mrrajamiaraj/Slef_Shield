@@ -62,7 +62,7 @@ function Slider({
         value={value}
         aria-valuetext={display}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-6 w-full cursor-pointer accent-[color:var(--primary)]"
+        className="h-6 w-full cursor-pointer rounded-pill accent-[color:var(--zone-accent)] focus-visible:outline-zone-accent"
       />
       <div className="flex justify-between mono text-ink-muted" aria-hidden>
         <span>{minLabel}</span>
@@ -136,10 +136,10 @@ export default function ScenariosPage() {
                     onClick={() => choose(s)}
                     className={cn(
                       "flex w-full items-center gap-3 rounded-lg border px-3 py-3 text-left",
-                      active ? "border-primary-line bg-primary-wash" : "border-transparent hover:bg-bg",
+                      active ? "border-transparent bg-zone-soft ring-2 ring-zone-accent" : "border-transparent hover:bg-bg",
                     )}
                   >
-                    <span className={cn("rounded-sm px-2 py-1 mono", active ? "bg-primary text-on-primary" : "bg-bg text-ink-muted")}>{s.id}</span>
+                    <span className={cn("rounded-sm px-2 py-1 mono", active ? "bg-zone-chip-bg text-zone-chip-text" : "bg-bg text-ink-muted")}>{s.id}</span>
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="body-sm-strong text-ink">{s.name}</span>
                       <span className="caption text-ink-muted">{s.basis}</span>
@@ -159,7 +159,7 @@ export default function ScenariosPage() {
           <section aria-labelledby="sc-h" className={cn(card, "flex flex-col gap-5 p-5 sm:p-6")}>
             <div className="flex flex-wrap items-start gap-3">
               <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <p className="overline text-primary">
+                <p className="overline text-zone-deep">
                   {selected.id} · Based on {selected.basis.toLowerCase()}
                 </p>
                 <h2 id="sc-h" className="heading-2 text-ink">
@@ -276,7 +276,7 @@ export default function ScenariosPage() {
                     key={r.id}
                     className={cn(
                       "flex cursor-pointer items-center gap-4 rounded-lg border p-4",
-                      on ? "border-primary bg-primary-wash" : "border-rule hover:bg-bg",
+                      on ? "border-zone-accent bg-zone-soft" : "border-rule hover:bg-bg",
                     )}
                   >
                     <input
@@ -285,7 +285,7 @@ export default function ScenariosPage() {
                       value={r.id}
                       checked={on}
                       onChange={() => setResponse(r.id)}
-                      className="size-5 shrink-0 accent-[color:var(--primary)]"
+                      className="size-5 shrink-0 accent-[color:var(--zone-accent)]"
                     />
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="flex flex-wrap items-center gap-2 body-sm-strong text-ink">

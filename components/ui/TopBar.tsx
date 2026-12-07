@@ -3,9 +3,12 @@
 import type { ReactNode } from "react";
 import { useAssistant } from "@/components/assistant/AssistantContext";
 import { cn } from "@/lib/cn";
+import type { Terminal } from "@/lib/terminals";
+import GateChip from "./GateChip";
 import Icon from "./Icon";
 import RunwayChip from "./RunwayChip";
 import SimulatedBadge from "./SimulatedBadge";
+import TerminalBadge from "./TerminalBadge";
 import ThemeToggle from "./ThemeToggle";
 
 export function BellButton({ count = 0, className }: { count?: number; className?: string }) {
@@ -31,13 +34,17 @@ export function BellButton({ count = 0, className }: { count?: number; className
   );
 }
 
-/** Page title + purpose, Ask SelfShield (⌘K), RunwayChip, SimulatedBadge, theme toggle, bell. */
+/**
+ * Terminal badge + page title + purpose, Ask SelfShield (⌘K), RunwayChip, SimulatedBadge, theme toggle, bell.
+ * Below 768 px the badge shrinks to the gate chip beside the title.
+ */
 export default function TopBar({
   title,
   subtitle,
   runway,
   notifications = 3,
   extra,
+  terminal,
   className,
 }: {
   title: string;
@@ -45,13 +52,22 @@ export default function TopBar({
   runway: number;
   notifications?: number;
   extra?: ReactNode;
+  terminal?: Terminal;
   className?: string;
 }) {
   const { openAssistant } = useAssistant();
   return (
     <header className={cn("flex items-center gap-4 px-4 pb-5 pt-5 sm:px-6 md:pt-7 lg:px-10", className)}>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <h1 className="heading-2 text-ink">{title}</h1>
+        {terminal && <TerminalBadge terminal={terminal} className="mb-1 max-md:hidden" />}
+        <h1 className="flex items-center gap-2.5 heading-2 text-ink">
+          {terminal && (
+            <span data-terminal={terminal.id} className="md:hidden">
+              <GateChip gate={terminal.gate} />
+            </span>
+          )}
+          {title}
+        </h1>
         {subtitle && <p className="body-sm truncate text-ink-muted max-md:whitespace-normal">{subtitle}</p>}
       </div>
       {extra}

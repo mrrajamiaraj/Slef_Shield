@@ -42,8 +42,10 @@ export default function PlanPage() {
             aria-selected={period === p}
             onClick={() => setPeriod(p)}
             className={cn(
-              "h-8 rounded-[4px] px-3 caption",
-              period === p ? "bg-surface caption-strong text-ink shadow-level-1" : "text-ink-muted hover:text-ink",
+              "relative h-8 rounded-[4px] px-3 caption",
+              period === p
+                ? "bg-surface caption-strong text-ink shadow-level-1 after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:rounded-pill after:bg-zone-accent"
+                : "text-ink-muted hover:text-ink",
             )}
           >
             {p}
@@ -133,7 +135,7 @@ export default function PlanPage() {
               <span className="text-ink-muted">{reservePlan.pct}%</span>
             </div>
             <div className="h-1.5 rounded-pill bg-surface-alt" role="progressbar" aria-label="Reserve saved" aria-valuenow={reservePlan.pct} aria-valuemin={0} aria-valuemax={100}>
-              <div className="h-full rounded-pill bg-primary-soft" style={{ width: `${reservePlan.pct}%` }} />
+              <div className="h-full rounded-pill bg-zone-accent" style={{ width: `${reservePlan.pct}%` }} />
             </div>
             <p className="caption text-ink-muted">{reservePlan.note}</p>
           </div>
@@ -163,7 +165,7 @@ export default function PlanPage() {
                   <span className="mono text-ink-muted">of CAD {fmt(t.total)}</span>
                 </p>
                 <div className="h-1.5 rounded-pill bg-surface-alt" role="progressbar" aria-label={`${t.title} saved`} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-                  <div className="h-full rounded-pill bg-primary-soft" style={{ width: `${Math.max(pct, 1)}%` }} />
+                  <div className="h-full rounded-pill bg-zone-accent" style={{ width: `${Math.max(pct, 1)}%` }} />
                 </div>
                 <ol className={cn("grid gap-2", t.steps.length > 2 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2")}>
                   {t.steps.map((s) => (
@@ -206,7 +208,7 @@ export default function PlanPage() {
               <tr className="border-b border-rule">
                 <td className="w-[24%]" />
                 {transferCompare.options.map((o, i) => (
-                  <th key={o} scope="col" className={cn("px-4 py-4 body-sm-strong text-ink", i === 2 && "bg-primary-wash")}>
+                  <th key={o} scope="col" className={cn("px-4 py-4 body-sm-strong text-ink", i === 2 && "border-t-2 border-zone-accent bg-zone-soft")}>
                     <span className="flex flex-wrap items-center gap-2">
                       {o}
                       {i === 2 && <StatusPill status="Safe" label="Recommended" />}
@@ -220,7 +222,7 @@ export default function PlanPage() {
                 <tr key={r.label} className="border-b border-rule last:border-b-0">
                   <th scope="row" className="px-4 py-3 caption font-normal text-ink-muted">{r.label}</th>
                   {r.values.map((v, i) => (
-                    <td key={i} className={cn("px-4 py-3 mono text-ink-soft", i === 2 && "bg-primary-wash")}>
+                    <td key={i} className={cn("px-4 py-3 mono text-ink-soft", i === 2 && "bg-zone-soft")}>
                       {v}
                     </td>
                   ))}

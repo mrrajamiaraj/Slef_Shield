@@ -1,15 +1,17 @@
 import type { IconName } from "@/components/ui/Icon";
 import { student } from "./mock-data";
+import type { TerminalId } from "./terminals";
 
-export type NavEntry = { href: string; label: string; icon: IconName; count?: number };
+export type NavEntry = { href: string; label: string; icon: IconName; terminal: TerminalId; count?: number };
 
+/** Gates A–F in order; the Assistant (G) and Settings (H) follow in the sidebar. */
 export const primaryNav: NavEntry[] = [
-  { href: "/dashboard", label: "Dashboard", icon: "dashboard" },
-  { href: "/plan", label: "Plan", icon: "plan" },
-  { href: "/scenarios", label: "Scenarios", icon: "scenarios" },
-  { href: "/actions", label: "Action centre", icon: "actions", count: 2 },
-  { href: "/recovery", label: "Recovery", icon: "recovery" },
-  { href: "/credit", label: "Credit", icon: "credit" },
+  { href: "/dashboard", label: "Dashboard", icon: "dashboard", terminal: "home" },
+  { href: "/plan", label: "Plan", icon: "plan", terminal: "plan" },
+  { href: "/scenarios", label: "Scenarios", icon: "scenarios", terminal: "scenarios" },
+  { href: "/actions", label: "Action centre", icon: "actions", terminal: "actions", count: 2 },
+  { href: "/recovery", label: "Recovery", icon: "recovery", terminal: "recovery" },
+  { href: "/credit", label: "Credit", icon: "credit", terminal: "credit" },
 ];
 
 /** Page titles and one-line purposes for the TopBar, keyed by route. */

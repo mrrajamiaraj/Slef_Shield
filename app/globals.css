@@ -33,8 +33,8 @@
   --critical-tint: #fce4ea;
   --info: #2d6cb0;
   --info-tint: #e5effa;
-  --prohibited: #6e46b0;
-  --prohibited-tint: #efe8fa;
+  --prohibited: #4E4660;
+  --prohibited-tint: #ECEAF0;
   --fx-home: #c9650a;
   --fx-host: #c93a1e;
   --board-bg: #211714;
@@ -96,8 +96,8 @@
   --critical-tint: #3f1e28;
   --info: #8cc0f5;
   --info-tint: #16304a;
-  --prohibited: #c3a6f2;
-  --prohibited-tint: #2c2142;
+  --prohibited: #B9B2C8;
+  --prohibited-tint: #2A2733;
   --fx-home: #ffaa73;
   --fx-host: #5fd3c1;
   --board-bg: #0a1519;
@@ -113,6 +113,34 @@
   color-scheme: dark;
 }
 
+/*
+ * Terminal colours (lib/terminals.ts): wayfinding and mood only — never status, never primary buttons.
+ * zone-accent: decorative only (bands, bars, rings, borders, fills; 3:1, never body text).
+ * zone-deep: the only zone colour for text on light backgrounds.
+ * Gate chips: zone-chip-bg + zone-chip-text (4.5:1 in both themes). Never colour alone.
+ */
+[data-terminal="home"]      { --zone-accent:#E08A00; --zone-deep:#9A5B00; --zone-soft:#FFF2D6; }
+[data-terminal="plan"]      { --zone-accent:#0E8A7E; --zone-deep:#0B6159; --zone-soft:#DDF3EF; }
+[data-terminal="scenarios"] { --zone-accent:#5048C8; --zone-deep:#3B349B; --zone-soft:#E9E8FB; }
+[data-terminal="actions"]   { --zone-accent:#D2411F; --zone-deep:#A32C15; --zone-soft:#FFE5DC; }
+[data-terminal="recovery"]  { --zone-accent:#8E6BD1; --zone-deep:#5E4398; --zone-soft:#F1EBFA; }
+[data-terminal="credit"]    { --zone-accent:#2F9447; --zone-deep:#1F6B32; --zone-soft:#E3F4E4; }
+[data-terminal="assistant"] { --zone-accent:#2A7BD3; --zone-deep:#1D5BA0; --zone-soft:#E3EFFC; }
+[data-terminal="settings"]  { --zone-accent:#64708A; --zone-deep:#454E62; --zone-soft:#ECEEF2; }
+[data-terminal="family"]    { --zone-accent:#E0654B; --zone-deep:#A8442F; --zone-soft:#FFE9E2; }
+[data-terminal] { --zone-chip-bg: var(--zone-deep); --zone-chip-text:#FFFFFF; }
+
+[data-theme="dark"] [data-terminal="home"]      { --zone-accent:#FFB547; --zone-deep:#FFC979; --zone-soft:#3A2C12; }
+[data-theme="dark"] [data-terminal="plan"]      { --zone-accent:#3FC7B8; --zone-deep:#6FD9CC; --zone-soft:#10302D; }
+[data-theme="dark"] [data-terminal="scenarios"] { --zone-accent:#8F88F0; --zone-deep:#B0AAF6; --zone-soft:#22203F; }
+[data-theme="dark"] [data-terminal="actions"]   { --zone-accent:#FF7A55; --zone-deep:#FF9C7F; --zone-soft:#3D1D15; }
+[data-theme="dark"] [data-terminal="recovery"]  { --zone-accent:#B79BEB; --zone-deep:#CDB8F3; --zone-soft:#2B2340; }
+[data-theme="dark"] [data-terminal="credit"]    { --zone-accent:#6BCB7E; --zone-deep:#8FDB9D; --zone-soft:#16301C; }
+[data-theme="dark"] [data-terminal="assistant"] { --zone-accent:#6AAEF5; --zone-deep:#93C4F8; --zone-soft:#142A42; }
+[data-theme="dark"] [data-terminal="settings"]  { --zone-accent:#9AA5BD; --zone-deep:#B8C1D4; --zone-soft:#252A36; }
+[data-theme="dark"] [data-terminal="family"]    { --zone-accent:#FF8F78; --zone-deep:#FFB09F; --zone-soft:#3A1E18; }
+[data-theme="dark"] [data-terminal] { --zone-chip-bg: var(--zone-accent); --zone-chip-text:#121722; }
+
 html,
 body {
   background: var(--bg);
@@ -122,6 +150,19 @@ body {
 body {
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Height of the design-preview bar (components/preview/DesignPreview.tsx). It only exists
+ * from 768 px and only while the bar is rendered; sticky sidebars offset by it.
+ */
+:root {
+  --preview-bar: 0px;
+}
+@media (min-width: 768px) {
+  :root:has([data-preview-bar]) {
+    --preview-bar: 40px;
+  }
 }
 
 /* Horizontal scrollers (tab strips) keep scrolling but hide the bar. */
@@ -196,4 +237,16 @@ body {
   .marquee-dup {
     display: none;
   }
+}
+
+/* Terminal band + wash cross-fade on route change (components/ui/TerminalBand, TerminalWash). */
+@keyframes terminal-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.terminal-fade-in {
+  animation: terminal-in 320ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .terminal-fade-in { animation: none; }
 }

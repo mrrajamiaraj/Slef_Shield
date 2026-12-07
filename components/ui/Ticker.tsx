@@ -2,11 +2,14 @@
 
 import { Fragment, useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
+import type { TerminalId } from "@/lib/terminals";
 
 export type TickerItem = {
   label: string;
   value: string;
-  tone?: "ink" | "amber" | "go" | "stop";
+  tone?: "ink" | "amber" | "go" | "stop" | "zone";
+  /** With tone "zone": the terminal whose accent colours the value. */
+  terminal?: TerminalId;
 };
 
 const toneClass = {
@@ -14,6 +17,7 @@ const toneClass = {
   amber: "text-board-amber",
   go: "text-board-go",
   stop: "text-board-stop",
+  zone: "text-zone-accent",
 } as const;
 
 function useClock(timeZone: string) {
@@ -28,13 +32,20 @@ function useClock(timeZone: string) {
   return now;
 }
 
-function Item({ label, value, tone = "ink" }: TickerItem) {
+function Item({ label, value, tone = "ink", terminal }: TickerItem) {
+  const text = (
+    <span
+      data-terminal={terminal}
+      className={cn("font-board-mono text-[12px] font-bold uppercase leading-5 tracking-[0.48px]", toneClass[tone])}
+    >
+      {value}
+    </span>
+  );
   return (
     <span className="flex shrink-0 items-center gap-2 whitespace-nowrap">
       <span className="board-label text-board-muted">{label}</span>
-      <span className={cn("font-board-mono text-[12px] font-bold uppercase leading-5 tracking-[0.48px]", toneClass[tone])}>
-        {value}
-      </span>
+      {/* The board is dark in both themes, so zone text uses the dark-theme accent (≥ 6:1 on the board). */}
+      {tone === "zone" ? <span data-theme="dark">{text}</span> : text}
     </span>
   );
 }

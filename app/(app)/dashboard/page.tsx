@@ -95,8 +95,9 @@ export default function DashboardPage() {
         />
 
         <div className="flex flex-col gap-4 max-md:contents md:grid md:grid-cols-2 xl:flex">
-          <p className="flex items-start gap-2.5 rounded-md bg-hope-tint px-4 py-3 caption-strong text-ink max-md:order-2 md:col-span-2">
-            <Icon name="sparkle" size={18} className="mt-px shrink-0 text-brass-text" />
+          <p className="flex items-start gap-2.5 rounded-md bg-zone-soft px-4 py-3 caption-strong text-ink max-md:order-2 md:col-span-2">
+            {/* zone-deep, not zone-accent: Home's amber accent is under 3:1 on its own soft fill. */}
+            <Icon name="sparkle" size={18} className="mt-px shrink-0 text-zone-deep" />
             <span className="md:hidden">{goodNewsShort}</span>
             <span className="max-md:hidden">{goodNews}</span>
           </p>
@@ -151,7 +152,7 @@ export default function DashboardPage() {
             <h2 id="proj-h" className="title text-ink">12-month cash projection</h2>
             <p className="caption text-ink-muted">Daily position, rolled up by month · CAD equivalent · pending money excluded (FR-PIC-04)</p>
           </div>
-          <Link href="/plan" className="inline-flex shrink-0 items-center gap-1 caption-strong text-primary hover:underline">
+          <Link href="/plan" className="inline-flex shrink-0 items-center gap-1 caption-strong text-zone-deep hover:underline">
             Open in Plan
             <Icon name="chevron-right" size={14} />
           </Link>
@@ -186,6 +187,7 @@ export default function DashboardPage() {
             caption="Every essential payment, like a departures board: paid, boarding (saving), on time or at risk."
             link="View all"
             href="/plan"
+            linkClassName="text-zone-deep"
           />
           <div className="overflow-hidden rounded-lg bg-board-bg">
             <div className="hidden gap-4 border-b border-board-seam px-4 py-2.5 sm:flex" aria-hidden>
@@ -215,7 +217,7 @@ export default function DashboardPage() {
                 <h2 id="await-h" className="title text-ink">Awaiting your approval</h2>
                 <p className="caption text-ink-muted">Nothing moves until you approve</p>
               </div>
-              <Link href="/actions" className="inline-flex shrink-0 items-center gap-1 caption-strong text-primary hover:underline">
+              <Link href="/actions" className="inline-flex shrink-0 items-center gap-1 caption-strong text-zone-deep hover:underline">
                 Action centre
                 <Icon name="chevron-right" size={14} />
               </Link>
@@ -242,7 +244,7 @@ export default function DashboardPage() {
                 <h2 id="hard-h" className="title text-ink">Hardest-hitting scenarios</h2>
                 <p className="caption text-ink-muted">Library re-ran today at 06:00 · 10 scenarios</p>
               </div>
-              <Link href="/scenarios" className="inline-flex shrink-0 items-center gap-1 caption-strong text-primary hover:underline">
+              <Link href="/scenarios" className="inline-flex shrink-0 items-center gap-1 caption-strong text-zone-deep hover:underline">
                 All scenarios
                 <Icon name="chevron-right" size={14} />
               </Link>

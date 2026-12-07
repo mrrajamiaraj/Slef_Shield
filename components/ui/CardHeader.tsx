@@ -10,6 +10,7 @@ export default function CardHeader({
   href,
   action,
   as: Heading = "h2",
+  linkClassName = "text-primary",
   className,
 }: {
   title: string;
@@ -19,6 +20,8 @@ export default function CardHeader({
   /** Custom right-hand control instead of the link. */
   action?: ReactNode;
   as?: "h2" | "h3";
+  /** Colour of the header link; screens with a terminal accent pass "text-zone-deep". */
+  linkClassName?: string;
   className?: string;
 }) {
   return (
@@ -29,7 +32,7 @@ export default function CardHeader({
       </div>
       {action}
       {link && href && (
-        <Link href={href} className="inline-flex shrink-0 items-center gap-1 caption-strong text-primary hover:underline">
+        <Link href={href} className={cn("inline-flex shrink-0 items-center gap-1 caption-strong hover:underline", linkClassName)}>
           {link}
           <Icon name="chevron-right" size={14} />
         </Link>

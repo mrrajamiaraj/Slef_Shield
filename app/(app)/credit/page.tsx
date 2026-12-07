@@ -20,11 +20,11 @@ function ScoreGauge({ score }: { score: number }) {
   return (
     <div className="relative h-[110px] w-[200px] shrink-0" role="img" aria-label={`Simulated credit score ${score} out of 900`}>
       <svg viewBox="0 0 200 110" className="h-full w-full" aria-hidden>
-        <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="var(--primary-tint)" strokeWidth="12" strokeLinecap="round" />
+        <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="var(--zone-soft)" strokeWidth="12" strokeLinecap="round" />
         <path
           d="M 20 100 A 80 80 0 0 1 180 100"
           fill="none"
-          stroke="var(--primary)"
+          stroke="var(--zone-accent)"
           strokeWidth="12"
           strokeLinecap="round"
           strokeDasharray={`${len * frac} ${len}`}
@@ -104,7 +104,7 @@ export default function CreditPage() {
                     <div key={h.account} className="contents">
                       <span className="caption text-ink">{h.account}</span>
                       {credit.months.map((m, i) => (
-                        <span key={m} className={cn("h-5 rounded-[3px]", i >= h.paidFrom ? "bg-primary-soft" : "bg-surface-alt")} />
+                        <span key={m} className={cn("h-5 rounded-[3px]", i >= h.paidFrom ? "bg-zone-accent" : "bg-surface-alt")} />
                       ))}
                     </div>
                   ))}
@@ -117,7 +117,7 @@ export default function CreditPage() {
             )}
             <ul className="flex gap-5" aria-label="Legend">
               <li className="flex items-center gap-2 caption text-ink-soft">
-                <span className="size-3 rounded-[3px] bg-primary-soft" aria-hidden />
+                <span className="size-3 rounded-[3px] bg-zone-accent" aria-hidden />
                 Paid on time
               </li>
               <li className="flex items-center gap-2 caption text-ink-soft">

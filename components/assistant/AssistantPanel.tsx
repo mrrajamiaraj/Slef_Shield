@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import BlockedNotice from "@/components/ui/BlockedNotice";
 import Button from "@/components/ui/Button";
 import ChatMessage from "@/components/ui/ChatMessage";
+import GateChip from "@/components/ui/GateChip";
 import Icon from "@/components/ui/Icon";
 import TierBadge from "@/components/ui/TierBadge";
 import { useToast } from "@/components/ui/Toast";
@@ -216,7 +217,7 @@ export default function AssistantPanel() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
+    <div data-terminal="assistant" className="fixed inset-0 z-50 flex justify-end">
       <div className="absolute inset-0 bg-board-seam opacity-50 max-md:hidden" aria-hidden onClick={closeAssistant} />
       <div
         ref={panelRef}
@@ -235,11 +236,12 @@ export default function AssistantPanel() {
           >
             <Icon name="x" size={20} />
           </button>
-          <span className="hidden size-9 shrink-0 items-center justify-center rounded-pill bg-primary text-on-primary md:flex">
+          <span className="hidden size-9 shrink-0 items-center justify-center rounded-pill bg-zone-soft text-zone-deep ring-2 ring-zone-accent ring-offset-2 ring-offset-surface md:flex">
             <Icon name="shield-check" size={18} />
           </span>
           <div className="flex min-w-0 flex-1 flex-col">
-            <h2 id="assistant-title" className="title text-ink">
+            <h2 id="assistant-title" className="flex items-center gap-2 title text-ink">
+              <GateChip gate="G" />
               <span className="md:hidden">Assistant</span>
               <span className="max-md:hidden">SelfShield assistant</span>
             </h2>
@@ -284,7 +286,7 @@ export default function AssistantPanel() {
                 key={s}
                 type="button"
                 onClick={() => ask(s)}
-                className="rounded-pill border border-rule bg-surface px-3 py-1.5 caption text-ink-soft hover:bg-surface-alt"
+                className="rounded-pill border border-zone-accent bg-surface px-3 py-1.5 caption text-ink-soft hover:bg-zone-soft"
               >
                 {s}
               </button>
@@ -293,7 +295,7 @@ export default function AssistantPanel() {
         </div>
 
         <form onSubmit={submit} className="flex flex-col gap-2 border-t border-rule bg-surface px-4 pb-4 pt-4 md:px-5">
-          <div className="flex items-center gap-2 rounded-lg border border-border-strong bg-surface py-1.5 pl-3.5 pr-1.5 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
+          <div className="flex items-center gap-2 rounded-lg border border-border-strong bg-surface py-1.5 pl-3.5 pr-1.5 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-zone-accent">
             <label htmlFor="assistant-input" className="sr-only">
               Ask about your plan
             </label>
