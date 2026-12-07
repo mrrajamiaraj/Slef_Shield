@@ -29,7 +29,7 @@ export default function WorkHoursChart({
   } Break weeks allow full-time work.`;
 
   return (
-    <figure className={cn("flex flex-col gap-3", className)} aria-label="Working-hours check">
+    <figure className={cn("flex flex-col gap-3", className)} aria-label="Work hours">
       <figcaption className="sr-only">{summary}</figcaption>
       <div className="flex justify-end">
         <Button size="Small" variant="Ghost" icon={asTable ? "scenarios" : "document"} aria-expanded={asTable} onClick={() => setAsTable((v) => !v)}>

@@ -55,7 +55,7 @@ export default function ProjectionChart({
   )} a month, first in ${shortfallMonth} (${cadFmt(short?.worst ?? 0)}), lowest in ${lowestWorst.month} (${cadFmt(lowestWorst.worst)}).`;
 
   return (
-    <figure className={cn("flex flex-col gap-4", className)} aria-label="12-month cash projection">
+    <figure className={cn("flex flex-col gap-4", className)} aria-label="Next 12 months">
       <figcaption className="sr-only">{summary}</figcaption>
       <div className="flex justify-end">
         <Button
