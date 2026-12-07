@@ -125,6 +125,16 @@ export const departures: Array<{ date: string; destination: string; amount: stri
 
 export const departuresSummary = { total: "CAD 11,036.00", covered: "72% covered today" };
 
+/** Details for the bill sheet, in the same order as `departures`. */
+export const billDetails: Array<{ payee: string; method: string; note: string; history: string }> = [
+  { payee: "Harbord St. landlord", method: "Interac e-Transfer, sent on the 1st", note: "Paid on 1 December from Lakeshore Chequing.", history: "Paid on time every month since September" },
+  { payee: "Lakeshore Mobile and TTC", method: "Card on file, monthly", note: "Phone CAD 45 and transit pass CAD 156, both paid on 1 December.", history: "Paid on time every month since September" },
+  { payee: "UHIP, Lakeshore University", method: "Added to your student account", note: "Due 15 December. There's enough in chequing to cover it.", history: "Paid in full last term" },
+  { payee: "Harbord St. landlord", method: "Interac e-Transfer, sent on the 1st", note: "Due 1 January. Covered by your December pay and the first tuition transfer leaving room.", history: "Paid on time every month since September" },
+  { payee: "Lakeshore University fee office", method: "Online banking bill payment", note: "You've saved CAD 3,900 of CAD 6,500. The three staged transfers cover the rest by 14 December.", history: "Fall instalment paid on 2 September" },
+  { payee: "Harbord St. landlord", method: "Interac e-Transfer, sent on the 1st", note: "Only at risk if money from home is 60 days late. Your emergency fund would cover the CAD 410 gap.", history: "Worst case only" },
+];
+
 // ─── 12-month cash projection (CAD, month-end) ─────────────────────────────
 // Exact values supplied for the design, in CAD thousands, Dec → Nov.
 const projectionMonths = ["Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
@@ -259,6 +269,28 @@ export const workHours = {
   ] as Array<{ week: string; hours: number; kind: "term" | "flag" | "break" }>,
   note: "Week of 14 Dec: 22 h overlaps your Data Systems final on 16 Dec. Move 4 h to 21 Dec to stay under 20 h and lose no pay.",
 };
+
+/** Plan › Work hours planner. Exam weeks are flagged above 20 h; term weeks can't go above 24 h. */
+export const plannerWeeks: Array<{ week: string; hours: number; kind: "term" | "exam" | "break" }> = [
+  { week: "30 Nov", hours: 16, kind: "term" },
+  { week: "7 Dec", hours: 12, kind: "exam" },
+  { week: "14 Dec", hours: 22, kind: "exam" },
+  { week: "21 Dec", hours: 28, kind: "break" },
+  { week: "28 Dec", hours: 28, kind: "break" },
+  { week: "4 Jan", hours: 16, kind: "term" },
+  { week: "11 Jan", hours: 16, kind: "term" },
+  { week: "18 Jan", hours: 16, kind: "term" },
+];
+
+/** Plan › "Where December's money goes" waterfall (CAD). */
+export const budgetRoute: Array<{ name: string; amount: number; kind: "in" | "out" | "left"; tone: "secure" | "ink-soft" | "ink-faint" | "zone" | "zone-soft"; items: string[] }> = [
+  { name: "Money in", amount: 3355, kind: "in", tone: "secure", items: ["Family support BDT 120,000, about CAD 1,357", "Library job, about CAD 1,248", "Merit award, CAD 750 a month"] },
+  { name: "Essentials", amount: 1925, kind: "out", tone: "ink-soft", items: ["Rent CAD 1,150", "Groceries CAD 420", "Transit pass CAD 156", "Health insurance CAD 74", "Phone and internet CAD 65", "Books and supplies CAD 60"] },
+  { name: "Flexible", amount: 260, kind: "out", tone: "ink-faint", items: ["Eating out and social CAD 180", "Family phone plan and your sister’s tuition share, about CAD 80"] },
+  { name: "Tuition saving", amount: 900, kind: "out", tone: "zone", items: ["Toward the CAD 6,500 winter instalment due 15 January"] },
+  { name: "Emergency fund", amount: 190, kind: "out", tone: "zone-soft", items: ["Monthly top-up toward your CAD 3,200 target"] },
+  { name: "Left for you", amount: 80, kind: "left", tone: "secure", items: ["Yours to keep or spend"] },
+];
 
 export const transferCompare = {
   caption: "Changing taka into the CAD 6,500 due 15 January, using approved services only.",

@@ -33,7 +33,7 @@ export default function NavItem({
     "xl:justify-start max-xl:justify-center",
     active
       ? "border border-rule bg-surface body-sm-strong text-ink shadow-level-1"
-      : "body-sm text-ink-soft hover:bg-primary-wash",
+      : "body-sm text-ink-soft hover:bg-surface",
     terminal && active && "before:absolute before:-left-px before:inset-y-1.5 before:w-[3px] before:rounded-r-sm before:bg-zone-accent",
     className,
   );

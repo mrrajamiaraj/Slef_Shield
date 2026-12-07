@@ -10,6 +10,7 @@ import {
   ReferenceDot,
   ReferenceLine,
   ResponsiveContainer,
+  Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
@@ -100,9 +101,14 @@ export default function ProjectionChart({
           </table>
         </div>
       ) : (
-        <div id={tableId} className="h-[260px] w-full sm:h-[300px]" aria-hidden>
+        <div id={tableId} className="h-[260px] w-full sm:h-[300px] [&_.recharts-surface:focus-visible]:outline-2 [&_.recharts-surface:focus-visible]:outline-primary [&_.recharts-wrapper:focus-visible]:outline-none">
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={rows} margin={{ top: 12, right: 12, bottom: 0, left: -12 }}>
+            <ComposedChart
+              data={rows}
+              margin={{ top: 12, right: 12, bottom: 0, left: -12 }}
+              accessibilityLayer
+              title="Next 12 months. Use the left and right arrow keys to read each month."
+            >
               <CartesianGrid vertical={false} stroke="var(--rule)" />
               <XAxis
                 dataKey="i"
@@ -149,6 +155,21 @@ export default function ProjectionChart({
                 strokeDasharray="5 4"
                 dot={{ r: 3, fill: "var(--surface)", stroke: "var(--ink)", strokeWidth: 1.5 }}
                 isAnimationActive={false}
+              />
+              <Tooltip
+                cursor={{ stroke: "var(--border-strong)", strokeDasharray: "2 3" }}
+                isAnimationActive={false}
+                content={({ active, payload }) => {
+                  const d = active && payload?.[0] ? (payload[0].payload as (typeof rows)[number]) : null;
+                  if (!d) return null;
+                  return (
+                    <div className="rounded-md border border-rule bg-surface px-3 py-2 shadow-level-2">
+                      <p className="caption-strong text-ink">{d.month}</p>
+                      <p className="mono text-ink-soft">Base {cadFmt(d.base)}</p>
+                      <p className={cn("mono", d.worst < essentials ? "text-critical" : "text-ink-soft")}>Worst {cadFmt(d.worst)}</p>
+                    </div>
+                  );
+                }}
               />
               {short && (
                 <ReferenceDot x={shortIdx} y={short.worst} r={6} fill="var(--critical)" stroke="var(--surface)" strokeWidth={2} />

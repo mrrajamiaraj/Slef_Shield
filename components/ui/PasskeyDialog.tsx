@@ -28,7 +28,7 @@ export default function PasskeyDialog({
     window.setTimeout(() => {
       setChecking(false);
       onConfirm();
-    }, 1100);
+    }, 1200);
   };
 
   return (
@@ -44,7 +44,7 @@ export default function PasskeyDialog({
           <Fingerprint size={26} strokeWidth={1.75} aria-hidden />
         </span>
         <div className="flex min-w-0 flex-col gap-0.5">
-          <p className="body-sm-strong text-ink">{checking ? "Waiting for your passkey…" : "Use Face ID, Touch ID or your device PIN"}</p>
+          <p className="body-sm-strong text-ink" aria-live="polite">{checking ? "Confirming and converting…" : "Use Face ID, Touch ID or your device PIN"}</p>
           <p className="caption text-ink-muted">
             Your approval is locked to <span className="mono">{requestId}</span> and these exact amounts.
           </p>
@@ -56,7 +56,7 @@ export default function PasskeyDialog({
           Cancel
         </Button>
         <Button onClick={confirm} loading={checking}>
-          {checking ? "Checking" : "Use passkey"}
+          Use passkey
         </Button>
       </div>
     </Dialog>

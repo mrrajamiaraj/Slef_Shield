@@ -1,15 +1,17 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Button from "@/components/ui/Button";
 import Dialog from "@/components/ui/Dialog";
 import Icon, { type IconName } from "@/components/ui/Icon";
+import SegmentedControl from "@/components/ui/SegmentedControl";
 import SettingRow from "@/components/ui/SettingRow";
 import StatusPill from "@/components/ui/StatusPill";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 import { actionRecord, approvalLimitCad } from "@/lib/mock-data";
 import { usePersistentState } from "@/lib/use-persistent-state";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const card = "rounded-xl border border-rule bg-surface";
 
@@ -32,7 +34,12 @@ const defaults = {
   quietFrom: "22:00",
   quietTo: "07:30",
   consentRunway: true,
+  approvalLimit: approvalLimitCad,
+  pauseScheduled: false,
 };
+const LIMIT_MIN = 100;
+const LIMIT_MAX = 5000;
+const frequencies = ["As it happens", "Daily digest", "Only urgent"] as const;
 type S = typeof defaults;
 
 const sections: Array<{ id: string; label: string }> = [
@@ -46,7 +53,7 @@ const sections: Array<{ id: string; label: string }> = [
 
 function Card({ id, icon, title, caption, children }: { id: string; icon: IconName; title: string; caption: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className={cn(card, "flex scroll-mt-6 flex-col gap-2 p-5 sm:p-6")}>
+    <section id={id} data-section tabIndex={-1} aria-labelledby={`${id}-h`} className={cn(card, "flex flex-col gap-2 p-5 outline-none sm:p-6")}>
       <div className="mb-2 flex items-start gap-3">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-zone-soft text-zone-deep">
           <Icon name={icon} size={18} />
@@ -64,9 +71,47 @@ function Card({ id, icon, title, caption, children }: { id: string; icon: IconNa
 export default function SettingsPage() {
   const toast = useToast();
   const [s, setS] = usePersistentState<S>("selfshield-settings", defaults);
-  const [active, setActive] = useState("family");
+  const [active, setActive] = useState(sections[0].id);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [limitText, setLimitText] = useState(String(defaults.approvalLimit));
+  const reduced = useReducedMotion();
+  const lockUntil = useRef(0);
+  const limitId = useId();
+  const deleteId = useId();
   const set = <K extends keyof S>(k: K) => (v: S[K]) => setS((p) => ({ ...p, [k]: v }));
+
+  // Keep the typed number in step with the stored limit (and the slider).
+  useEffect(() => setLimitText(String(s.approvalLimit)), [s.approvalLimit]);
+  const commitLimit = (raw: string) => {
+    const n = Math.round(Number(raw) / 50) * 50;
+    if (!Number.isFinite(n) || raw.trim() === "") return setLimitText(String(s.approvalLimit));
+    set("approvalLimit")(Math.min(LIMIT_MAX, Math.max(LIMIT_MIN, n)));
+  };
+
+  // Highlight the section in view; clicks scroll smoothly.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (Date.now() < lockUntil.current) return;
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) setActive(hit.target.id);
+      },
+      { rootMargin: "-90px 0px -60% 0px" },
+    );
+    sections.forEach((x) => {
+      const el = document.getElementById(x.id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+  const goTo = (id: string) => {
+    setActive(id);
+    lockUntil.current = Date.now() + 900;
+    const el = document.getElementById(id);
+    el?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    el?.focus({ preventScroll: true });
+  };
 
   const exportJson = () => {
     const blob = new Blob([JSON.stringify({ settings: s, actionRecord }, null, 2)], { type: "application/json" });
@@ -90,17 +135,22 @@ export default function SettingsPage() {
 
   return (
     <div className="-mt-2 grid gap-6 [&>*]:min-w-0 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)]">
-      <nav aria-label="Settings sections" className="lg:sticky lg:top-[calc(var(--preview-bar)_+_1.5rem)] lg:self-start">
+      <nav aria-label="Settings sections" className="sticky top-[var(--preview-bar)] z-20 -mx-4 bg-bg px-4 py-2 sm:-mx-6 sm:px-6 lg:top-[calc(var(--preview-bar)_+_1.5rem)] lg:mx-0 lg:self-start lg:bg-transparent lg:p-0">
         <ul className="no-scrollbar relative flex gap-1 overflow-x-auto lg:flex-col">
           {sections.map((x) => (
             <li key={x.id} className="shrink-0">
               <a
                 href={`#${x.id}`}
-                onClick={() => setActive(x.id)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  goTo(x.id);
+                }}
                 aria-current={active === x.id ? "true" : undefined}
                 className={cn(
                   "flex h-9 items-center whitespace-nowrap rounded-md px-3 body-sm",
-                  active === x.id ? "border border-rule bg-surface body-sm-strong text-ink" : "text-ink-soft hover:bg-surface-alt",
+                  active === x.id
+                    ? "relative border border-rule bg-surface body-sm-strong text-ink before:absolute before:-left-px before:inset-y-1.5 before:w-[3px] before:rounded-r-sm before:bg-zone-accent"
+                    : "border border-transparent text-ink-soft hover:bg-surface",
                 )}
               >
                 {x.label}
@@ -113,11 +163,50 @@ export default function SettingsPage() {
       <div className="flex min-w-0 flex-col gap-6">
         <Card id="limits" icon="shield-check" title="Limits & approvals" caption="How much SelfShield can prepare, and when it has to ask you again.">
           <SettingRow
-            label={`Passkey for anything above CAD ${approvalLimitCad.toLocaleString("en-CA")}`}
+            label={`Passkey for anything above CAD ${s.approvalLimit.toLocaleString("en-CA")}`}
             description="Face ID, Touch ID or your device PIN, bound to the exact amount and accounts."
             checked={s.passkeyAboveLimit}
             onChange={set("passkeyAboveLimit")}
           />
+          <div className="flex flex-col gap-2 border-b border-rule py-3.5">
+            <label htmlFor={`${limitId}-n`} className="body-sm-strong text-ink">
+              Approval limit
+            </label>
+            <p className="caption text-ink-muted">Above this, SelfShield asks for your passkey. Between CAD 100 and CAD 5,000.</p>
+            <div className="flex items-center gap-4">
+              <input
+                type="range"
+                aria-label="Approval limit"
+                aria-valuetext={`CAD ${s.approvalLimit.toLocaleString("en-CA")}`}
+                min={LIMIT_MIN}
+                max={LIMIT_MAX}
+                step={50}
+                value={s.approvalLimit}
+                onChange={(e) => set("approvalLimit")(Number(e.target.value))}
+                className="h-11 min-w-0 flex-1 cursor-pointer accent-[color:var(--zone-accent)]"
+              />
+              <span className="flex h-11 w-[132px] items-center gap-1.5 rounded-md border border-border-strong bg-surface px-3 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
+                <span className="body-sm text-ink-muted">CAD</span>
+                <input
+                  id={`${limitId}-n`}
+                  type="number"
+                  inputMode="numeric"
+                  min={LIMIT_MIN}
+                  max={LIMIT_MAX}
+                  step={50}
+                  value={limitText}
+                  onChange={(e) => {
+                    setLimitText(e.target.value);
+                    const n = Number(e.target.value);
+                    if (n >= LIMIT_MIN && n <= LIMIT_MAX) set("approvalLimit")(n);
+                  }}
+                  onBlur={(e) => commitLimit(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && commitLimit((e.target as HTMLInputElement).value)}
+                  className="min-w-0 flex-1 bg-transparent mono text-ink outline-none"
+                />
+              </span>
+            </div>
+          </div>
           <SettingRow label="Daily limit CAD 3,000" description="No more than this scheduled in one day, even with approval." checked={s.dailyLimit} onChange={set("dailyLimit")} />
           <SettingRow label="Expire unapproved actions after 24 h" description="Plans revert automatically if you don’t decide." checked={s.autoExpire} onChange={set("autoExpire")} />
         </Card>
@@ -165,31 +254,28 @@ export default function SettingsPage() {
         <Card id="notifications" icon="bell" title="Notifications & quiet hours" caption="You decide how often we get in touch.">
           <div className="flex flex-col gap-3 border-b border-rule py-3.5 sm:flex-row sm:items-center">
             <p id="freq-label" className="flex-1 body-sm-strong text-ink">Frequency</p>
-            <div role="radiogroup" aria-labelledby="freq-label" className="inline-flex self-start rounded-md bg-surface-alt p-1">
-              {(["As it happens", "Daily digest", "Only urgent"] as const).map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  role="radio"
-                  aria-checked={s.frequency === f}
-                  onClick={() => set("frequency")(f)}
-                  className={cn("h-8 rounded-[4px] px-3 caption", s.frequency === f ? "bg-surface caption-strong text-ink shadow-level-1" : "text-ink-muted")}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              labelledBy="freq-label"
+              options={frequencies.map((f) => ({ value: f, label: f }))}
+              value={s.frequency}
+              onChange={set("frequency")}
+              className="self-start"
+            />
           </div>
           <div className="flex flex-col gap-3 border-b border-rule py-3.5 sm:flex-row sm:items-center">
             <div className="flex flex-1 flex-col gap-0.5">
               <p className="body-sm-strong text-ink">Quiet hours</p>
               <p className="caption text-ink-muted">Only payments due within 24 hours break through.</p>
             </div>
-            <div className="flex gap-2">
-              <label className="sr-only" htmlFor="quiet-from">Quiet hours start</label>
-              <input id="quiet-from" type="time" value={s.quietFrom} onChange={(e) => set("quietFrom")(e.target.value)} className="h-10 rounded-md border border-border-strong bg-surface px-3 mono text-ink" />
-              <label className="sr-only" htmlFor="quiet-to">Quiet hours end</label>
-              <input id="quiet-to" type="time" value={s.quietTo} onChange={(e) => set("quietTo")(e.target.value)} className="h-10 rounded-md border border-border-strong bg-surface px-3 mono text-ink" />
+            <div className="flex items-end gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="caption-strong text-ink">From</span>
+                <input type="time" value={s.quietFrom} onChange={(e) => set("quietFrom")(e.target.value)} className="h-10 rounded-md border border-border-strong bg-surface px-3 mono text-ink" />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="caption-strong text-ink">To</span>
+                <input type="time" value={s.quietTo} onChange={(e) => set("quietTo")(e.target.value)} className="h-10 rounded-md border border-border-strong bg-surface px-3 mono text-ink" />
+              </label>
             </div>
           </div>
           <SettingRow label="Email me warnings too" description="As well as in the app." checked={s.emailWarnings} onChange={set("emailWarnings")} />
@@ -231,7 +317,16 @@ export default function SettingsPage() {
             <Button size="Small" variant="Secondary" onClick={exportJson}>Export all data (JSON)</Button>
             <Button size="Small" variant="Secondary" onClick={exportCsv}>Action record (CSV)</Button>
             <span className="flex-1" />
-            <Button size="Small" variant="Danger" onClick={() => setConfirmDelete(true)}>Delete account</Button>
+            <Button
+              size="Small"
+              variant="Danger"
+              onClick={() => {
+                setTyped("");
+                setConfirmDelete(true);
+              }}
+            >
+              Delete account
+            </Button>
           </div>
           <p className="caption text-ink-muted">Deletion removes personal data within 30 days. Records of actions you approved are kept, as required, and nothing else.</p>
         </Card>
@@ -241,20 +336,39 @@ export default function SettingsPage() {
         open={confirmDelete}
         onClose={() => setConfirmDelete(false)}
         title="Delete your SelfShield account?"
-        description="This is a demo with simulated accounts, so nothing is deleted. In the real product, personal data is removed within 30 days."
+        description="This can’t be undone. Personal data is removed within 30 days. This is a demo, so nothing is actually deleted."
       >
-        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <Button variant="Secondary" onClick={() => setConfirmDelete(false)}>Keep my account</Button>
-          <Button
-            variant="Danger"
-            onClick={() => {
-              setConfirmDelete(false);
-              toast("This is a demo, so no account was deleted.", "info");
-            }}
-          >
-            Delete account
-          </Button>
-        </div>
+        <form
+          className="flex flex-col gap-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (typed !== "DELETE") return;
+            setConfirmDelete(false);
+            toast("This is a demo, so no account was deleted.", "info");
+          }}
+        >
+          <label htmlFor={deleteId} className="flex flex-col gap-1.5">
+            <span className="body-sm-strong text-ink">Type DELETE to confirm</span>
+            <input
+              id={deleteId}
+              data-autofocus
+              value={typed}
+              onChange={(e) => setTyped(e.target.value)}
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              className="h-11 rounded-md border border-border-strong bg-surface px-3 mono text-ink"
+            />
+          </label>
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <Button variant="Secondary" onClick={() => setConfirmDelete(false)}>
+              Keep my account
+            </Button>
+            <Button type="submit" variant="Danger" disabled={typed !== "DELETE"}>
+              Delete account
+            </Button>
+          </div>
+        </form>
       </Dialog>
     </div>
   );

@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import Button from "./Button";
 import Icon from "./Icon";
 import PasskeyDialog from "./PasskeyDialog";
+import Sheet from "./Sheet";
 import TierBadge, { type Tier } from "./TierBadge";
 
 /** `shortAccount` / `shortPlace` are used on narrow (mobile) passes, as in the Figma mobile frame. */
@@ -61,9 +62,15 @@ export default function BoardingPass({
   className?: string;
 }) {
   const [passkeyOpen, setPasskeyOpen] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState(false);
   const needsPasskey = amountCad > limitCad;
 
-  const approve = () => (needsPasskey ? setPasskeyOpen(true) : onApprove());
+  // On phones, Approve first shows the pass as a bottom sheet to review, then the passkey prompt.
+  const approve = () => {
+    if (window.matchMedia("(max-width: 767px)").matches) setReviewOpen(true);
+    else if (needsPasskey) setPasskeyOpen(true);
+    else onApprove();
+  };
   const limitLabel = `CAD ${limitCad.toLocaleString("en-CA")}`;
 
   const End = ({ end, align }: { end: PassEnd; align: "start" | "end" }) => (
@@ -177,6 +184,42 @@ export default function BoardingPass({
           <p className="caption text-ink-muted">Over your {limitLabel} limit, so we’ll ask for your passkey.</p>
         )}
       </div>
+
+      <Sheet
+        open={reviewOpen}
+        onClose={() => setReviewOpen(false)}
+        title="Approve this transfer?"
+        description={`${from.code} → ${to.code}. Nothing moves until you confirm.`}
+        footer={
+          <>
+            <Button
+              className="flex-1"
+              onClick={() => {
+                setReviewOpen(false);
+                if (needsPasskey) setPasskeyOpen(true);
+                else onApprove();
+              }}
+            >
+              {needsPasskey ? "Continue to passkey" : "Approve"}
+            </Button>
+            <Button variant="Secondary" onClick={() => setReviewOpen(false)}>
+              Cancel
+            </Button>
+          </>
+        }
+      >
+        <dl className="flex flex-col divide-y divide-rule rounded-lg border border-rule">
+          {fields.map((f) => (
+            <div key={f.label} className="flex items-baseline justify-between gap-3 px-4 py-2.5">
+              <dt className="caption text-ink-muted">{f.label}</dt>
+              <dd className={cn("text-right body-sm-strong", f.tone === "secure" ? "text-secure" : "text-ink")}>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="caption text-ink-muted">
+          From {from.account} to {to.account}. Request <span className="mono">{requestId}</span>.
+        </p>
+      </Sheet>
 
       <PasskeyDialog
         open={passkeyOpen}

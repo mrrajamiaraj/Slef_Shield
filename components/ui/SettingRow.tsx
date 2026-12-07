@@ -27,7 +27,6 @@ export default function SettingRow({
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p id={labelId} className="body-sm-strong text-ink">
           {label}
-          {checked !== undefined && <span className="sr-only">{checked ? " (on)" : " (off)"}</span>}
         </p>
         {description && (
           <p id={descId} className="caption text-ink-muted">

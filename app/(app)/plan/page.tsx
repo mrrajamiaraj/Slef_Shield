@@ -2,18 +2,30 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import WorkHoursChart from "@/components/charts/WorkHoursChart";
+import BudgetRoute from "@/components/sections/BudgetRoute";
+import WorkHoursPlanner from "@/components/sections/WorkHoursPlanner";
 import CardHeader from "@/components/ui/CardHeader";
 import Icon from "@/components/ui/Icon";
 import RecommendationActions from "@/components/ui/RecommendationActions";
+import SectionTabs from "@/components/ui/SectionTabs";
+import SegmentedControl from "@/components/ui/SegmentedControl";
 import StatTile from "@/components/ui/StatTile";
 import StatusPill from "@/components/ui/StatusPill";
 import TierBadge from "@/components/ui/TierBadge";
 import { cn } from "@/lib/cn";
-import { budget, fmt, jobSearchFund, reservePlan, transferCompare, tuitionSchedule, workHours } from "@/lib/mock-data";
+import { budget, fmt, jobSearchFund, reservePlan, transferCompare, tuitionSchedule } from "@/lib/mock-data";
 
 const card = "rounded-xl border border-rule bg-surface";
 const periods = ["December 2026", "Winter term", "Next 12 months"] as const;
+const sectionTabs = [
+  { id: "budget", label: "Budget" },
+  { id: "reserve", label: "Reserve" },
+  { id: "tuition", label: "Tuition" },
+  { id: "transfers", label: "Transfers" },
+  { id: "hours", label: "Work hours" },
+  { id: "after", label: "After graduation" },
+];
+const section = "flex flex-col gap-4 outline-none";
 
 function Assumptions({ items }: { items: string[] }) {
   return (
@@ -33,37 +45,30 @@ export default function PlanPage() {
 
   return (
     <>
-      <div role="tablist" aria-label="Plan period" className="-mt-2 inline-flex self-start rounded-md bg-surface-alt p-1">
-        {periods.map((p) => (
-          <button
-            key={p}
-            role="tab"
-            type="button"
-            aria-selected={period === p}
-            onClick={() => setPeriod(p)}
-            className={cn(
-              "relative h-8 rounded-[4px] px-3 caption",
-              period === p
-                ? "bg-surface caption-strong text-ink shadow-level-1 after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:rounded-pill after:bg-zone-accent"
-                : "text-ink-muted hover:text-ink",
-            )}
-          >
-            {p}
-          </button>
-        ))}
-      </div>
+      <SectionTabs items={sectionTabs} label="Plan sections" className="-mt-4" />
 
-      <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-[minmax(0,1fr)_376px]">
-        <section aria-labelledby="budget-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
-          <div className="flex items-start gap-4">
+      <section id="budget" data-section tabIndex={-1} aria-labelledby="route-h" className={section}>
+        <div className={cn(card, "flex flex-col gap-2 p-5 sm:p-6")}>
+          <div className="flex flex-wrap items-start gap-4">
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <h2 id="route-h" className="title text-ink">Where December’s money goes</h2>
+              <p className="caption text-ink-muted">In CAD. Point at a bar to see what’s in it.</p>
+            </div>
+          </div>
+          <BudgetRoute />
+        </div>
+        <div aria-labelledby="budget-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
+          <div className="flex flex-wrap items-start gap-4">
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <h2 id="budget-h" className="title text-ink">{period === "December 2026" ? "December budget" : `Budget for ${period === "Winter term" ? "the winter term" : "the next 12 months"}`}</h2>
               <p className="caption text-ink-muted">{budget.caption}</p>
             </div>
-            <button type="button" className="inline-flex shrink-0 items-center gap-1 caption-strong text-primary hover:underline">
-              Edit categories
-              <Icon name="chevron-right" size={14} />
-            </button>
+            <SegmentedControl
+              label="Plan period"
+              options={periods.map((p) => ({ value: p, label: p }))}
+              value={period}
+              onChange={setPeriod}
+            />
           </div>
           <div className="relative overflow-x-auto">
             <table className="w-full min-w-[520px] text-left">
@@ -115,9 +120,11 @@ export default function PlanPage() {
               </tbody>
             </table>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section aria-labelledby="reserve-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
+      <div className="grid gap-6 [&>*]:min-w-0 lg:grid-cols-2">
+        <section id="reserve" data-section tabIndex={-1} aria-labelledby="reserve-h" className={cn(card, section, "p-5 sm:p-6")}>
           <div className="flex items-center gap-2">
             <TierBadge tier={1} />
           </div>
@@ -138,12 +145,13 @@ export default function PlanPage() {
             <p className="caption text-ink-muted">{reservePlan.note}</p>
           </div>
           <Assumptions items={reservePlan.assumptions} />
-          <RecommendationActions name="Reserve target" />
+          <RecommendationActions
+            name="Reserve target"
+            change={{ label: "Emergency fund target", value: reservePlan.recommended, min: 1000, max: 8000, step: 50, prefix: "CAD" }}
+          />
         </section>
-      </div>
 
-      <div className="grid gap-6 [&>*]:min-w-0 lg:grid-cols-2">
-        <section aria-labelledby="tuition-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
+        <section id="tuition" data-section tabIndex={-1} aria-labelledby="tuition-h" className={cn(card, section, "p-5 sm:p-6")}>
           <CardHeader title="Tuition savings" caption="How you’re saving for each instalment." link="Fee invoices" href="/plan" />
           <span id="tuition-h" className="sr-only">Tuition savings</span>
           {tuitionSchedule.map((t) => {
@@ -178,20 +186,9 @@ export default function PlanPage() {
           })}
         </section>
 
-        <section aria-labelledby="hours-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
-          <div className="flex flex-col gap-0.5">
-            <h2 id="hours-h" className="title text-ink">Work hours</h2>
-            <p className="caption text-ink-muted">Your planned shifts against your visa limit.</p>
-          </div>
-          <WorkHoursChart weeks={workHours.weeks} limit={workHours.limit} protection={workHours.protection} />
-          <p className="flex items-start gap-2 rounded-md bg-caution-tint px-4 py-3 caption text-ink-soft">
-            <Icon name="clock" size={16} className="mt-px shrink-0 text-caution" />
-            {workHours.note}
-          </p>
-        </section>
       </div>
 
-      <section aria-labelledby="compare-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
+      <section id="transfers" data-section tabIndex={-1} aria-labelledby="compare-h" className={cn(card, section, "p-5 sm:p-6")}>
         <div className="flex items-start gap-4">
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <h2 id="compare-h" className="title text-ink">One transfer or three?</h2>
@@ -230,10 +227,21 @@ export default function PlanPage() {
           </table>
         </div>
         <Assumptions items={transferCompare.assumptions} />
-        <RecommendationActions name="Staged transfer plan" />
+        <RecommendationActions
+          name="Staged transfer plan"
+          change={{ label: "Number of transfers", value: 3, min: 1, max: 4, suffix: "transfers" }}
+        />
       </section>
 
-      <section aria-labelledby="grad-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
+      <section id="hours" data-section tabIndex={-1} aria-labelledby="hours-h" className={cn(card, section, "p-5 sm:p-6")}>
+        <div className="flex flex-col gap-0.5">
+          <h2 id="hours-h" className="title text-ink">Work hours</h2>
+          <p className="caption text-ink-muted">Your planned shifts against your visa limit.</p>
+        </div>
+        <WorkHoursPlanner />
+      </section>
+
+      <section id="after" data-section tabIndex={-1} aria-labelledby="grad-h" className={cn(card, section, "p-5 sm:p-6")}>
         <div className="flex items-start gap-4">
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <h2 id="grad-h" className="title text-ink">After you graduate</h2>

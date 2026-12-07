@@ -3,20 +3,22 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useAssistant } from "@/components/assistant/AssistantContext";
 import ProjectionChart from "@/components/charts/ProjectionChart";
 import Button from "@/components/ui/Button";
 import CardHeader from "@/components/ui/CardHeader";
 import DepartureRow from "@/components/ui/DepartureRow";
 import Icon from "@/components/ui/Icon";
+import Popover from "@/components/ui/Popover";
+import PullToRefresh from "@/components/ui/PullToRefresh";
 import RunwayBoard from "@/components/ui/RunwayBoard";
 import RunwayWarning from "@/components/ui/RunwayWarning";
+import Sheet from "@/components/ui/Sheet";
 import StatusPill from "@/components/ui/StatusPill";
 import TierBadge from "@/components/ui/TierBadge";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 import {
-  accounts, awaitingApproval, departures, departuresSummary, essentialsPerMonth, fmt, fx, goodNews, goodNewsShort, pendingIncome,
+  accounts, awaitingApproval, billDetails, departures, departuresSummary, essentialsPerMonth, fmt, fx, goodNews, goodNewsShort, pendingIncome,
   projection, projectionShortfallIndex, projectionYDomain, reservePct, runway, runwayTrend, runwayWarning, scenarios,
 } from "@/lib/mock-data";
 
@@ -25,8 +27,9 @@ const card = "rounded-xl border border-rule bg-surface";
 export default function DashboardPage() {
   const router = useRouter();
   const toast = useToast();
-  const { openAssistant } = useAssistant();
   const [pendingConfirmed, setPendingConfirmed] = useState(false);
+  const [bill, setBill] = useState<number | null>(null);
+  const [updated, setUpdated] = useState(runway.updated);
   // Set by onboarding when setup finishes: the runway flaps count up to 4.6 once.
   const [countUp, setCountUp] = useState(false);
   useEffect(() => {
@@ -51,8 +54,10 @@ export default function DashboardPage() {
     return { ...s, name: hardestLabels[id] };
   });
 
+  const openBill = bill === null ? null : { ...departures[bill], ...billDetails[bill] };
+
   return (
-    <>
+    <PullToRefresh onRefresh={() => setUpdated("Updated just now")}>
       <RunwayWarning
         className="max-md:order-3"
         severity="Watch"
@@ -61,9 +66,22 @@ export default function DashboardPage() {
         mobileCause={runwayWarning.mobileCause}
         actions={[
           { label: "Send tuition in 3 parts (+0.7 mo)", onClick: () => router.push("/actions") },
-          { label: "Ask for a payment plan (+1.1 mo)", variant: "Secondary", onClick: () => router.push("/actions") },
-          { label: "Why?", variant: "Ghost", onClick: openAssistant, hideOnMobile: true },
+          { label: "Ask for a payment plan (+1.1 mo)", variant: "Secondary", onClick: () => router.push("/scenarios?response=plan") },
         ]}
+        extra={
+          <Popover label="Why?" title="Why your runway dropped" className="max-md:self-start">
+            <p className="body-sm text-ink-soft">
+              In September 1 CAD cost 84.10 taka. Today it costs 88.40, so the same BDT 120,000 from home buys about CAD 70 less
+              each month.
+            </p>
+            <p className="body-sm text-ink-soft">
+              Over the months left in your plan that adds up to about half a month of runway. Your spending hasn’t changed.
+            </p>
+            <Link href="/scenarios" className="caption-strong text-primary hover:underline">
+              See it in Scenarios
+            </Link>
+          </Popover>
+        }
       />
 
       <div className="grid gap-6 [&>*]:min-w-0 max-md:contents xl:grid-cols-[minmax(0,1fr)_376px]">
@@ -75,7 +93,7 @@ export default function DashboardPage() {
           statusText="On schedule"
           worstCase={runway.worstCase}
           sentence={runway.sentence}
-          updated={runway.updated}
+          updated={updated}
           trend={runwayTrend}
           countUp={countUp}
           footer={[
@@ -109,7 +127,7 @@ export default function DashboardPage() {
             </p>
             <p className="heading-2 text-ink">{runway.earliestShortage.date}</p>
             <p className="body-sm text-ink-soft">{runway.earliestShortage.text}</p>
-            <Link href="/scenarios" className="mt-1 inline-flex items-center gap-1 caption-strong text-primary hover:underline">
+            <Link href="/scenarios?scenario=S02" className="mt-1 inline-flex items-center gap-1 caption-strong text-primary hover:underline">
               See the three ways to close the gap
               <Icon name="arrow-right" size={14} />
             </Link>
@@ -198,8 +216,8 @@ export default function DashboardPage() {
               <span className="board-label w-[112px] text-board-muted">Status</span>
             </div>
             <ul aria-label="Upcoming payments">
-              {departures.map((d) => (
-                <DepartureRow key={`${d.date}-${d.destination}`} {...d} />
+              {departures.map((d, i) => (
+                <DepartureRow key={`${d.date}-${d.destination}`} {...d} onClick={() => setBill(i)} />
               ))}
             </ul>
           </div>
@@ -225,7 +243,7 @@ export default function DashboardPage() {
             <ul className="flex flex-col gap-3">
               {awaitingApproval.map((a) => (
                 <li key={a.title}>
-                  <Link href="/actions" className="flex items-center gap-3 rounded-lg bg-bg p-4 hover:bg-surface-alt">
+                  <Link href="/actions" className="card-interactive flex items-center gap-3 rounded-lg border border-rule bg-bg p-4">
                     <span className="flex min-w-0 flex-1 flex-col gap-2">
                       <TierBadge tier={2} className="self-start" />
                       <span className="body-sm-strong text-ink">{a.title}</span>
@@ -269,6 +287,46 @@ export default function DashboardPage() {
           </section>
         </div>
       </div>
-    </>
+
+      <Sheet
+        open={openBill !== null}
+        onClose={() => setBill(null)}
+        title={openBill?.destination.replace(" · ", ", ") ?? ""}
+        description={openBill ? `${openBill.amount}, due ${openBill.date}` : undefined}
+        footer={
+          <>
+            <Link href="/plan" className="inline-flex h-9 items-center rounded-md bg-primary px-3.5 caption-strong text-on-primary hover:bg-primary-pressed">
+              See it in Plan
+            </Link>
+            <Button size="Small" variant="Secondary" onClick={() => setBill(null)}>
+              Close
+            </Button>
+          </>
+        }
+      >
+        {openBill && (
+          <>
+            <StatusPill
+              status={openBill.status === "Paid" ? "Safe" : openBill.status === "Delayed" ? "Risk" : openBill.status === "Boarding" ? "Watch" : "Info"}
+              label={openBill.statusText}
+            />
+            <dl className="flex flex-col divide-y divide-rule rounded-lg border border-rule">
+              {[
+                ["Paid to", openBill.payee],
+                ["From", openBill.gate === "CHQ" ? accounts.chequing.name : openBill.gate],
+                ["How it’s paid", openBill.method],
+                ["History", openBill.history],
+              ].map(([k, v]) => (
+                <div key={k} className="flex flex-col gap-0.5 px-4 py-3">
+                  <dt className="caption text-ink-muted">{k}</dt>
+                  <dd className="body-sm text-ink">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="body-sm text-ink-soft">{openBill.note}</p>
+          </>
+        )}
+      </Sheet>
+    </PullToRefresh>
   );
 }

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import Button, { type ButtonVariant } from "./Button";
 import Icon from "./Icon";
@@ -17,6 +18,7 @@ export default function RunwayWarning({
   mobileTitle,
   mobileCause,
   actions,
+  extra,
   className,
 }: {
   severity?: "Watch" | "Risk";
@@ -26,6 +28,8 @@ export default function RunwayWarning({
   mobileTitle?: string;
   mobileCause?: string;
   actions: WarningAction[];
+  /** Rendered after the buttons, e.g. a "Why?" popover. */
+  extra?: ReactNode;
   className?: string;
 }) {
   const isRisk = severity === "Risk";
@@ -84,6 +88,7 @@ export default function RunwayWarning({
               {a.label}
             </Button>
           ))}
+          {extra}
         </div>
       </div>
     </section>

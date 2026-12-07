@@ -1,32 +1,44 @@
 "use client";
 
 import { useState } from "react";
+import RecoveryStepper from "@/components/sections/RecoveryStepper";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
-import StatusPill from "@/components/ui/StatusPill";
+import StatusPill, { type Status } from "@/components/ui/StatusPill";
 import TierBadge from "@/components/ui/TierBadge";
 import Toggle from "@/components/ui/Toggle";
 import { useToast } from "@/components/ui/Toast";
 import { cn } from "@/lib/cn";
 import { recovery } from "@/lib/mock-data";
+import { usePersistentState } from "@/lib/use-persistent-state";
 
 const card = "rounded-xl border border-rule bg-surface";
+
+/** Evidence moves Needed → Requested → Uploaded → Sent, then back to Needed. */
+const evidenceStates = ["Needed", "Requested", "Uploaded", "Sent"] as const;
+type EvidenceState = (typeof evidenceStates)[number];
+const evidenceStatus: Record<EvidenceState, Status> = { Needed: "Risk", Requested: "Watch", Uploaded: "Info", Sent: "Safe" };
+const initialEvidence: Record<string, EvidenceState> = Object.fromEntries(
+  recovery.evidence.map((e) => [e.item, e.label === "Received" ? "Uploaded" : e.label === "Requested" ? "Requested" : "Needed"]),
+);
 
 export default function RecoveryPage() {
   const toast = useToast();
   const [active, setActive] = useState(true);
-  const [step, setStep] = useState(recovery.currentStep);
-  const [showAll, setShowAll] = useState(false);
   const [attachNote, setAttachNote] = useState(false);
-  const total = recovery.steps.length;
-  const done = step >= total;
-  const current = recovery.steps[Math.min(step, total - 1)];
+  const [evidence, setEvidence] = usePersistentState<Record<string, EvidenceState>>("selfshield-evidence", initialEvidence);
+  const inHand = Object.values(evidence).filter((v) => v === "Uploaded" || v === "Sent").length;
+  const cycle = (item: string) =>
+    setEvidence((e) => {
+      const i = evidenceStates.indexOf(e[item] ?? "Needed");
+      return { ...e, [item]: evidenceStates[(i + 1) % evidenceStates.length] };
+    });
 
   if (!active) {
     return (
       <section className={cn(card, "flex flex-col items-start gap-4 p-6")}>
         <h2 className="heading-3 text-ink">Recovery mode is off</h2>
-        <p className="body-sm text-ink-soft">Warnings are back on. Your progress ({Math.min(step, total)} of {total} steps) is saved.</p>
+        <p className="body-sm text-ink-soft">Alerts are back on. Your progress through the steps is saved.</p>
         <Button onClick={() => setActive(true)} icon="heart">
           Start recovery again
         </Button>
@@ -62,88 +74,7 @@ export default function RecoveryPage() {
 
       <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-[minmax(0,1fr)_350px]">
         <div className="flex min-w-0 flex-col gap-6">
-          <section aria-labelledby="step-h" className="flex flex-col gap-5 rounded-xl border border-zone-accent bg-surface p-5 sm:p-7">
-            <div className="flex items-center gap-3">
-              <p className="flex-1 overline text-zone-deep">
-                Next 72 hours: step {Math.min(step + 1, total)} of {total}
-              </p>
-              <ol className="flex items-center gap-1.5" aria-label={`Step ${Math.min(step + 1, total)} of ${total}`}>
-                {recovery.steps.map((s, i) => (
-                  <li
-                    key={s.title}
-                    aria-current={i === step ? "step" : undefined}
-                    className={cn(
-                      "h-1.5 rounded-pill",
-                      i === step ? "w-5 bg-zone-accent" : i < step ? "w-1.5 bg-zone-accent" : "w-1.5 bg-zone-accent opacity-30",
-                    )}
-                  >
-                    <span className="sr-only">
-                      {s.title} {i < step ? "(done)" : i === step ? "(current)" : ""}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            {done ? (
-              <>
-                <h2 id="step-h" className="heading-1 text-ink">All five steps are done.</h2>
-                <p className="body text-ink-soft">The appeal is with the committee. SelfShield will tell you when anything needs you again.</p>
-                <Button variant="Secondary" className="self-start" onClick={() => setStep(0)}>
-                  Review the steps
-                </Button>
-              </>
-            ) : (
-              <>
-                <h2 id="step-h" className="heading-1 text-ink" tabIndex={-1}>
-                  {current.title}
-                </h2>
-                <p className="body text-ink-soft">{current.body}</p>
-                <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                  {current.meta.map((m, i) => (
-                    <li key={m} className="flex items-center gap-1.5 caption text-ink-soft">
-                      <Icon name={i === 0 ? "clock" : i === 1 ? "calendar" : "phone"} size={16} className="text-ink-muted" />
-                      {m}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <Button
-                    onClick={() => {
-                      setStep((s) => s + 1);
-                      toast(`Step ${step + 1} done.`);
-                      window.setTimeout(() => document.getElementById("step-h")?.focus(), 0);
-                    }}
-                  >
-                    {current.cta}
-                  </Button>
-                  <Button variant="Secondary" onClick={() => toast("We’ll remind you tomorrow at 09:00", "info")}>
-                    Remind me tomorrow
-                  </Button>
-                  <span className="flex-1" />
-                  <Button variant="Ghost" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>
-                    {showAll ? "Hide steps" : `See all ${total} steps`}
-                  </Button>
-                </div>
-              </>
-            )}
-            {showAll && (
-              <ol className="flex flex-col gap-2 border-t border-rule pt-4">
-                {recovery.steps.map((s, i) => (
-                  <li key={s.title} className="flex items-start gap-3">
-                    <span
-                      className={cn(
-                        "flex size-6 shrink-0 items-center justify-center rounded-pill caption-strong",
-                        i < step ? "bg-secure-tint text-secure" : i === step ? "bg-primary text-on-primary" : "bg-surface-alt text-ink-muted",
-                      )}
-                    >
-                      {i < step ? <Icon name="check" size={14} label="done" /> : i + 1}
-                    </span>
-                    <span className={cn("body-sm", i < step ? "text-ink-muted line-through" : "text-ink")}>{s.title}</span>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </section>
+          <RecoveryStepper appeal={recovery.appeal} attachNote={attachNote} onAttachNote={setAttachNote} />
 
           <div className="grid gap-4 sm:grid-cols-3">
             {recovery.triage.map((t) => (
@@ -171,10 +102,7 @@ export default function RecoveryPage() {
                 <h2 id="award-h" className="title text-ink">What you need to keep the {recovery.award.name}</h2>
                 <p className="caption text-ink-muted">{recovery.award.condition}</p>
               </div>
-              <button type="button" className="inline-flex shrink-0 items-center gap-1 caption-strong text-primary hover:underline">
-                Edit weights
-                <Icon name="chevron-right" size={14} />
-              </button>
+
             </div>
             <div className="flex flex-col gap-2 rounded-lg bg-primary-wash p-5 sm:flex-row sm:items-start sm:gap-6">
               <div className="flex flex-col gap-1">
@@ -240,14 +168,26 @@ export default function RecoveryPage() {
 
           <section aria-labelledby="ev-h" className={cn(card, "flex flex-col gap-2 p-5")}>
             <h2 id="ev-h" className="title text-ink">Evidence checklist</h2>
-            <p className="caption text-ink-muted">You have 3 of the 5 things your appeal needs.</p>
-            <ul className="flex flex-col">
-              {recovery.evidence.map((e) => (
-                <li key={e.item} className="flex items-center gap-3 border-b border-rule py-3 last:border-b-0">
-                  <span className="flex-1 caption text-ink">{e.item}</span>
-                  <StatusPill status={e.status} label={e.label} />
-                </li>
-              ))}
+            <p className="caption text-ink-muted" aria-live="polite">
+              You have {inHand} of the {recovery.evidence.length} things your appeal needs. Tap one to move it along.
+            </p>
+            <ul className="flex flex-col gap-2 pt-1">
+              {recovery.evidence.map((e) => {
+                const state = evidence[e.item] ?? "Needed";
+                return (
+                  <li key={e.item}>
+                    <button
+                      type="button"
+                      onClick={() => cycle(e.item)}
+                      aria-label={`${e.item}: ${state}. Mark as ${evidenceStates[(evidenceStates.indexOf(state) + 1) % evidenceStates.length].toLowerCase()}`}
+                      className="card-interactive flex w-full items-center gap-3 rounded-md border border-rule bg-surface px-3 py-2.5 text-left"
+                    >
+                      <span className="flex-1 caption text-ink">{e.item}</span>
+                      <StatusPill status={evidenceStatus[state]} label={state} />
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </section>
 
@@ -266,10 +206,7 @@ export default function RecoveryPage() {
                 <span className="sr-only">{attachNote ? " Currently on." : " Currently off."}</span>
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <Button size="Small" variant="Secondary">Edit draft</Button>
-              <Button size="Small" variant="Ghost">Review before sending</Button>
-            </div>
+            <p className="caption text-ink-muted">Step 4 above walks you through reading and sending it.</p>
           </section>
 
           <section aria-labelledby="talk-h" className={cn(card, "flex flex-col gap-3 p-5")}>

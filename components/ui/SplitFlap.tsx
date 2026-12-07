@@ -1,18 +1,20 @@
 import { cn } from "@/lib/cn";
 
 /**
- * One character on its own flap. Flips once on mount (CSS `.flap-anim`);
+ * One character on its own flap. With `animate` it flips once on mount (CSS `.flap-anim`, 600ms);
  * under prefers-reduced-motion the same class fades instead.
  */
 export default function SplitFlap({
   char,
   size = "L",
   delay = 0,
+  animate = true,
   className,
 }: {
   char: string;
   size?: "L" | "S";
   delay?: number;
+  animate?: boolean;
   className?: string;
 }) {
   const L = size === "L";
@@ -29,7 +31,8 @@ export default function SplitFlap({
       <span className={cn("absolute inset-x-0 top-0 bg-board-ink opacity-5", L ? "h-11" : "h-5")} />
       <span
         className={cn(
-          "flap-anim absolute inset-0 flex items-center justify-center text-board-amber",
+          animate && "flap-anim",
+          "absolute inset-0 flex items-center justify-center text-board-amber",
           L ? "board-digit-l" : "board-digit-s",
         )}
         style={{ animationDelay: `${delay}ms` }}
@@ -48,17 +51,19 @@ export default function SplitFlap({
 export function SplitFlapText({
   value,
   size = "L",
+  animate = true,
   className,
 }: {
   value: string;
   size?: "L" | "S";
+  animate?: boolean;
   className?: string;
 }) {
   return (
     <span className={cn("inline-flex items-end", size === "L" ? "gap-1.5" : "gap-1", className)}>
       <span className="sr-only">{value}</span>
       {value.split("").map((c, i) => (
-        <SplitFlap key={`${i}-${c}`} char={c} size={size} delay={i * 90} />
+        <SplitFlap key={`${i}-${c}`} char={c} size={size} delay={i * 90} animate={animate} />
       ))}
     </span>
   );

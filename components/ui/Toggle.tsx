@@ -2,7 +2,10 @@
 
 import { cn } from "@/lib/cn";
 
-/** 40 × 24 switch inside a 44 × 44 hit target. */
+/**
+ * 40 × 24 switch inside a 44 × 44 hit target. Click or Space toggles; the knob slides in 200ms.
+ * Exposed as a toggle button (aria-pressed) whose text says On or Off for screen readers.
+ */
 export default function Toggle({
   checked,
   onChange,
@@ -13,7 +16,7 @@ export default function Toggle({
 }: {
   checked: boolean;
   onChange?: (next: boolean) => void;
-  /** Accessible name; the visible row label should be linked via aria-labelledby where possible. */
+  /** Accessible name, e.g. the row label. */
   label?: string;
   disabled?: boolean;
   id?: string;
@@ -23,9 +26,7 @@ export default function Toggle({
     <button
       id={id}
       type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
+      aria-pressed={checked}
       disabled={disabled}
       onClick={() => onChange?.(!checked)}
       className={cn(
@@ -33,17 +34,22 @@ export default function Toggle({
         className,
       )}
     >
+      <span className="sr-only">
+        {label ? `${label}: ` : ""}
+        {checked ? "On" : "Off"}
+      </span>
       <span
         aria-hidden
         className={cn(
-          "relative block h-6 w-10 rounded-pill transition-colors",
+          "relative block h-6 w-10 rounded-pill transition-colors duration-200",
           checked ? "bg-primary" : "bg-border-strong",
         )}
       >
         <span
           className={cn(
-            "absolute top-[3px] size-[18px] rounded-pill bg-surface shadow-level-1 transition-[left]",
-            checked ? "left-[19px]" : "left-[3px]",
+            "absolute left-[3px] top-[3px] size-[18px] rounded-pill bg-surface shadow-level-1",
+            "transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none",
+            checked ? "translate-x-4" : "translate-x-0",
           )}
         />
       </span>

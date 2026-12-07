@@ -9,7 +9,10 @@ const statusStyle: Record<DepartureStatus, string> = {
   Delayed: "border-board-stop text-board-stop",
 };
 
-/** Upcoming obligation as a departures-board row: date, destination, amount, account, status. */
+/**
+ * Upcoming obligation as a departures-board row: date, destination, amount, account, status.
+ * With `onClick` the row is a button (Enter/Space) that lifts on hover.
+ */
 export default function DepartureRow({
   date,
   destination,
@@ -17,6 +20,7 @@ export default function DepartureRow({
   gate,
   status,
   statusText,
+  onClick,
   className,
 }: {
   date: string;
@@ -25,15 +29,11 @@ export default function DepartureRow({
   gate: string;
   status: DepartureStatus;
   statusText?: string;
+  onClick?: () => void;
   className?: string;
 }) {
-  return (
-    <li
-      className={cn(
-        "grid grid-cols-[64px_1fr_auto] items-center gap-x-3 gap-y-1 border-b border-board-seam bg-board-bg px-4 py-[11px] last:border-b-0 sm:flex sm:gap-4",
-        className,
-      )}
-    >
+  const inner = (
+    <>
       <span className="board-row text-board-amber sm:w-[72px] sm:shrink-0">{date}</span>
       <span className="board-row min-w-0 truncate text-board-ink sm:flex-1">{destination}</span>
       <span
@@ -48,6 +48,23 @@ export default function DepartureRow({
       <span className="board-row hidden text-board-muted sm:block sm:w-10 sm:shrink-0" title="Account">
         {gate}
       </span>
+    </>
+  );
+  const layout = "grid w-full grid-cols-[64px_1fr_auto] items-center gap-x-3 gap-y-1 px-4 py-[11px] text-left sm:flex sm:gap-4";
+  return (
+    <li className={cn("border-b border-board-seam bg-board-bg last:border-b-0", className)}>
+      {onClick ? (
+        <button
+          type="button"
+          onClick={onClick}
+          aria-label={`${destination}, ${amount}, ${date}, ${statusText ?? status}. Show details`}
+          className={cn(layout, "card-interactive border border-transparent outline-offset-[-2px] hover:bg-board-flap")}
+        >
+          {inner}
+        </button>
+      ) : (
+        <div className={layout}>{inner}</div>
+      )}
     </li>
   );
 }

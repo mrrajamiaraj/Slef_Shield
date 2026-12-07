@@ -16,6 +16,8 @@ const tone = {
 } as const;
 
 /** Eased steps from 0.0 to the target, shown once; reduced motion jumps straight to the value. */
+let flapsShown = false;
+
 function useCountUp(target: number, enabled: boolean) {
   const [value, setValue] = useState(target);
   useEffect(() => {
@@ -217,6 +219,11 @@ export default function RunwayBoard({
   className?: string;
 }) {
   const shown = useCountUp(runway, countUp);
+  // Flaps flip on the first load of the app only; after client-side navigation they stay still.
+  const [flip] = useState(() => !flapsShown);
+  useEffect(() => {
+    flapsShown = true;
+  }, []);
   const compact = variant === "compact";
 
   return (
@@ -241,7 +248,7 @@ export default function RunwayBoard({
 
       <div className={cn("flex flex-col", compact ? "gap-4" : "gap-6 sm:flex-row sm:items-center sm:gap-7")}>
         <div className="flex items-end gap-1.5" aria-live={countUp ? "polite" : undefined}>
-          <SplitFlapText value={shown.toFixed(1)} />
+          <SplitFlapText value={shown.toFixed(1)} animate={flip || countUp} />
           <div className={cn("flex flex-col gap-0.5 pb-1.5", compact ? "pl-1.5" : "pl-2")}>
             <span className="board-heading text-board-ink">Months</span>
             <span className="board-label text-board-muted">of runway</span>
