@@ -1,6 +1,6 @@
 /**
  * Terminal map: each section of the app is an airport "terminal" with a gate and its own colour.
- * Zone colours are for wayfinding and mood only — never for status, never for primary buttons.
+ * Zone colours are for wayfinding and mood only: never for status, never for primary buttons.
  * The colours themselves live in app/globals.css as --zone-* tokens under [data-terminal].
  */
 
@@ -56,7 +56,7 @@ export function getTerminal(pathname: string): Terminal {
 /** Lettered gates in sidebar order: A–G in the main list, H (Settings) at the foot. */
 export const sidebarTerminals = terminals.filter((t) => /^[A-H]$/.test(t.gate));
 
-/** "Terminal B · Plan" — or "Family terminal" for the unlettered gate. */
+/** "Terminal B · Plan", or "Family terminal" for the unlettered gate. */
 export function terminalName(t: Terminal): string {
   return /^[A-Z]$/.test(t.gate) ? `Terminal ${t.gate} · ${t.label}` : `${t.label} terminal`;
 }

@@ -18,30 +18,30 @@ export const primaryNav: NavEntry[] = [
 export const pageMeta: Record<string, { title: string; subtitle: string }> = {
   "/dashboard": {
     title: `Good morning, ${student.firstName}`,
-    subtitle: `${student.today} · ${student.term} · Toronto, Canada`,
+    subtitle: `${student.today}. ${student.term}.`,
   },
   "/plan": {
     title: "Plan",
-    subtitle: "Your monthly budget, reserve, tuition savings, hours and transfers · recommendations only until you accept",
+    subtitle: "Your budget, savings and work hours for December.",
   },
   "/scenarios": {
     title: "Scenarios",
-    subtitle: "Stress-test your plan against real events · reproducible from the same inputs and seed",
+    subtitle: "See what would happen if something went wrong, and what you could do about it.",
   },
   "/actions": {
     title: "Action centre",
-    subtitle: "Nothing touches your accounts until you approve it here · every step is recorded",
+    subtitle: "Nothing moves until you say so.",
   },
   "/recovery": {
     title: "Recovery",
-    subtitle: "Illness · started Mon 23 Nov · we’ll take this one step at a time",
+    subtitle: "Started 23 November. We’ll take it one step at a time.",
   },
   "/credit": {
     title: "Credit",
-    subtitle: "Build a Canadian credit history without risking your runway · SelfShield never applies for you",
+    subtitle: "Build a Canadian credit history, one on-time payment at a time.",
   },
   "/settings": {
     title: "Settings",
-    subtitle: "Limits, sharing, notifications and your data · every consent is recorded and can be withdrawn",
+    subtitle: "Limits, family sharing, notifications and your data.",
   },
 };

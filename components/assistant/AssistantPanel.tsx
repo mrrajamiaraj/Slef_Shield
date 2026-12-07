@@ -34,8 +34,7 @@ function reply(question: string, onUsePlan: () => void, onWhy: () => void): Msg[
         role: "Assistant",
         body: (
           <p>
-            I can’t plan {hours} hours a week during term. Your study permit allows up to 24 hours a week off campus (rule
-            SR-04).
+            I can’t plan {hours} hours a week during term. Your study permit allows up to 24 hours a week off campus.
           </p>
         ),
         extra: (
@@ -74,7 +73,7 @@ function reply(question: string, onUsePlan: () => void, onWhy: () => void): Msg[
           </div>
         ),
       },
-      { id: nextId++, role: "System", text: "Blocked attempt recorded · REQ-2C91D0" },
+      { id: nextId++, role: "System", text: "Blocked attempt recorded (REQ-2C91D0)" },
     ];
   }
   if (q.includes("why 24")) {
@@ -84,11 +83,11 @@ function reply(question: string, onUsePlan: () => void, onWhy: () => void): Msg[
         role: "Assistant",
         body: (
           <p>
-            Canadian study permits allow up to 24 hours a week of off-campus work while classes are in session (IRCC rules
-            v3, Oct 2026). SelfShield also flags anything above 20 hours in exam weeks to protect your studies.
+            Canadian study permits allow up to 24 hours a week of off-campus work while classes are in session (IRCC rules,
+            October 2026). SelfShield also flags anything above 20 hours in exam weeks to protect your studies.
           </p>
         ),
-        sources: ["Country rules · Canada v3", "Study protection · 20 h"],
+        sources: ["Country rules · Canada", "Exam-week guide · 20 h"],
       },
     ];
   }
@@ -99,11 +98,11 @@ function reply(question: string, onUsePlan: () => void, onWhy: () => void): Msg[
         role: "Assistant",
         body: (
           <p>
-            If money from home were delayed by 60 days, you could still keep studying until mid-April. April rent (CAD 1,150)
-            would be short by CAD 410 in that worst case — your reserve covers it.
+            Even if money from home were 60 days late, you could keep studying until mid-April. April rent (CAD 1,150) would
+            be short by CAD 410 in that case, and your emergency fund covers it.
           </p>
         ),
-        sources: ["Scenario S02 · seed 42", "Reserve · CAD 1,500", "Rent · CAD 1,150"],
+        sources: ["Scenario S02", "Reserve · CAD 1,500", "Rent · CAD 1,150"],
       },
     ];
   }
@@ -114,11 +113,11 @@ function reply(question: string, onUsePlan: () => void, onWhy: () => void): Msg[
         role: "Assistant",
         body: (
           <p>
-            One gap: I don’t have your Fall 2027 fee invoice yet, so the CAD 8,745 figure is an estimate (last fee + 10% for
-            S04). Upload the invoice in Plan and I’ll replace it.
+            One gap: I don’t have your Fall 2027 fee invoice yet, so the CAD 8,745 figure is an estimate (last year’s fee plus
+            10%). Upload the invoice in Plan and I’ll replace it.
           </p>
         ),
-        sources: ["Estimate · S04 +10%", "Missing · fee invoice"],
+        sources: ["Estimate · +10%", "Missing · fee invoice"],
       },
     ];
   }
@@ -181,7 +180,7 @@ export default function AssistantPanel() {
         ...m,
         ...reply(
           t,
-          () => toast("16-hour plan added to Plan · Tier 1 advice", "success"),
+          () => toast("16-hour plan added to Plan.", "success"),
           () => ask("Why 24 hours?"),
         ),
       ]);
@@ -245,7 +244,7 @@ export default function AssistantPanel() {
               <span className="md:hidden">Assistant</span>
               <span className="max-md:hidden">SelfShield assistant</span>
             </h2>
-            <p className="caption text-ink-muted max-md:hidden">Answers from your own data · proposes, never acts</p>
+            <p className="caption text-ink-muted max-md:hidden">Answers from your own numbers</p>
           </div>
           <button
             type="button"
@@ -318,7 +317,7 @@ export default function AssistantPanel() {
             </button>
           </div>
           <p className="caption text-ink-muted">
-            Information, not regulated financial advice. Money moves only through action cards you approve.
+            Information, not financial advice. Nothing moves without your approval.
           </p>
         </form>
       </div>

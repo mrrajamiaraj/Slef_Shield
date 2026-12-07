@@ -14,21 +14,21 @@ import { cn } from "@/lib/cn";
 import { accounts, fmt } from "@/lib/mock-data";
 
 const steps = [
-  { title: "Welcome", done: "Canada · study permit · 24 h/week loaded", hint: "Profile & visa · country, permit, work limit" },
+  { title: "Welcome", done: "Canada, study permit, 24 hours a week", hint: "Country, permit and work limit" },
   { title: "Accounts", done: "2 sandbox accounts connected", hint: "Sandbox accounts only" },
-  { title: "Income", done: "4 sources · 3 confirmed", hint: "Earnings, family, scholarship" },
+  { title: "Income", done: "4 sources, 3 confirmed", hint: "Earnings, family, scholarship" },
   { title: "Obligations", done: "Tuition, rent, essentials", hint: "Tuition, rent, essentials" },
-  { title: "Scholarship conditions", done: "B+ (3.3) · renews May", hint: "Minimum grade, renewal dates" },
+  { title: "Scholarship conditions", done: "B+ (3.3), renews in May", hint: "Minimum grade, renewal dates" },
   { title: "Academic dates", done: "Terms and exams added", hint: "Terms, exams, working availability" },
 ];
 
 type Income = { id: string; icon: IconName; name: string; meta: string; amount: string; cadence: string; confirmed: boolean; expandable?: boolean };
 
 const initialIncome: Income[] = [
-  { id: "family", icon: "family", name: "Family support", meta: "From Farida Rahman · Padma Savings (sim)", amount: "BDT 120,000", cadence: "Monthly · 5th", confirmed: true },
+  { id: "family", icon: "family", name: "Family support", meta: "From Farida Rahman · Padma Savings", amount: "BDT 120,000", cadence: "Monthly · 5th", confirmed: true },
   { id: "award", icon: "graduation", name: "Graduate Merit Award", meta: "Lakeshore University · conditions in step 5", amount: "CAD 3,000", cadence: "Each term · 10 Jan, 10 May", confirmed: true },
-  { id: "job", icon: "briefcase", name: "Library job · Lakeshore Library", meta: "Off-campus · signed contract", amount: "CAD 18.00 / h", cadence: "", confirmed: true, expandable: true },
-  { id: "ta", icon: "briefcase", name: "TA contract · Fall term", meta: "Department of Computer Science · unsigned", amount: "CAD 3,200", cadence: "Lump sum · if signed", confirmed: false },
+  { id: "job", icon: "briefcase", name: "Library job at Lakeshore Library", meta: "Off-campus · signed contract", amount: "CAD 18.00 / h", cadence: "", confirmed: true, expandable: true },
+  { id: "ta", icon: "briefcase", name: "TA contract, fall term", meta: "Department of Computer Science · unsigned", amount: "CAD 3,200", cadence: "Lump sum · if signed", confirmed: false },
 ];
 
 function Segmented({ confirmed, onChange, name }: { confirmed: boolean; onChange: (v: boolean) => void; name: string }) {
@@ -62,7 +62,7 @@ function StepHeading({ n, label, title, intro }: { n: number; label: string; tit
   return (
     <div className="flex flex-col gap-3">
       <p className="overline text-primary">
-        Step {n} of {steps.length} · {label}
+        Step {n} of {steps.length}: {label}
       </p>
       <h1 id="step-heading" tabIndex={-1} className="font-serif text-[30px] font-semibold leading-[38px] tracking-[-0.4px] text-ink outline-none sm:text-[40px] sm:leading-[48px]">
         {title}
@@ -91,12 +91,12 @@ export default function OnboardingPage() {
   const h = Number(hours) || 0;
   const hoursHelper =
     h > 24
-      ? "Above your 24 h limit (Canada, study permit). SelfShield can’t plan this (SR-04)."
+      ? "That’s over the 24-hour limit on your Canadian study permit, so SelfShield can’t plan it."
       : h > 20
-        ? "Within your 24 h limit, but above 20 h — we’ll flag exam weeks."
+        ? "Within your 24-hour limit. We’ll flag exam weeks over 20 hours."
         : "Your limit: 24 h (Canada, study permit). We flag anything over 20.";
 
-  // Move focus to the new step's heading when the step changes — never on first load.
+  // Move focus to the new step's heading when the step changes, never on first load.
   // Comparing with the previous step stays correct when effects run twice (React Strict Mode).
   const prevStep = useRef(step);
   useEffect(() => {
@@ -111,13 +111,13 @@ export default function OnboardingPage() {
         JSON.stringify({ step, income, hours, schedule, currency, profile, scholar, dates, savedAt: new Date().toISOString() }),
       );
     } catch {
-      /* storage unavailable — progress is kept for this session only */
+      /* storage unavailable: progress is kept for this session only */
     }
   };
 
   const saveAndLeave = () => {
     save();
-    toast(`Saved at step ${step + 1} of ${steps.length} · finish setup any time`, "info");
+    toast(`Saved at step ${step + 1} of ${steps.length}. Finish setup any time.`, "info");
     router.push("/dashboard");
   };
 
@@ -130,7 +130,7 @@ export default function OnboardingPage() {
       } catch {
         /* no animation without storage */
       }
-      toast("Setup complete · your runway is ready");
+      toast("Setup complete. Your runway is ready.");
       router.push("/dashboard");
       return;
     }
@@ -146,12 +146,12 @@ export default function OnboardingPage() {
               n={1}
               label="Welcome"
               title="Welcome to SelfShield, Nadia."
-              intro="Six short steps build your financial picture: where you study, your sandbox accounts, income, obligations, scholarship conditions and term dates. About 6 minutes — you can save and finish later at any point."
+              intro="Six short steps build your financial picture: where you study, your sandbox accounts, income, obligations, scholarship conditions and term dates. It takes about 6 minutes, and you can save and finish later."
             />
             <ul className="grid gap-3 sm:grid-cols-3" aria-label="What SelfShield promises">
               {[
                 { icon: "shield-check" as IconName, text: "Nothing moves without your approval" },
-                { icon: "lock" as IconName, text: "Sandbox accounts only · no banking passwords" },
+                { icon: "lock" as IconName, text: "Sandbox accounts only, no banking passwords" },
                 { icon: "eye" as IconName, text: "You choose what family can see" },
               ].map((p) => (
                 <li key={p.text} className="flex items-start gap-2.5 rounded-lg bg-primary-wash p-3.5 caption-strong text-ink">
@@ -164,7 +164,7 @@ export default function OnboardingPage() {
             <p className="caption text-ink-muted">Your host country and permit set the work-hour limits and rules SelfShield checks against.</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <InputField label="Host country" helper="Sets your work-hour limit from the country rules table." value={profile.host} options={["Canada", "United Kingdom", "Australia"]} onChange={(v) => setProfile((p) => ({ ...p, host: v }))} />
-              <InputField label="Permit" helper="Study permit · off-campus work allowed." value={profile.permit} options={["Study permit", "Co-op work permit"]} onChange={(v) => setProfile((p) => ({ ...p, permit: v }))} />
+              <InputField label="Permit" helper="Off-campus work is allowed." value={profile.permit} options={["Study permit", "Co-op work permit"]} onChange={(v) => setProfile((p) => ({ ...p, permit: v }))} />
               <InputField label="Home country" helper="Used for exchange rates and family transfers." value={profile.home} options={["Bangladesh", "Nigeria", "India", "Pakistan"]} onChange={(v) => setProfile((p) => ({ ...p, home: v }))} />
               <InputField label="Programme" helper="Helps us estimate time to first salary." value={profile.programme} onChange={(v) => setProfile((p) => ({ ...p, programme: v }))} />
             </div>
@@ -173,12 +173,12 @@ export default function OnboardingPage() {
       case 1:
         return (
           <Panel>
-            <StepHeading n={2} label="Accounts" title="Connect your sandbox accounts." intro="Release 1.0 uses simulated accounts only. We never ask for banking passwords." />
+            <StepHeading n={2} label="Accounts" title="Connect your sandbox accounts." intro="This version uses simulated accounts only. We never ask for banking passwords." />
             {[accounts.chequing, accounts.savings].map((a) => (
               <div key={a.name} className="flex flex-wrap items-center gap-4 rounded-lg border border-rule bg-surface p-4">
                 <span className={cn("flex size-10 items-center justify-center rounded-md caption-strong text-on-primary", a.currency === "CAD" ? "bg-fx-host" : "bg-fx-home")}>{a.currency}</span>
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="body-sm-strong text-ink">{a.name} (sim)</span>
+                  <span className="body-sm-strong text-ink">{a.name}</span>
                   <span className="caption text-ink-muted">{a.city} · ••{a.last4}</span>
                 </span>
                 <span className="figure-m text-ink">{a.currency} {fmt(a.balance, a.currency === "CAD" ? 2 : 0)}</span>
@@ -194,7 +194,7 @@ export default function OnboardingPage() {
               n={3}
               label="Income"
               title="Where does your money come from?"
-              intro="Mark each one confirmed or pending. Only confirmed money counts toward your runway; pending money is shown beside it."
+              intro="Mark each one confirmed or pending. Only confirmed money counts toward your runway. Pending money is shown beside it."
             />
             <ul className="mt-4 flex flex-col gap-3">
               {income.map((it) => (
@@ -232,7 +232,7 @@ export default function OnboardingPage() {
               onClick={() =>
                 setIncome((xs) => [
                   ...xs,
-                  { id: `new-${xs.length}`, icon: "plus", name: "Other income", meta: "Add details later", amount: "CAD 0", cadence: "—", confirmed: false },
+                  { id: `new-${xs.length}`, icon: "plus", name: "Other income", meta: "Add details later", amount: "CAD 0", cadence: "Not set", confirmed: false },
                 ])
               }
               className="flex h-12 items-center justify-center gap-2 rounded-xl border border-dashed border-border-strong body-sm-strong text-primary hover:bg-primary-wash"
@@ -323,12 +323,12 @@ export default function OnboardingPage() {
           })}
         </ol>
         <p className="lg:hidden caption-strong text-primary-tint">
-          Step {step + 1} of {steps.length} · {steps[step].title}
+          Step {step + 1} of {steps.length}: {steps[step].title}
         </p>
         <div className="flex-1 max-lg:hidden" />
         <p className="flex items-start gap-3 rounded-md bg-primary px-4 py-3.5 caption text-primary-tint max-lg:hidden">
           <Icon name="lock" size={18} className="shrink-0" />
-          We never ask for banking passwords. Release 1.0 uses sandbox accounts only — no real money moves.
+          We never ask for banking passwords. This version uses sandbox accounts only, so no real money moves.
         </p>
       </aside>
 

@@ -34,7 +34,7 @@ export default function ActionCard({
   details?: Array<{ label: string; value: string; strong?: boolean }>;
   reason?: string;
   runway?: { before: number; after: number; delta: number };
-  checks?: Array<{ label: string; rule: string }>;
+  checks?: string[];
   footer: ReactNode;
   children?: ReactNode;
   className?: string;
@@ -113,15 +113,12 @@ export default function ActionCard({
 
       {checks && (
         <div className="flex flex-col gap-2 px-5 py-4 sm:px-6">
-          <p className="overline text-ink-muted">
-            Safety layer · {checks.length} of {checks.length} passed
-          </p>
+          <p className="overline text-ink-muted">Safety checks passed</p>
           <ul className="flex flex-col gap-2">
             {checks.map((c) => (
-              <li key={c.rule} className="flex items-center gap-2">
+              <li key={c} className="flex items-center gap-2">
                 <Icon name="check" size={16} className="text-secure" />
-                <span className="flex-1 caption text-ink-soft">{c.label}</span>
-                <span className="mono text-ink-subtle">{c.rule}</span>
+                <span className="flex-1 caption text-ink-soft">{c}</span>
               </li>
             ))}
           </ul>

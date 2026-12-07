@@ -10,7 +10,7 @@ export default function SimulatedBadge({ compact = false, className }: { compact
         compact ? "px-2 py-1" : "py-2 pl-2.5 pr-3",
         className,
       )}
-      title="Simulated accounts — no real money or banking passwords are ever used"
+      title="Simulated accounts. No real money or banking passwords are ever used."
     >
       <Icon name="shield" size={14} />
       {compact ? (

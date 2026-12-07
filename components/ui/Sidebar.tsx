@@ -13,7 +13,7 @@ import NavItem from "./NavItem";
 
 /**
  * 248 px sidebar at ≥1280 px; a 72 px icon rail from 768 px; hidden below 768 px
- * (MobileTabBar takes over). The "Simulated accounts" notice is persistent.
+ * (MobileTabBar takes over).
  */
 export default function Sidebar({ className }: { className?: string }) {
   const pathname = usePathname();
@@ -41,15 +41,6 @@ export default function Sidebar({ className }: { className?: string }) {
       </nav>
 
       <div className="flex-1" />
-
-      <div className="flex flex-col gap-1.5 rounded-md border border-primary-tint bg-primary-wash px-3.5 py-3 max-xl:items-center max-xl:px-2">
-        <p className="flex items-center gap-2 caption-strong text-primary-pressed">
-          <Icon name="shield" size={16} label="Simulated accounts" className="xl:hidden" />
-          <Icon name="shield" size={16} className="max-xl:hidden" />
-          <span className="max-xl:sr-only">Simulated accounts</span>
-        </p>
-        <p className="caption text-ink-muted max-xl:sr-only">No real money or banking passwords are ever used.</p>
-      </div>
 
       <Link
         href="/recovery"

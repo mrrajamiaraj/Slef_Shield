@@ -21,7 +21,7 @@ const contributions = [
 ];
 
 /**
- * Family view — read-only, separate layout, no approve buttons. Shows only what the
+ * Family view: read-only, separate layout, no approve buttons. Shows only what the
  * student chose to share in Settings → Family sharing (read from the same saved settings).
  */
 export default function FamilyPage() {
@@ -40,7 +40,7 @@ export default function FamilyPage() {
         </Link>
         <span className="inline-flex items-center gap-1.5 rounded-pill bg-surface-alt px-3 py-1.5 caption-strong text-ink-soft">
           <Icon name="eye" size={14} />
-          Family view · read only
+          Family view, read only
         </span>
         <span className="flex-1" />
         <SimulatedBadge compact />
@@ -114,7 +114,7 @@ export default function FamilyPage() {
 
           <p className="flex items-center gap-2 rounded-md bg-surface-alt px-4 py-3 caption text-ink-soft">
             <Icon name="lock" size={14} className="shrink-0" />
-            Balances, transactions and any recovery documents are private to {student.firstName} (FR-FAM-01, FR-FAM-03).
+            Balances, transactions and any recovery documents are private to {student.firstName}.
           </p>
         </main>
       </div>

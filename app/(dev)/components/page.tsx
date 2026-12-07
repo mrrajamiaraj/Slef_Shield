@@ -158,7 +158,7 @@ export default function ComponentsPage() {
           ))}
         </Section>
 
-        <Section title="Status pill" note="Colour + word + glyph — never colour alone.">
+        <Section title="Status pill" note="Colour, word and icon. Never colour alone.">
           <div className="flex flex-wrap gap-3">
             <StatusPill status="Safe" />
             <StatusPill status="Watch" />
@@ -177,7 +177,7 @@ export default function ComponentsPage() {
           </div>
         </Section>
 
-        <Section title="Brand mark · Nav item · chips">
+        <Section title="Brand mark, nav item and chips">
           <div className="flex flex-wrap items-center gap-6">
             <Logo />
             <Logo compact />
@@ -192,7 +192,7 @@ export default function ComponentsPage() {
           </div>
         </Section>
 
-        <Section title="Sidebar · desktop" note="248 px at ≥1280 px, 72 px rail from 768 px, hidden below 768 px.">
+        <Section title="Sidebar, desktop" note="248 px at ≥1280 px, 72 px rail from 768 px, hidden below 768 px.">
           <div className="h-[760px] overflow-hidden rounded-lg border border-rule">
             <Sidebar className="!sticky !top-0 !h-full" />
           </div>
@@ -200,11 +200,11 @@ export default function ComponentsPage() {
 
         <Section title="Top bar">
           <div className="overflow-hidden rounded-lg border border-rule bg-bg">
-            <TopBar title={`Good morning, ${student.firstName}`} subtitle={`${student.today} · ${student.term}`} runway={runway.months} />
+            <TopBar title={`Good morning, ${student.firstName}`} subtitle={`${student.today}. ${student.term}.`} runway={runway.months} />
           </div>
         </Section>
 
-        <Section title="Ticker · flight-info strip" note="Live clocks; marquee pauses on hover; static with reduced motion.">
+        <Section title="Ticker" note="Live clocks. The strip pauses on hover and stays still with reduced motion.">
           <Ticker items={tickerItems} className="rounded-md" />
           <TickerCompact rate={fx.rate.toFixed(2)} className="max-w-[328px]" />
         </Section>
@@ -216,18 +216,18 @@ export default function ComponentsPage() {
           </div>
         </Section>
 
-        <Section title="RunwayBoard · hero">
+        <Section title="Runway board">
           <RunwayBoard
             runway={runway.months}
             threshold={runway.threshold}
             axis={runway.axis}
-            statusText="On schedule · above threshold"
+            statusText="On schedule"
             worstCase={runway.worstCase}
             sentence={runway.sentence}
             updated={runway.updated}
             trend={runwayTrend}
             footer={[
-              { label: "Next departure", value: "Tuition · 15 Jan", tone: "amber" },
+              { label: "Next big payment", value: "Tuition, 15 Jan", tone: "amber" },
               { label: "Covered until", value: runway.coveredUntil, tone: "go" },
             ]}
             className="max-w-[712px]"
@@ -238,13 +238,13 @@ export default function ComponentsPage() {
             runway={runway.months}
             threshold={runway.threshold}
             axis={runway.axis.slice(0, 6)}
-            statusText={`On schedule · threshold ${runway.threshold.toFixed(1)} mo`}
+            statusText="On schedule"
             sentence={runway.sentence}
             className="max-w-[328px]"
           />
         </Section>
 
-        <Section title="Departures row" note="Paid · Boarding · On time · Delayed">
+        <Section title="Departures row" note="Paid, boarding, on time and delayed.">
           <ul className="max-w-[680px] overflow-hidden rounded-lg">
             <DepartureRow {...departures[0]} />
             <DepartureRow {...departures[4]} />
@@ -253,7 +253,7 @@ export default function ComponentsPage() {
           </ul>
         </Section>
 
-        <Section title="ActionCard · Boarding pass" note={`Approve opens the passkey dialog because the amount is above CAD ${approvalLimitCad}.`}>
+        <Section title="Boarding pass" note={`Approve opens the passkey dialog because the amount is above CAD ${approvalLimitCad}.`}>
           <BoardingPass
             {...transferPassProps}
             busy={busy}
@@ -261,10 +261,10 @@ export default function ComponentsPage() {
               setBusy(true);
               window.setTimeout(() => {
                 setBusy(false);
-                toast(`Converted and recorded · ${pendingTransfer.requestId}`);
+                toast(`Converted and recorded (${pendingTransfer.requestId}).`);
               }, 1200);
             }}
-            onReject={() => toast("Rejected and recorded", "info")}
+            onReject={() => toast("Rejected and recorded.", "info")}
             className="max-w-[800px]"
           />
         </Section>
@@ -280,10 +280,10 @@ export default function ComponentsPage() {
 
         <div className="grid gap-10 lg:grid-cols-2">
           <Section title="Card header">
-            <CardHeader title="Upcoming obligations" caption="Next 60 days · essentials first" link="View all" href="#" />
+            <CardHeader title="Coming up" caption="Rent, tuition and bills for the next two months." link="View all" href="#" />
           </Section>
           <Section title="Stat tile">
-            <StatTile label="Host balance · CAD" value="4,820.55" caption={`${accounts.chequing.name} (sim)`} className="max-w-[260px]" />
+            <StatTile label="Balance in Canada (CAD)" value="4,820.55" caption={accounts.chequing.name} className="max-w-[260px]" />
           </Section>
         </div>
 
@@ -293,16 +293,16 @@ export default function ComponentsPage() {
           </div>
         </Section>
 
-        <Section title="Runway warning" note="Watch · Risk">
+        <Section title="Runway warning" note="Watch and risk.">
           {(["Watch", "Risk"] as const).map((s) => (
             <RunwayWarning
               key={s}
               severity={s}
               {...runwayWarning}
               actions={[
-                { label: "Send tuition in 3 transfers · +0.7 mo" },
-                { label: "Ask for a payment plan · +1.1 mo", variant: "Secondary" },
-                { label: "Why am I seeing this?", variant: "Ghost" },
+                { label: "Send tuition in 3 parts (+0.7 mo)" },
+                { label: "Ask for a payment plan (+1.1 mo)", variant: "Secondary" },
+                { label: "Why?", variant: "Ghost" },
               ]}
             />
           ))}
@@ -314,18 +314,18 @@ export default function ComponentsPage() {
             tier={2}
             expiry={pendingTransfer.expiresIn}
             title="Convert BDT 180,000 to CAD 2,036"
-            subtitle="Transfer 1 of 3 · Tuition due 15 Jan"
-            from={{ code: "BDT", name: "Padma Savings (sim)", meta: "Home · ••4821", tone: "home" }}
-            to={{ code: "CAD", name: "Lakeshore Chequing (sim)", meta: "Host · ••0937", tone: "host" }}
+            subtitle="Transfer 1 of 3. Tuition is due 15 Jan."
+            from={{ code: "BDT", name: "Padma Savings", meta: "Home · ••4821", tone: "home" }}
+            to={{ code: "CAD", name: "Lakeshore Chequing", meta: "Host · ••0937", tone: "host" }}
             details={[
               { label: "Exchange rate", value: "1 CAD = 88.40 BDT · held 10 min" },
-              { label: "Fee · BridgeRemit (approved channel)", value: "CAD 9.00" },
+              { label: "Fee (BridgeRemit)", value: "CAD 9.00" },
               { label: "You receive", value: "CAD 2,036.00", strong: true },
               { label: "Arrives", value: "Fri 4 Dec · 42 days before due" },
             ]}
             reason={pendingTransfer.reason}
             runway={{ before: 4.6, after: 5.3, delta: 0.7 }}
-            checks={pendingTransfer.checks.map((c) => ({ label: c.long, rule: c.rule }))}
+            checks={pendingTransfer.checks}
             footer={
               <>
                 <Button variant="Secondary">Reject</Button>
@@ -379,7 +379,7 @@ export default function ComponentsPage() {
           />
         </Section>
 
-        <Section title="Mobile tab bar" note="Fixed to the bottom below 768 px — resize the window to see it.">
+        <Section title="Mobile tab bar" note="Fixed to the bottom below 768 px. Resize the window to see it.">
           <p className="body-sm text-ink-muted">Home · Plan · Actions · Recovery · More</p>
         </Section>
       </main>

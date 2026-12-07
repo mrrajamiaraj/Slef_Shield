@@ -21,8 +21,8 @@ const BARS: Array<[number, number]> = [
 ];
 
 /**
- * Every money action is a boarding pass: route, amount, rate, fee, arrival, runway effect,
- * tier and expiry on the ticket; Approve / Reject on the stub. Approve opens a passkey
+ * A money action shown as a boarding pass: route, amount, rate, fee, arrival, runway effect,
+ * tier and expiry on the ticket; Approve and Reject on the stub. Approve opens a passkey
  * re-auth dialog when the amount is above the approval limit.
  */
 export default function BoardingPass({
@@ -47,7 +47,7 @@ export default function BoardingPass({
   to: PassEnd;
   fields: PassField[];
   reason: string;
-  checks: Array<{ label: string; rule: string }>;
+  checks: string[];
   tier?: Tier;
   expiry: string;
   passenger: string;
@@ -127,15 +127,17 @@ export default function BoardingPass({
 
         <p className="body-sm text-ink-soft">Why: {reason}</p>
 
-        <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5" aria-label="Safety checks passed">
-          {checks.map((c) => (
-            <li key={c.rule} className="flex items-center gap-1.5">
-              <Icon name="check" size={14} className="text-secure" />
-              <span className="caption text-ink-soft">{c.label}</span>
-              <span className="mono text-ink-faint">{c.rule}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-col gap-1.5">
+          <p id={`${requestId}-checks`} className="overline text-ink-muted">Safety checks passed</p>
+          <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5" aria-labelledby={`${requestId}-checks`}>
+            {checks.map((c) => (
+              <li key={c} className="flex items-center gap-1.5">
+                <Icon name="check" size={14} className="text-secure" />
+                <span className="caption text-ink-soft">{c}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       {/* Perforation */}
@@ -172,9 +174,7 @@ export default function BoardingPass({
           Reject
         </Button>
         {needsPasskey && (
-          <p className="caption text-ink-muted">
-            Above your {limitLabel} limit · passkey needed
-          </p>
+          <p className="caption text-ink-muted">Over your {limitLabel} limit, so we’ll ask for your passkey.</p>
         )}
       </div>
 

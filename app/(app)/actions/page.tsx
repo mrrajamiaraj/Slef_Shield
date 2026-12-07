@@ -76,10 +76,10 @@ export default function ActionsPage() {
       const { date } = stamp();
       setStamps((s) => [{ type: "Recorded", date, ref: pendingTransfer.requestId }, ...s]);
       log([
-        { actor: "Sim bank", event: "Converted BDT 180,000 → CAD 2,036 · arrives Fri 4 Dec", tool: "fx.convert · T2", requestId: pendingTransfer.requestId, result: "Succeeded" },
+        { actor: "Sim bank", event: "Converted BDT 180,000 → CAD 2,036, arrives Fri 4 Dec", tool: "fx.convert · T2", requestId: pendingTransfer.requestId, result: "Succeeded" },
         { actor: "You", event: "Approved with passkey: convert BDT 180,000", tool: "fx.convert · T2", requestId: pendingTransfer.requestId, result: "Executed" },
       ]);
-      toast(`Converted and recorded · ${pendingTransfer.requestId}`);
+      toast(`Converted and recorded (${pendingTransfer.requestId}).`);
     }, 1600);
   };
 
@@ -88,7 +88,7 @@ export default function ActionsPage() {
     const { date } = stamp();
     setStamps((s) => [{ type: "Blocked", date, ref: pendingTransfer.requestId }, ...s]);
     log([{ actor: "You", event: "Rejected: convert BDT 180,000 (transfer 1 of 3)", tool: "fx.convert · T2", requestId: pendingTransfer.requestId, result: "Rejected" }]);
-    toast(`Rejected and recorded · ${pendingTransfer.requestId}`, "info");
+    toast(`Rejected and recorded (${pendingTransfer.requestId}).`, "info");
   };
 
   const exportRecord = (kind: "csv" | "json") => {
@@ -134,7 +134,7 @@ export default function ActionsPage() {
             onClick={() => {
               setScheduled((xs) => xs.filter((x) => x.id !== s.id));
               log([{ actor: "You", event: `Cancelled scheduled: ${s.title}`, tool: "scheduler.cancel · T2", requestId: s.id, result: "Cancelled" }]);
-              toast(`Cancelled and recorded · ${s.id}`, "info");
+              toast(`Cancelled and recorded (${s.id}).`, "info");
             }}
           >
             Cancel
@@ -149,7 +149,7 @@ export default function ActionsPage() {
       <div className="flex flex-wrap items-start gap-3">
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <h2 id="record-h" className="title text-ink">Action record</h2>
-          <p className="caption text-ink-muted">Every proposal, safety check, approval, rejection, execution and failure · kept for the life of your account (FR-ACT-04)</p>
+          <p className="caption text-ink-muted">Every proposal, check, approval and rejection, kept for as long as you have an account.</p>
         </div>
         <Button size="Small" variant="Secondary" icon="download" onClick={() => exportRecord("csv")}>
           Export CSV
@@ -160,7 +160,7 @@ export default function ActionsPage() {
       </div>
       <div className="flex flex-col gap-3 rounded-lg border border-rule bg-surface-alt p-4 sm:p-5">
         <div className="flex flex-wrap justify-between gap-2">
-          <p className="board-label text-brass-text">Your passport · page 12</p>
+          <p className="overline text-brass-text">Your passport, page 12</p>
           <p className="caption text-ink-muted">Every action leaves a stamp. Nothing is ever removed.</p>
         </div>
         <ul className="relative -mx-2 flex gap-0 overflow-x-auto pb-1" aria-label="Recent stamps">
@@ -176,7 +176,7 @@ export default function ActionsPage() {
           <caption className="sr-only">Action record, newest first</caption>
           <thead>
             <tr className="bg-bg">
-              {["Time", "Actor", "Event", "Tool · tier", "Request ID", "Result"].map((h) => (
+              {["Time", "Actor", "Event", "Tool and tier", "Request ID", "Result"].map((h) => (
                 <th key={h} scope="col" className="px-3 py-2.5 overline text-ink-muted">{h}</th>
               ))}
             </tr>
@@ -202,7 +202,7 @@ export default function ActionsPage() {
       </div>
       <p className="flex items-center gap-2 caption text-ink-muted">
         <Icon name="lock" size={14} />
-        Showing {record.length} of {actionRecordTotal + record.length - initialRecord.length} entries · included in your data export · blocked attempts are always recorded (SR-08)
+        Showing {record.length} of {actionRecordTotal + record.length - initialRecord.length} entries. They’re all in your data export, and blocked attempts are always recorded.
       </p>
     </section>
   );
@@ -235,8 +235,8 @@ export default function ActionsPage() {
       <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`} className="flex flex-col gap-6">
         {tab === "pending" && (
           <>
-            <p className="board-label text-zone-deep">
-              Now boarding · {pendingCount ? `1 of ${pendingCount}` : "0"} awaiting you
+            <p className="overline text-zone-deep">
+              {pendingCount ? `Now boarding: 1 of ${pendingCount} waiting for you` : "Nothing is waiting for you"}
             </p>
             {transfer === "pending" || transfer === "executing" ? (
               <BoardingPass
@@ -252,7 +252,7 @@ export default function ActionsPage() {
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <p className="body-sm-strong text-ink">
-                    {transfer === "done" ? "Converted BDT 180,000 → CAD 2,036 · arrives Fri 4 Dec" : "Transfer 1 of 3 rejected · nothing moved"}
+                    {transfer === "done" ? "Converted BDT 180,000 to CAD 2,036. It arrives Fri 4 Dec." : "Transfer 1 of 3 rejected. Nothing moved."}
                   </p>
                   <p className="caption text-ink-muted">
                     {transfer === "done" ? `Runway ${pendingTransfer.runwayBefore} → ${pendingTransfer.runwayAfter} mo` : "SelfShield will suggest another way to cover 15 Jan."} · <span className="mono">{pendingTransfer.requestId}</span>
@@ -308,7 +308,7 @@ export default function ActionsPage() {
                       onClick={() => {
                         setLetter("rejected");
                         log([{ actor: "You", event: "Rejected: payment-plan request", tool: "mail.send · T2", requestId: paymentPlanRequest.requestId, result: "Rejected" }]);
-                        toast("Rejected and recorded · nothing sent", "info");
+                        toast("Rejected. Nothing was sent.", "info");
                       }}
                     >
                       Reject
@@ -325,14 +325,14 @@ export default function ActionsPage() {
                         const { date } = stamp();
                         setStamps((s) => [{ type: "Approved", date, ref: paymentPlanRequest.requestId }, ...s]);
                         log([{ actor: "You", event: "Approved sending: payment-plan request to fee office", tool: "mail.send · T2", requestId: paymentPlanRequest.requestId, result: "Sent" }]);
-                        toast(`Request sent and recorded · ${paymentPlanRequest.requestId}`);
+                        toast(`Request sent and recorded (${paymentPlanRequest.requestId}).`);
                       }}
                     >
                       Approve sending
                     </Button>
                   </div>
                 ) : (
-                  <StatusPill status={letter === "sent" ? "Safe" : "Risk"} label={letter === "sent" ? "Sent · recorded" : "Rejected · recorded"} className="self-start" />
+                  <StatusPill status={letter === "sent" ? "Safe" : "Risk"} label={letter === "sent" ? "Sent and recorded" : "Rejected and recorded"} className="self-start" />
                 )}
               </section>
 
@@ -363,13 +363,13 @@ export default function ActionsPage() {
           <section className={cn(card, "flex flex-col p-5 sm:p-6")} aria-label="Limits">
             <SettingRow
               label={`Ask for a passkey above CAD ${approvalLimitCad.toLocaleString("en-CA")}`}
-              description="Any single action above this amount needs Face ID, Touch ID or your device PIN (SR-06)."
+              description="Anything over this amount needs Face ID, Touch ID or your device PIN."
               checked={limits.passkey}
               onChange={(v) => setLimits((l) => ({ ...l, passkey: v }))}
             />
             <SettingRow
               label="Daily limit CAD 3,000"
-              description="SelfShield will not schedule more than this in one day, even with approval."
+              description="SelfShield won’t schedule more than this in one day, even with your approval."
               checked={limits.daily}
               onChange={(v) => setLimits((l) => ({ ...l, daily: v }))}
             />

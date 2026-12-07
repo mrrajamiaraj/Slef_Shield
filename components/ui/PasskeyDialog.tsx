@@ -5,7 +5,7 @@ import { useState } from "react";
 import Button from "./Button";
 import Dialog from "./Dialog";
 
-/** Simulated passkey re-authentication for actions above the approval limit (SR-06). */
+/** Simulated passkey re-authentication for actions above the approval limit. */
 export default function PasskeyDialog({
   open,
   onClose,
@@ -46,11 +46,11 @@ export default function PasskeyDialog({
         <div className="flex min-w-0 flex-col gap-0.5">
           <p className="body-sm-strong text-ink">{checking ? "Waiting for your passkey…" : "Use Face ID, Touch ID or your device PIN"}</p>
           <p className="caption text-ink-muted">
-            Approval token bound to <span className="mono">{requestId}</span> and these exact values (SR-02).
+            Your approval is locked to <span className="mono">{requestId}</span> and these exact amounts.
           </p>
         </div>
       </div>
-      <p className="caption text-ink-muted">Simulated accounts — no real money moves.</p>
+      <p className="caption text-ink-muted">These are simulated accounts. No real money moves.</p>
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <Button variant="Secondary" onClick={onClose} disabled={checking}>
           Cancel

@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 type Week = { week: string; hours: number; kind: "term" | "flag" | "break" };
 
 const fill = { term: "var(--primary)", flag: "var(--caution)", break: "var(--ink-faint)" } as const;
-const kindLabel = { term: "Term · within limits", flag: "Flagged · above study protection", break: "Scheduled break" } as const;
+const kindLabel = { term: "Within limits", flag: "Over 20 hours in exam weeks", break: "Scheduled break" } as const;
 
 /** Planned shifts vs visa limit and study-protection threshold, with aria summary and table toggle. */
 export default function WorkHoursChart({
@@ -52,7 +52,6 @@ export default function WorkHoursChart({
                 <th scope="row" className="py-2 body-sm-strong text-ink">{w.week}</th>
                 <td className="py-2 text-right mono text-ink-soft">{w.hours} h</td>
                 <td className={cn("py-2 pl-4 caption-strong", w.kind === "flag" ? "text-caution" : "text-ink-soft")}>
-                  {w.kind === "flag" ? "⚑ " : ""}
                   {kindLabel[w.kind]}
                 </td>
               </tr>
@@ -68,7 +67,7 @@ export default function WorkHoursChart({
                 tickLine={false}
                 axisLine={false}
                 interval={0}
-                tick={{ fill: "var(--ink-muted)", fontSize: 11, fontFamily: "var(--font-code)" }}
+                tick={{ fill: "var(--ink-muted)", fontSize: 11, fontFamily: "var(--font-board-mono)" }}
               />
               <YAxis hide domain={[0, 30]} />
               <ReferenceLine y={limit} stroke="var(--critical)" strokeWidth={1.5} />
@@ -85,15 +84,15 @@ export default function WorkHoursChart({
       <ul className="flex flex-col gap-1.5" aria-label="Legend">
         <li className="flex items-center gap-2 caption text-ink-soft">
           <span aria-hidden className="size-2.5 bg-critical" />
-          Visa limit · {limit} h/week in term · Canada study permit, off-campus (IRCC, rules v3, Oct 2026)
+          Visa limit: {limit} h a week off campus during term (IRCC, October 2026)
         </li>
         <li className="flex items-center gap-2 caption text-ink-soft">
           <span aria-hidden className="size-2.5 bg-caution" />
-          Study protection · {protection} h/week in term · flagged, not blocked
+          Over {protection} h a week in term. We flag it, we don’t block it.
         </li>
         <li className="flex items-center gap-2 caption text-ink-soft">
           <span aria-hidden className="size-2.5 bg-ink-faint" />
-          Scheduled break · full-time work allowed
+          Break, full-time work allowed
         </li>
       </ul>
     </figure>

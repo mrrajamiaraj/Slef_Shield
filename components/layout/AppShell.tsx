@@ -57,10 +57,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           <BellButton count={3} />
         </div>
         <TickerCompact rate={fx.rate.toFixed(2)} className="mx-4 md:hidden" />
-        <Ticker
-          items={[{ label: `Terminal ${terminal.gate}`, value: terminal.label, tone: "zone", terminal: terminal.id }, ...tickerItems]}
-          className="max-md:hidden"
-        />
+        <Ticker items={tickerItems} className="max-md:hidden" />
         <TerminalBand terminal={terminal.id} className="max-md:mt-3" />
         <TopBar title={meta.title} subtitle={meta.subtitle} runway={runway.months} terminal={terminal} />
         <main id="main" tabIndex={-1} className="flex min-w-0 flex-1 flex-col gap-6 px-4 pb-16 outline-none sm:px-6 lg:px-10">

@@ -13,7 +13,7 @@ export default function RecommendationActions({ name }: { name: string }) {
   if (state !== "open") {
     return (
       <div className="flex flex-wrap items-center gap-3">
-        <StatusPill status={state === "accepted" ? "Safe" : "Info"} label={state === "accepted" ? "Accepted · added to plan" : "Rejected · recorded"} />
+        <StatusPill status={state === "accepted" ? "Safe" : "Info"} label={state === "accepted" ? "Accepted and added" : "Rejected and recorded"} />
         <Button size="Small" variant="Ghost" onClick={() => setState("open")}>
           Undo
         </Button>
@@ -39,7 +39,7 @@ export default function RecommendationActions({ name }: { name: string }) {
         variant="Secondary"
         onClick={() => {
           setState("rejected");
-          toast(`${name} rejected · recorded`, "info");
+          toast(`${name} rejected.`, "info");
         }}
       >
         Reject

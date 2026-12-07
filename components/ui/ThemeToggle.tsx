@@ -29,7 +29,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      /* storage unavailable — theme still applies for this session */
+      /* storage unavailable: theme still applies for this session */
     }
     setTheme(next);
   };

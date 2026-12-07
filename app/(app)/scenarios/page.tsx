@@ -107,11 +107,11 @@ export default function ScenariosPage() {
             setRerunning(true);
             window.setTimeout(() => {
               setRerunning(false);
-              toast("Library re-run · 10 scenarios · seed 42 · results unchanged");
+              toast("All 10 scenarios checked again. Nothing changed.");
             }, 1500);
           }}
         >
-          Re-run library
+          Check again
         </Button>
         <Button size="Small" onClick={() => document.getElementById("combine")?.focus()}>
           Build a combination
@@ -121,8 +121,8 @@ export default function ScenariosPage() {
       <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-[400px_minmax(0,1fr)]">
         <section aria-labelledby="lib-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
           <div className="flex flex-col gap-0.5">
-            <h2 id="lib-h" className="heading-3 text-ink">Library · Appendix A</h2>
-            <p className="caption text-ink-muted">Sorted by runway under each scenario</p>
+            <h2 id="lib-h" className="heading-3 text-ink">All scenarios</h2>
+            <p className="caption text-ink-muted">The ones that would hurt most come first.</p>
           </div>
           <ul className="flex flex-col gap-1">
             {sorted.map((s) => {
@@ -146,7 +146,7 @@ export default function ScenariosPage() {
                     </span>
                     <span className="flex flex-col items-end">
                       <span className={cn("figure-m", watch ? "text-caution" : "text-ink")}>{s.runway.toFixed(1)} mo</span>
-                      <span className={cn("caption", watch ? "text-caution" : "text-secure")}>{watch ? "▲ Watch" : "✓ Covered"}</span>
+                      <span className={cn("caption", watch ? "text-caution" : "text-secure")}>{watch ? "Watch" : "Covered"}</span>
                     </span>
                   </button>
                 </li>
@@ -159,14 +159,11 @@ export default function ScenariosPage() {
           <section aria-labelledby="sc-h" className={cn(card, "flex flex-col gap-5 p-5 sm:p-6")}>
             <div className="flex flex-wrap items-start gap-3">
               <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <p className="overline text-zone-deep">
-                  {selected.id} · Based on {selected.basis.toLowerCase()}
-                </p>
+                <p className="overline text-zone-deep">Based on {selected.basis.toLowerCase()}</p>
                 <h2 id="sc-h" className="heading-2 text-ink">
                   {isEarnings ? `Earnings stop for ${inputs.weeks} weeks` : selected.name}
                 </h2>
               </div>
-              <TierBadge tier={0} />
             </div>
             <div className="grid gap-6 [&>*]:min-w-0 sm:grid-cols-3">
               <Slider
@@ -201,8 +198,8 @@ export default function ScenariosPage() {
               />
             </div>
             <p className="caption text-ink-muted">
-              Default {selected.defaults.weeks} weeks
-              {load(inputs) > load(selected.defaults) ? " · you raised the severity" : load(inputs) < load(selected.defaults) ? " · you lowered the severity" : ""} (FR-DIS-04)
+              The usual case is {selected.defaults.weeks} weeks.
+              {load(inputs) > load(selected.defaults) ? " You’ve made it worse." : load(inputs) < load(selected.defaults) ? " You’ve made it milder." : ""}
             </p>
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Combine with" id="combine" tabIndex={-1}>
               <span className="caption-strong text-ink">Combine with</span>
@@ -235,34 +232,33 @@ export default function ScenariosPage() {
                 <dt className="overline text-ink-muted">Runway, this scenario</dt>
                 <dd className={cn("display-runway text-[44px] leading-[52px]", below ? "text-critical" : "text-ink")}>{result.months.toFixed(1)} mo</dd>
                 <dd className="caption text-ink-muted">
-                  {below ? "▲ " : "✓ "}
-                  {result.months < runway.months ? "Down" : "Up"} from {runway.months} today · {below ? "below" : "above"} your {runway.threshold.toFixed(1)} threshold
+                  {result.months < runway.months ? "Down" : "Up"} from {runway.months} today, and {below ? "below" : "above"} your {runway.threshold} month alert level.
                 </dd>
               </div>
               <div className="flex flex-col gap-1 sm:pl-5">
-                <dt className="overline text-ink-muted">First obligation missed</dt>
+                <dt className="overline text-ink-muted">First payment missed</dt>
                 <dd className="display-runway text-[44px] leading-[52px] text-ink">{below ? result.missed : "None"}</dd>
-                <dd className="caption text-ink-muted">{below ? `Rent · CAD ${fmt(rent.amount)} · ${rent.address}` : "Every essential stays covered"}</dd>
+                <dd className="caption text-ink-muted">{below ? `Rent, CAD ${fmt(rent.amount)}` : "Every essential stays covered"}</dd>
               </div>
               <div className="flex flex-col gap-1 sm:pl-5">
                 <dt className="overline text-ink-muted">Shortfall</dt>
                 <dd className="display-runway text-[44px] leading-[52px] text-ink">CAD {fmt(result.shortfall)}</dd>
-                <dd className="caption text-ink-muted">Covered: tuition, insurance, phone</dd>
+                <dd className="caption text-ink-muted">Tuition, insurance and phone stay covered</dd>
               </div>
             </dl>
             <p className="flex items-start gap-3 rounded-md bg-bg p-4 body-sm text-ink-soft">
               <Icon name="info" size={18} className="mt-0.5 shrink-0 text-ink-muted" />
               {isEarnings
-                ? `Without shift income from ${inputs.startOffset === 0 ? "December" : MONTHS[inputs.startOffset]}, your saving for January tuition drains your chequing account.${combined.includes("S03") ? " Higher grocery and transit prices (S03) bring the gap forward by about three weeks." : ""} Nothing you rely on in December or January is at risk.`
-                : `${selected.name} (${selected.basis}) leaves ${result.months.toFixed(1)} months of runway at these settings. Nothing you rely on in December or January is at risk.`}
+                ? `Without shift income from ${inputs.startOffset === 0 ? "December" : MONTHS[inputs.startOffset]}, your saving for January tuition drains your chequing account.${combined.includes("S03") ? " Higher grocery and transit prices bring the gap forward by about three weeks." : ""} Nothing you rely on in December or January is at risk.`
+                : `${selected.name} leaves you ${result.months.toFixed(1)} months of runway at these settings. Nothing you rely on in December or January is at risk.`}
             </p>
           </section>
 
           <section aria-labelledby="resp-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
             <div className="flex items-start gap-4">
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <h2 id="resp-h" className="title text-ink">Compare responses</h2>
-                <p className="caption text-ink-muted">Ranked by effect on runway under this scenario (FR-DIS-06)</p>
+                <h2 id="resp-h" className="title text-ink">What you could do</h2>
+                <p className="caption text-ink-muted">Ranked by how much runway each one adds.</p>
               </div>
               <TierBadge tier={1} />
             </div>
@@ -290,7 +286,7 @@ export default function ScenariosPage() {
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="flex flex-wrap items-center gap-2 body-sm-strong text-ink">
                         {r.title}
-                        {after >= runway.threshold && result.months < runway.threshold && <StatusPill status="Safe" label="Back above threshold" />}
+                        {after >= runway.threshold && result.months < runway.threshold && <StatusPill status="Safe" label="Back above your alert level" />}
                       </span>
                       <span className="caption text-ink-muted">{r.detail}</span>
                     </span>
@@ -310,8 +306,8 @@ export default function ScenariosPage() {
             <div className="flex flex-col gap-3 rounded-md bg-bg p-4 sm:flex-row sm:items-center">
               <Icon name="document" size={18} className="shrink-0 text-ink-soft" />
               <p className="flex-1 caption text-ink-soft">
-                Next: SelfShield drafts the {responses.find((r) => r.id === response)!.title.toLowerCase()} for you to edit (Tier 1). Sending it needs
-                your approval (Tier 2).
+                Next, SelfShield drafts the {responses.find((r) => r.id === response)!.title.toLowerCase()} for you to edit. Nothing is sent until
+                you approve it.
               </p>
               <Button size="Small" onClick={() => router.push("/actions")}>
                 Draft the request

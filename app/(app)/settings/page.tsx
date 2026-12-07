@@ -111,7 +111,7 @@ export default function SettingsPage() {
       </nav>
 
       <div className="flex min-w-0 flex-col gap-6">
-        <Card id="limits" icon="shield-check" title="Limits & approvals" caption="How much SelfShield may prepare, and when it must ask you again (SR-06).">
+        <Card id="limits" icon="shield-check" title="Limits & approvals" caption="How much SelfShield can prepare, and when it has to ask you again.">
           <SettingRow
             label={`Passkey for anything above CAD ${approvalLimitCad.toLocaleString("en-CA")}`}
             description="Face ID, Touch ID or your device PIN, bound to the exact amount and accounts."
@@ -122,7 +122,7 @@ export default function SettingsPage() {
           <SettingRow label="Expire unapproved actions after 24 h" description="Plans revert automatically if you don’t decide." checked={s.autoExpire} onChange={set("autoExpire")} />
         </Card>
 
-        <Card id="family" icon="family" title="Family sharing" caption="Invited members see only what you choose. They can never approve or move money (FR-FAM-03).">
+        <Card id="family" icon="family" title="Family sharing" caption="Family members see only what you choose. They can never approve or move money.">
           <div className="flex flex-wrap items-center gap-3 rounded-lg bg-bg p-4">
             <span className="flex size-10 items-center justify-center rounded-pill bg-fx-home caption-strong text-on-primary" aria-hidden>FR</span>
             <div className="flex min-w-0 flex-1 flex-col">
@@ -137,7 +137,7 @@ export default function SettingsPage() {
                   variant="Danger"
                   onClick={() => {
                     set("familyActive")(false);
-                    toast("Farida’s access revoked · recorded", "info");
+                    toast("Farida’s access has been removed.", "info");
                   }}
                 >
                   Revoke access
@@ -158,11 +158,11 @@ export default function SettingsPage() {
           <SettingRow label="Balances and transactions" description="Your account balances and spending detail." checked={s.shareBalances} onChange={set("shareBalances")} />
           <SettingRow label="Recovery mode and documents" description="Never shared unless you turn this on, case by case." checked={s.shareRecovery} onChange={set("shareRecovery")} />
           <p className="mt-3 overline text-ink-muted">Alerts to Farida</p>
-          <SettingRow label="Taka moves more than 3% in a week" description="A larger contribution may be needed (FR-FAM-02)." checked={s.alertTaka} onChange={set("alertTaka")} />
+          <SettingRow label="Taka moves more than 3% in a week" description="You might need a bigger contribution from home." checked={s.alertTaka} onChange={set("alertTaka")} />
           <SettingRow label="Runway falls below 3 months" description="Includes the cause and the response you chose." checked={s.alertRunway} onChange={set("alertRunway")} />
         </Card>
 
-        <Card id="notifications" icon="bell" title="Notifications & quiet hours" caption="You control how often we reach you (FR-WEL-05).">
+        <Card id="notifications" icon="bell" title="Notifications & quiet hours" caption="You decide how often we get in touch.">
           <div className="flex flex-col gap-3 border-b border-rule py-3.5 sm:flex-row sm:items-center">
             <p id="freq-label" className="flex-1 body-sm-strong text-ink">Frequency</p>
             <div role="radiogroup" aria-labelledby="freq-label" className="inline-flex self-start rounded-md bg-surface-alt p-1">
@@ -192,11 +192,11 @@ export default function SettingsPage() {
               <input id="quiet-to" type="time" value={s.quietTo} onChange={(e) => set("quietTo")(e.target.value)} className="h-10 rounded-md border border-border-strong bg-surface px-3 mono text-ink" />
             </div>
           </div>
-          <SettingRow label="Email me warnings too" description="In addition to in-app (FR-RUN-05)." checked={s.emailWarnings} onChange={set("emailWarnings")} />
+          <SettingRow label="Email me warnings too" description="As well as in the app." checked={s.emailWarnings} onChange={set("emailWarnings")} />
           <SettingRow label="Exam-week calm mode" description="Hold non-urgent tips during exams from your academic calendar." checked={s.examCalm} onChange={set("examCalm")} />
         </Card>
 
-        <Card id="privacy" icon="shield-check" title="Privacy & consents" caption="Every consent has a purpose, a recipient and a time. Withdraw any of them here (NFR-PRV-02).">
+        <Card id="privacy" icon="shield-check" title="Privacy & consents" caption="Each consent says what it’s for, who gets it and when. You can withdraw any of them here.">
           <SettingRow label="Send payment-plan request" description="Lakeshore Student Accounts · Pending your approval" control={<StatusPill status="Info" label="Pending" />} />
           <SettingRow
             label="Share runway & alerts"
@@ -208,7 +208,7 @@ export default function SettingsPage() {
                   variant="Secondary"
                   onClick={() => {
                     set("consentRunway")(false);
-                    toast("Consent withdrawn · recorded", "info");
+                    toast("Consent withdrawn.", "info");
                   }}
                 >
                   Withdraw
@@ -221,15 +221,15 @@ export default function SettingsPage() {
           <SettingRow label="Use medical note for appeal" description="Graduate Awards Committee · Not granted" control={<StatusPill status="Info" label="Not granted" />} />
         </Card>
 
-        <Card id="security" icon="lock" title="Security" caption="Simulated accounts only — SelfShield never asks for banking passwords.">
+        <Card id="security" icon="lock" title="Security" caption="Simulated accounts only. SelfShield never asks for banking passwords.">
           <SettingRow label="Passkey sign-in" description="This device · added 2 Sep 2026" checked={s.biometric} onChange={set("biometric")} />
           <SettingRow label="Alert me about new devices" description="Email and in-app, within a minute." checked={s.newDeviceAlert} onChange={set("newDeviceAlert")} />
         </Card>
 
-        <Card id="data" icon="download" title="Your data" caption="Download everything, including the full action record, or delete your account (NFR-PRV-03).">
+        <Card id="data" icon="download" title="Your data" caption="Download everything, including the full action record, or delete your account.">
           <div className="flex flex-wrap items-center gap-2 py-2">
-            <Button size="Small" variant="Secondary" onClick={exportJson}>Export all data · JSON</Button>
-            <Button size="Small" variant="Secondary" onClick={exportCsv}>Action record · CSV</Button>
+            <Button size="Small" variant="Secondary" onClick={exportJson}>Export all data (JSON)</Button>
+            <Button size="Small" variant="Secondary" onClick={exportCsv}>Action record (CSV)</Button>
             <span className="flex-1" />
             <Button size="Small" variant="Danger" onClick={() => setConfirmDelete(true)}>Delete account</Button>
           </div>
@@ -249,7 +249,7 @@ export default function SettingsPage() {
             variant="Danger"
             onClick={() => {
               setConfirmDelete(false);
-              toast("Demo only · no account was deleted", "info");
+              toast("This is a demo, so no account was deleted.", "info");
             }}
           >
             Delete account

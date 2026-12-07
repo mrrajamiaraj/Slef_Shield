@@ -27,7 +27,6 @@ const colors = {
 
 const serif = "var(--font-serif), Georgia, serif";
 const sans = "var(--font-sans), system-ui, sans-serif";
-const code = "var(--font-code), ui-monospace, monospace";
 const board = "var(--font-board), Impact, sans-serif";
 const boardMono = "var(--font-board-mono), ui-monospace, monospace";
 
@@ -45,13 +44,14 @@ const typeStyles: Record<string, Record<string, string>> = {
   ".body-sm-strong": { fontFamily: sans, fontWeight: "600", fontSize: "14px", lineHeight: "20px" },
   ".caption": { fontFamily: sans, fontWeight: "400", fontSize: "12px", lineHeight: "16px" },
   ".caption-strong": { fontFamily: sans, fontWeight: "600", fontSize: "12px", lineHeight: "16px" },
-  ".overline": { fontFamily: sans, fontWeight: "600", fontSize: "11px", lineHeight: "16px", letterSpacing: "0.88px", textTransform: "uppercase" },
-  ".mono": { fontFamily: code, fontWeight: "400", fontSize: "13px", lineHeight: "20px" },
+  // Labels are sentence case; only the airport boards (board-*) use capitals.
+  ".overline": { fontFamily: sans, fontWeight: "600", fontSize: "12px", lineHeight: "16px", letterSpacing: "0" },
+  ".mono": { fontFamily: boardMono, fontWeight: "400", fontSize: "13px", lineHeight: "20px" },
   ".board-digit-l": { fontFamily: board, fontWeight: "800", fontSize: "76px", lineHeight: "80px" },
   ".board-digit-s": { fontFamily: board, fontWeight: "800", fontSize: "30px", lineHeight: "32px" },
   ".board-heading": { fontFamily: board, fontWeight: "700", fontSize: "28px", lineHeight: "32px", letterSpacing: "0.56px", textTransform: "uppercase" },
   ".board-row": { fontFamily: boardMono, fontWeight: "700", fontSize: "13px", lineHeight: "20px", letterSpacing: "0.52px", textTransform: "uppercase" },
-  ".board-label": { fontFamily: boardMono, fontWeight: "500", fontSize: "10px", lineHeight: "14px", letterSpacing: "1.4px", textTransform: "uppercase" },
+  ".board-label": { fontFamily: boardMono, fontWeight: "500", fontSize: "10px", lineHeight: "14px", letterSpacing: "0.06em", textTransform: "uppercase" },
 };
 
 const config: Config = {
@@ -90,7 +90,6 @@ const config: Config = {
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        code: ["var(--font-code)", "ui-monospace", "monospace"],
         board: ["var(--font-board)", "Impact", "sans-serif"],
         "board-mono": ["var(--font-board-mono)", "ui-monospace", "monospace"],
       },

@@ -49,7 +49,6 @@ export default function CreditPage() {
         <section aria-labelledby="file-h" className={cn(card, "flex flex-col gap-5 p-5 sm:p-8")}>
           <div className="flex items-center gap-2">
             <h2 id="file-h" className="flex-1 overline text-ink-soft">Simulated credit file</h2>
-            <TierBadge tier={0} />
           </div>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
             <ScoreGauge score={credit.score} />
@@ -65,7 +64,7 @@ export default function CreditPage() {
 
           <figure className="flex flex-col gap-3" aria-label="Payment history">
             <figcaption className="flex items-center gap-2">
-              <span className="flex-1 overline text-ink-soft">Payment history · last 12 months</span>
+              <span className="flex-1 overline text-ink-soft">Payment history, last 12 months</span>
               <Button size="Small" variant="Ghost" icon={asTable ? "scenarios" : "document"} aria-expanded={asTable} onClick={() => setAsTable((v) => !v)}>
                 {asTable ? "View as chart" : "View as table"}
               </Button>
@@ -89,7 +88,7 @@ export default function CreditPage() {
                         <th scope="row" className="py-2 caption text-ink">{h.account}</th>
                         {credit.months.map((m, i) => (
                           <td key={m} className={cn("py-2 text-center caption", i >= h.paidFrom ? "text-secure" : "text-ink-faint")}>
-                            {i >= h.paidFrom ? "✓ On time" : "—"}
+                            {i >= h.paidFrom ? "On time" : "No account"}
                           </td>
                         ))}
                       </tr>
@@ -149,8 +148,8 @@ export default function CreditPage() {
       <section aria-labelledby="prod-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
         <div className="flex items-start gap-4">
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <h2 id="prod-h" className="title text-ink">Starter products that fit your budget</h2>
-            <p className="caption text-ink-muted">Curated list · each checked against your income and essential costs (FR-CRD-02)</p>
+            <h2 id="prod-h" className="title text-ink">Cards that fit your budget</h2>
+            <p className="caption text-ink-muted">Each one is checked against your income and essential costs.</p>
           </div>
           <TierBadge tier={1} />
         </div>
@@ -172,7 +171,7 @@ export default function CreditPage() {
                 variant="Secondary"
                 iconRight="arrow-right"
                 className="self-start"
-                onClick={() => toast("Opening the provider’s own site · SelfShield never applies for you", "info")}
+                onClick={() => toast("Opening the provider’s site. SelfShield never applies for you.", "info")}
               >
                 Compare on provider’s site
               </Button>
@@ -181,18 +180,18 @@ export default function CreditPage() {
         </div>
         <p className="flex items-center gap-2 rounded-md bg-prohibited-tint px-4 py-3 caption text-ink-soft">
           <Icon name="lock" size={16} className="shrink-0 text-prohibited" />
-          SelfShield never applies for credit on your behalf (FR-CRD-05). Applications are always yours to make, on the provider’s own site.
+          SelfShield never applies for credit for you. Applications are always yours to make, on the provider’s own site.
         </p>
       </section>
 
       <section aria-labelledby="sch-h" className={cn(card, "flex flex-col gap-2 p-5 sm:p-6")}>
         <div className="flex items-start gap-4">
           <div className="flex min-w-0 flex-1">
-            <CardHeader title="On-time payment schedule" caption="Credit-reporting bills paid 3 days early, after your approval (FR-CRD-03)" className="flex-1" />
+            <CardHeader title="Upcoming payments" caption="Bills that build your credit, paid 3 days early once you approve." className="flex-1" />
           </div>
           <TierBadge tier={2} />
         </div>
-        <span id="sch-h" className="sr-only">On-time payment schedule</span>
+        <span id="sch-h" className="sr-only">Upcoming payments</span>
         <ul className="flex flex-col">
           {credit.schedule.map((s) => {
             const needs = s.label === "Needs approval" && !rentApproved;
@@ -203,21 +202,21 @@ export default function CreditPage() {
                 <span className="figure-m text-ink">{s.amount}</span>
                 {needs ? (
                   <span className="flex gap-2">
-                    <Button size="Small" variant="Secondary" onClick={() => toast("Rejected · recorded", "info")}>
+                    <Button size="Small" variant="Secondary" onClick={() => toast("Rejected and recorded.", "info")}>
                       Reject
                     </Button>
                     <Button
                       size="Small"
                       onClick={() => {
                         setRentApproved(true);
-                        toast("Rent reporting fee approved · monthly");
+                        toast("Rent reporting fee approved. It’s paid monthly.");
                       }}
                     >
                       Approve
                     </Button>
                   </span>
                 ) : (
-                  <StatusPill status={rentApproved && s.label === "Needs approval" ? "Safe" : s.status} label={rentApproved && s.label === "Needs approval" ? "Approved · monthly" : s.label} />
+                  <StatusPill status={rentApproved && s.label === "Needs approval" ? "Safe" : s.status} label={rentApproved && s.label === "Needs approval" ? "Approved, monthly" : s.label} />
                 )}
               </li>
             );

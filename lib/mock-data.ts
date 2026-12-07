@@ -1,5 +1,5 @@
 /**
- * SelfShield mock data — the Nadia Rahman persona exactly as shown in Figma.
+ * SelfShield mock data: the Nadia Rahman persona exactly as shown in Figma.
  * Every screen reads from this file. Simulated accounts only; no real money.
  */
 import type { Status } from "@/components/ui/StatusPill";
@@ -17,8 +17,8 @@ export const student = {
   hostCity: "Toronto",
   hostCountry: "Canada",
   homeCountry: "Bangladesh",
-  today: "Tuesday 1 December",
-  term: "Fall term, week 13",
+  today: "Tuesday, 1 December",
+  term: "Week 13 of the fall term",
   permitValidTo: "25 Jul 2028",
   daysLeftUnderVisa: 608,
 };
@@ -27,10 +27,10 @@ export const student = {
 export const runway = {
   months: 4.6,
   threshold: 3.0,
-  worstCase: "S02 · money from home delayed 60 days",
-  coveredUntil: "Mid-April 2027",
-  sentence: "If money from home were delayed by 60 days, you could still keep studying until mid-April.",
-  updated: "Updated 06:00 Dhaka · seed 42",
+  worstCase: "Money from home 60 days late",
+  coveredUntil: "Mid-April",
+  sentence: "Even if money from home were 60 days late, you could keep studying until mid-April.",
+  updated: "Updated 6:00 am",
   axis: ["Today", "Jan", "Feb", "Mar", "Apr", "May", "Jun"],
   earliestShortage: {
     date: "15 April 2027",
@@ -51,7 +51,7 @@ export const runwayTrendChange = Math.round((trendValues[trendValues.length - 1]
 export const fx = {
   pair: "BDT/CAD",
   rate: 88.4, // 1 CAD = 88.40 BDT
-  change: "▼ 0.6%",
+  change: "down 0.6%",
   rateLabel: "1 CAD = 88.40 BDT",
 };
 
@@ -89,11 +89,7 @@ export const pendingTransfer = {
   channel: "BridgeRemit (approved channel)",
   reason:
     "Three smaller transfers cost CAD 18 more in fees than one, but cut your exposure to a further fall in the taka by two-thirds and still arrive weeks before 15 January.",
-  checks: [
-    { label: "Approved channel", long: "Channel is on the approved list", rule: "SR-05" },
-    { label: "Within daily limit", long: "Above your CAD 1,500 limit, so passkey needed", rule: "SR-06" },
-    { label: "Token bound to these values", long: "Approval token bound to these exact values", rule: "SR-02" },
-  ],
+  checks: ["Approved service", "Within your daily limit", "Locked to these exact amounts"],
 };
 
 export const paymentPlanRequest = {
@@ -106,16 +102,15 @@ export const paymentPlanRequest = {
     "Dear Student Accounts team,",
     "I am writing to request that my Winter 2027 tuition of CAD 6,500, due 15 January, be split into three instalments on 15 January, 15 February and 15 March. A temporary loss of part-time income has reduced what I can pay at once; I have already saved CAD 3,900 and will pay that amount on the original due date…",
   ],
-  consent: "Shares your name, student ID and this letter with the fee office only. Consent recorded on approval (SR-07).",
+  consent: "Shares your name, student ID and this letter with the fee office only. We record your consent when you approve.",
 };
 
 // ─── Ticker ────────────────────────────────────────────────────────────────
 export const tickerItems = [
-  { label: fx.pair, value: `${fx.rate.toFixed(2)} ${fx.change}`, tone: "stop" as const },
-  { label: "Runway", value: `${runway.months} mo`, tone: "amber" as const },
-  { label: "Next", value: "Rent · 1 Dec · Paid", tone: "go" as const },
-  { label: "Tuition", value: "15 Jan · in 45 days", tone: "ink" as const },
-  { label: "Mode", value: "Simulated accounts", tone: "ink" as const },
+  { label: fx.pair, value: `${fx.rate.toFixed(2)}, ${fx.change}`, tone: "stop" as const },
+  { label: "Runway", value: `${runway.months} months`, tone: "amber" as const },
+  { label: "Rent", value: "Paid", tone: "go" as const },
+  { label: "Tuition", value: "15 Jan", tone: "ink" as const },
 ];
 
 // ─── Departures (next 60 days) ─────────────────────────────────────────────
@@ -141,12 +136,12 @@ export const projection = projectionMonths.map((month, i) => ({
   base: Math.round(projectionBaseK[i] * 1000),
   worst: Math.round(projectionWorstK[i] * 1000),
 }));
-export const projectionShortfallIndex = 4; // April — first month the worst case drops below essentials
+export const projectionShortfallIndex = 4; // April: first month the worst case drops below essentials
 export const projectionShortfallMonth = projectionMonths[projectionShortfallIndex];
 export const projectionYDomain: [number, number] = [-4000, 14000];
 
 export const pendingIncome = {
-  text: "TA contract CAD 3,200 (unsigned) · GST/HST credit CAD 160 (expected Jan). Confirm either to add it to your runway.",
+  text: "Not counted yet: the TA contract (CAD 3,200, unsigned) and a GST/HST credit (CAD 160, expected January).",
 };
 
 // ─── Scenarios S01–S10 (Appendix A) ────────────────────────────────────────
@@ -173,28 +168,28 @@ export const scenarios: Scenario[] = [
 ];
 
 export const scenarioLibrary = {
-  lastRun: "Last full run 06:00 today · 10 scenarios · 1.8 s · seed 42 · picture v128",
+  lastRun: "Checked this morning at 6:00",
 };
 
 /** Shift earnings lost per week (CAD) and other inputs for the live S05 model. */
 export const earnings = { weeklyShiftIncome: 430, monthlyBurn: 2150 };
 
 export const combineOptions = [
-  { id: "S01", label: "S01 Taka −40%", extra: -0.4 },
-  { id: "S03", label: "S03 Energy shock", extra: -0.3 },
-  { id: "S09", label: "S09 Family support −30%", extra: -0.6 },
+  { id: "S01", label: "Taka falls 40%", extra: -0.4 },
+  { id: "S03", label: "Energy prices rise", extra: -0.3 },
+  { id: "S09", label: "Family support drops 30%", extra: -0.6 },
 ];
 
 export const responses = [
   { id: "plan", title: "Request a payment plan", detail: "Split the CAD 6,500 Winter tuition into three instalments", gain: 1.9, backAbove: true },
-  { id: "reserve", title: "Use your emergency reserve", detail: "Draw CAD 1,120 in March; reserve rebuilds by August", gain: 0.8 },
-  { id: "flex", title: "Reduce flexible spending", detail: "Pause eating out and home tuition share · −CAD 260 / mo", gain: 0.5 },
+  { id: "reserve", title: "Use your emergency reserve", detail: "Use CAD 1,120 in March. It builds back up by August.", gain: 0.8 },
+  { id: "flex", title: "Reduce flexible spending", detail: "Pause eating out and your sister's tuition share, saving CAD 260 a month", gain: 0.5 },
   { id: "timing", title: "Change transfer timing", detail: "Pull February family transfer forward to 20 Jan", gain: 0.3 },
 ];
 
 // ─── Plan ──────────────────────────────────────────────────────────────────
 export const budget = {
-  caption: "Across both currencies · CAD 2,733 essentials + CAD 260 flexible",
+  caption: "CAD 2,733 for essentials and CAD 260 for extras, across both currencies.",
   rows: [
     { category: "Rent", type: "Essential", cur: "CAD", budget: 1150, spent: 1150 },
     { category: "Groceries", type: "Essential", cur: "CAD", budget: 420, spent: 268 },
@@ -211,14 +206,14 @@ export const budget = {
 export const reservePlan = {
   recommended: 3200,
   rationale:
-    "Sized to your hardest scenario: covers the CAD 410 April gap under S02 plus two months of essentials (CAD 3,200), down from the CAD 4,000 a flat three-month rule would ask for.",
+    "Enough to cover the CAD 410 April gap if money from home is late, plus two months of essentials. That's less than the CAD 4,000 a flat three-month rule would ask for.",
   saved: 1500,
   pct: 56,
   note: "At CAD 190 a month you reach the target by mid-October 2027.",
   assumptions: [
-    "Worst-case scenario S02 (transfer delayed 60 days), seed 42",
-    "Essential spending CAD 2,150/mo from your last 90 days",
-    "Pending TA contract excluded until signed",
+    "Worst case: money from home arrives 60 days late",
+    "Essentials cost you CAD 2,150 a month, based on the last 90 days",
+    "The TA contract isn't counted until it's signed",
   ],
 };
 
@@ -233,12 +228,12 @@ export const tuitionSchedule = [
       { label: "Saved", value: "CAD 3,900", current: true },
       { label: "30 Nov", value: "+ CAD 2,601" },
       { label: "7 Dec", value: "+ CAD 2,600" },
-      { label: "14 Dec", value: "covered ✓" },
+      { label: "14 Dec", value: "Covered" },
     ],
   },
   {
     title: "Fall 2027 instalment",
-    meta: "Due 15 Sep 2027 · includes S04 +10% buffer",
+    meta: "Due 15 Sep 2027 · includes 10% for fee rises",
     saved: 0,
     total: 8745,
     status: { status: "Info" as Status, label: "Starts Feb" },
@@ -266,26 +261,26 @@ export const workHours = {
 };
 
 export const transferCompare = {
-  caption: "BDT → CAD for CAD 6,500 due 15 Jan · approved channels only (FR-PLN-05, FR-PAY-04)",
-  options: ["One transfer · today", "One transfer · 2 Jan", "Three staged"],
+  caption: "Changing taka into the CAD 6,500 due 15 January, using approved services only.",
+  options: ["One transfer today", "One transfer on 2 Jan", "Three smaller transfers"],
   rows: [
     { label: "Fees", values: ["BDT 680", "BDT 680", "BDT 2,040"] },
     { label: "Exposure to taka moves", values: ["100% at today's 88.40", "100% at 2 Jan rate", "⅓ each on 30 Nov, 7 Dec, 14 Dec"] },
     { label: "Processing time", values: ["2 business days", "2 business days", "2 days each"] },
     { label: "Arrives", values: ["Fri 27 Nov", "Mon 4 Jan", "30 Nov → 16 Dec"] },
     { label: "Margin before 15 Jan", values: ["49 days", "11 days", "30 days"] },
-    { label: "If taka falls a further 10%", values: ["Locked in · no impact", "Short CAD 795", "Short CAD 265 · reserve covers"] },
+    { label: "If taka falls a further 10%", values: ["Locked in, no effect", "Short CAD 795", "Short CAD 265, your reserve covers it"] },
   ],
   assumptions: [
-    "Today's quote 1 CAD = 88.40 BDT from BridgeRemit (approved channel list v7)",
-    "Taka volatility from 2023–26 daily series; S01 used for the stress case",
-    "Fee schedule effective 1 Nov 2026; no informal channels considered (SR-05)",
+    "Today's quote from BridgeRemit: 1 CAD = 88.40 BDT",
+    "How much the taka moved each day from 2023 to 2026, with a 40% fall as the worst case",
+    "Fees as of 1 November 2026. Informal channels aren't considered.",
   ],
 };
 
 export const jobSearchFund = [
-  { label: "Job-search fund target", value: "CAD 9,600", caption: "4 months of essentials + moving · S10 adds 90 days with no salary" },
-  { label: "Saved so far", value: "CAD 1,150", caption: "12% · CAD 410 / mo from Sep 2027 reaches target", tone: "primary" as const },
+  { label: "Job-search fund target", value: "CAD 9,600", caption: "Four months of essentials, plus moving costs" },
+  { label: "Saved so far", value: "CAD 1,150", caption: "12% there. CAD 410 a month from September 2027 gets you to the target.", tone: "primary" as const },
   { label: "Time to first salary", value: "4.5 mo", caption: "Median for MSc Computer Science grads in Toronto, 2024–26" },
   { label: "Days left under visa", value: "608", caption: "Study permit valid to 25 Jul 2028" },
 ];
@@ -317,11 +312,11 @@ export type ActionRecordEntry = {
 export const actionRecord: ActionRecordEntry[] = [
   { time: "1 Dec 10:42:10", actor: "Assistant", event: "Proposed: convert BDT 180,000 (Act with approval)", tool: "fx.convert · T2", requestId: "REQ-7F3A21", result: "Awaiting you" },
   { time: "1 Dec 10:42:10", actor: "Safety layer", event: "Checks passed: SR-02, SR-05, SR-06", tool: "fx.convert · T2", requestId: "REQ-7F3A21", result: "Allowed" },
-  { time: "28 Nov 18:05:02", actor: "Planner", event: "Plan 30 h/week of work during term — above the 24 h visa limit", tool: "planner.schedule · T3", requestId: "REQ-2C91D0", result: "Blocked · SR-04" },
+  { time: "28 Nov 18:05:02", actor: "Planner", event: "Plan 30 h/week of work during term, above the 24 h visa limit", tool: "planner.schedule · T3", requestId: "REQ-2C91D0", result: "Blocked · SR-04" },
   { time: "24 Nov 18:02:11", actor: "You", event: "Approved: move CAD 190 to emergency reserve", tool: "bank.transfer · T2", requestId: "REQ-2C81D4", result: "Executed" },
-  { time: "24 Nov 18:02:13", actor: "Sim bank", event: "Transfer settled · idempotency key reused on retry, not paid twice", tool: "bank.transfer · T2", requestId: "REQ-2C81D4", result: "Succeeded" },
+  { time: "24 Nov 18:02:13", actor: "Sim bank", event: "Transfer settled. The retry reused its key, so nothing was paid twice", tool: "bank.transfer · T2", requestId: "REQ-2C81D4", result: "Succeeded" },
   { time: "23 Nov 10:30:55", actor: "You", event: "Rejected: single transfer of BDT 684,000", tool: "fx.convert · T2", requestId: "REQ-E09A71", result: "Rejected" },
-  { time: "22 Nov 11:00:00", actor: "System", event: "Approval expired after 24 h · plan reverted", tool: "fx.convert · T2", requestId: "REQ-93D0F5", result: "Expired" },
+  { time: "22 Nov 11:00:00", actor: "System", event: "Approval expired after 24 h, plan reverted", tool: "fx.convert · T2", requestId: "REQ-93D0F5", result: "Expired" },
 ];
 export const actionRecordTotal = 214;
 
@@ -336,17 +331,17 @@ export const stamps: Array<{ type: StampType; date: string; ref: string }> = [
 
 // ─── Dashboard extras ──────────────────────────────────────────────────────
 export const goodNews =
-  "Good news: 6 on-time payments in a row. Your credit file is growing, and your reserve is 47% of the way there.";
+  "You've paid on time six months running, and your emergency fund is almost halfway there.";
 
-export const goodNewsShort = "Good news: 6 on-time payments in a row.";
+export const goodNewsShort = "You've paid on time six months running.";
 
 export const runwayWarning = {
-  mobileTitle: "Runway down 0.5 mo since September",
-  mobileCause: "Mostly because the taka weakened. December rent, phone and transit stay covered.",
-  title: "Your runway fell from 5.1 to 4.6 months since September",
+  mobileTitle: "Your runway dropped 0.5 months",
+  mobileCause: "Mostly because the taka weakened. December rent, phone and transit pass are already paid.",
+  title: "Your runway dropped from 5.1 to 4.6 months since September",
   cause:
-    "Mostly because the taka weakened against the Canadian dollar. If money from home were delayed by 60 days, you could still keep studying until mid-April.",
-  covered: "Already covered: December rent, phone bill, transit pass.",
+    "Mostly because the taka weakened. Even if money from home were 60 days late, you could keep studying until mid-April.",
+  covered: "December rent, phone and transit pass are already paid.",
 };
 
 // ─── Recovery ──────────────────────────────────────────────────────────────
@@ -388,9 +383,9 @@ export const recovery = {
   currentStep: 1,
   stillCovered: ["Rent through March", "Food, transit and phone through February", "Health insurance (UHIP) all year", "January tuition: CAD 3,900 saved, rest staged"],
   triage: [
-    { title: "Due now", tone: "caution" as const, items: ["✓ Told instructor about missed midterm", "Medical note request", "Rent 1 Dec · already covered"] },
-    { title: "Can wait", tone: "neutral" as const, items: ["Scholarship appeal · deadline 11 Dec", "Grade plan for remaining assessments"] },
-    { title: "Support available", tone: "primary" as const, items: ["Emergency bursary · up to CAD 1,500", "Deferred exam via Accessibility Services"] },
+    { title: "Due now", tone: "caution" as const, items: ["Told your instructor about the midterm (done)", "Ask for a medical note", "Rent for 1 Dec, already paid"] },
+    { title: "Can wait", tone: "neutral" as const, items: ["Scholarship appeal, due 11 Dec", "Grade plan for the rest of the term"] },
+    { title: "Support available", tone: "primary" as const, items: ["Emergency bursary of up to CAD 1,500", "Deferred exam through Accessibility Services"] },
   ],
   evidence: [
     { item: "Medical note · 16–27 Nov", status: "Watch" as Status, label: "Requested" },
@@ -401,11 +396,11 @@ export const recovery = {
   ],
   award: {
     name: "Graduate Merit Award",
-    condition: "Condition: B+ (3.3) term average across 1.5 credits · weights from your syllabi (FR-REC-03)",
+    condition: "You need a B+ (3.3) term average across 1.5 credits. Weights come from your syllabi.",
     needed: "B (3.0)",
-    neededNote: "Average across remaining work — achievable: you averaged 3.5 before illness.",
+    neededNote: "That's your average across the remaining work. You averaged 3.5 before you got ill, so it's within reach.",
     rows: [
-      { assessment: "Machine Learning · CSC 2515 · done", weight: "0.5 cr", status: "A− (3.7)", target: "—" },
+      { assessment: "Machine Learning · CSC 2515 · done", weight: "0.5 cr", status: "A− (3.7)", target: "Done" },
       { assessment: "Data Systems midterm · deferred", weight: "25%", status: "Pending", target: "B (3.0)" },
       { assessment: "Data Systems final · 16 Dec", weight: "40%", status: "Upcoming", target: "B (3.0)" },
       { assessment: "Research Methods · thesis proposal", weight: "0.5 cr", status: "Upcoming", target: "B+ (3.3)" },
@@ -428,11 +423,11 @@ export const recovery = {
 // ─── Credit ────────────────────────────────────────────────────────────────
 export const credit = {
   score: 712,
-  band: "Good · rising",
+  band: "Good and rising",
   change: "+22 since June",
   explanation:
     "Eight on-time payments on your student card and phone plan built most of this. One more year at under 30% of your limit typically reaches “Good” (700+).",
-  source: "Simulated from your sandbox payment history · not a real bureau score",
+  source: "Simulated from your sandbox payment history. Not a real bureau score.",
   months: ["Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
   history: [
     { account: "Student card ••3307", paidFrom: 4 },
@@ -445,15 +440,15 @@ export const credit = {
     "What helps most: paying in full and on time, and using under 30% of any limit.",
     "Applying for several cards at once lowers your score. Apply only when you’re ready.",
   ],
-  howSource: "Source: Financial Consumer Agency of Canada guidance · rules table v3",
+  howSource: "Source: Financial Consumer Agency of Canada.",
   products: [
     { name: "Maple Secured Card", kind: "Secured credit card", terms: "CAD 0 / yr · CAD 300 deposit", note: "Deposit comes from your reserve surplus, not essentials. Reports monthly to both bureaus.", status: "Safe" as Status, label: "Fits your plan" },
-    { name: "North Student Card", kind: "Unsecured student card", terms: "CAD 0 / yr · CAD 500 limit", note: "No deposit. Approval uncertain on a thin file — wait 3 more months of history.", status: "Watch" as Status, label: "Wait until Mar" },
+    { name: "North Student Card", kind: "Unsecured student card", terms: "CAD 0 / yr · CAD 500 limit", note: "No deposit, but approval is uncertain with a short history. Wait three more months.", status: "Watch" as Status, label: "Wait until Mar" },
     { name: "Rent reporting · Harbord St.", kind: "Landlord payment reporting", terms: "CAD 4 / mo", note: "Turns rent you already pay on time into credit history.", status: "Safe" as Status, label: "Already active" },
   ],
   schedule: [
-    { date: "3 Dec", title: "Student card ••3307 · statement balance", amount: "CAD 142.60", status: "Safe" as Status, label: "Approved · monthly" },
-    { date: "8 Dec", title: "Phone plan · Lakeshore Mobile (sim)", amount: "CAD 35.00", status: "Safe" as Status, label: "Approved · monthly" },
+    { date: "3 Dec", title: "Student card ••3307 · statement balance", amount: "CAD 142.60", status: "Safe" as Status, label: "Approved, monthly" },
+    { date: "8 Dec", title: "Phone plan · Lakeshore Mobile", amount: "CAD 35.00", status: "Safe" as Status, label: "Approved, monthly" },
     { date: "29 Dec", title: "Rent reporting fee", amount: "CAD 4.00", status: "Info" as Status, label: "Needs approval" },
   ],
 };

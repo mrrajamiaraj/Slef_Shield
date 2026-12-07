@@ -105,7 +105,7 @@ export default function DesignPreview() {
         const loc = frameRef.current?.contentWindow?.location;
         if (loc && loc.origin === window.location.origin) target = loc.pathname + loc.search;
       } catch {
-        /* cross-origin — stay on the current page */
+        /* cross-origin: stay on the current page */
       }
       if (target !== window.location.pathname + window.location.search) router.push(target);
       setSrc(null);
@@ -124,7 +124,7 @@ export default function DesignPreview() {
         data-preview-bar
         className="sticky top-0 z-[45] hidden h-10 items-center gap-3 border-b border-board-seam bg-board-bg px-4 text-board-ink md:flex"
       >
-        <span className="board-label text-board-muted">Design preview</span>
+        <span className="caption-strong text-board-muted">Design preview</span>
         <span className="flex-1" />
 
         {mobile && (

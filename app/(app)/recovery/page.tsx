@@ -44,8 +44,8 @@ export default function RecoveryPage() {
           <Icon name="heart" size={20} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <p className="title">Recovery mode is on</p>
-          <p className="body-sm opacity-90">Warnings are paused except anything due in the next 72 hours. Your scholarship is flagged at risk, not lost.</p>
+          <p className="title">You’re in recovery mode</p>
+          <p className="body-sm opacity-90">We’ve paused non-urgent alerts. Your scholarship is at risk, not lost.</p>
         </div>
         <Button
           size="Small"
@@ -53,7 +53,7 @@ export default function RecoveryPage() {
           className="border-transparent"
           onClick={() => {
             setActive(false);
-            toast("Recovery mode ended · warnings back on", "info");
+            toast("Recovery mode is off. Alerts are back on.", "info");
           }}
         >
           End recovery mode
@@ -65,7 +65,7 @@ export default function RecoveryPage() {
           <section aria-labelledby="step-h" className="flex flex-col gap-5 rounded-xl border border-zone-accent bg-surface p-5 sm:p-7">
             <div className="flex items-center gap-3">
               <p className="flex-1 overline text-zone-deep">
-                Next 72 hours · Step {Math.min(step + 1, total)} of {total}
+                Next 72 hours: step {Math.min(step + 1, total)} of {total}
               </p>
               <ol className="flex items-center gap-1.5" aria-label={`Step ${Math.min(step + 1, total)} of ${total}`}>
                 {recovery.steps.map((s, i) => (
@@ -110,7 +110,7 @@ export default function RecoveryPage() {
                   <Button
                     onClick={() => {
                       setStep((s) => s + 1);
-                      toast(`Step ${step + 1} done · recorded`);
+                      toast(`Step ${step + 1} done.`);
                       window.setTimeout(() => document.getElementById("step-h")?.focus(), 0);
                     }}
                   >
@@ -209,7 +209,7 @@ export default function RecoveryPage() {
 
           <section aria-labelledby="ess-h" className={cn(card, "flex flex-col gap-2 p-5 sm:p-6")}>
             <h2 id="ess-h" className="title text-ink">Essentials while the appeal is pending</h2>
-            <p className="caption text-ink-muted">If the award pauses in January, this is how December–February stay covered (FR-REC-07)</p>
+            <p className="caption text-ink-muted">If the award pauses in January, this is how December to February stays covered.</p>
             <ul className="flex flex-col">
               {recovery.essentials.map((e) => (
                 <li key={e.label} className="flex flex-wrap items-center gap-3 border-b border-rule py-3.5 last:border-b-0">
@@ -226,7 +226,7 @@ export default function RecoveryPage() {
           <section aria-labelledby="covered-h" className="flex flex-col gap-3 rounded-xl bg-secure-tint p-5">
             <h2 id="covered-h" className="flex items-center gap-2 overline text-secure">
               <Icon name="shield-check" size={16} />
-              Still covered and in your control
+              Still covered
             </h2>
             <ul className="flex flex-col gap-2">
               {recovery.stillCovered.map((c) => (
@@ -240,7 +240,7 @@ export default function RecoveryPage() {
 
           <section aria-labelledby="ev-h" className={cn(card, "flex flex-col gap-2 p-5")}>
             <h2 id="ev-h" className="title text-ink">Evidence checklist</h2>
-            <p className="caption text-ink-muted">3 of 5 needed items in hand · tracked for your appeal (FR-REC-05)</p>
+            <p className="caption text-ink-muted">You have 3 of the 5 things your appeal needs.</p>
             <ul className="flex flex-col">
               {recovery.evidence.map((e) => (
                 <li key={e.item} className="flex items-center gap-3 border-b border-rule py-3 last:border-b-0">
@@ -255,14 +255,14 @@ export default function RecoveryPage() {
             <div className="flex items-center gap-2">
               <TierBadge tier={1} />
               <span className="flex-1" />
-              <StatusPill status="Info" label="Draft · not sent" />
+              <StatusPill status="Info" label="Draft, not sent" />
             </div>
             <h2 id="appeal-h" className="title text-ink">Scholarship appeal & academic plan</h2>
             <blockquote className="font-serif text-[16px] italic leading-6 text-ink-soft">{recovery.appeal}</blockquote>
             <div className="flex items-center gap-2 rounded-md bg-bg py-1 pl-1 pr-3">
               <Toggle checked={attachNote} onChange={setAttachNote} label="Attach medical note to this appeal only" />
               <p className="caption text-ink-soft">
-                Attach medical note to this appeal only. Off until you choose (NFR-PRV-04).
+                Attach my medical note to this appeal only. It stays off until you turn it on.
                 <span className="sr-only">{attachNote ? " Currently on." : " Currently off."}</span>
               </p>
             </div>
@@ -273,7 +273,7 @@ export default function RecoveryPage() {
           </section>
 
           <section aria-labelledby="talk-h" className={cn(card, "flex flex-col gap-3 p-5")}>
-            <h2 id="talk-h" className="title text-ink">If you want someone to talk to</h2>
+            <h2 id="talk-h" className="title text-ink">Want to talk to someone?</h2>
             {recovery.contacts.map((c) => (
               <a key={c.name} href={`tel:${c.phone.replace(/-/g, "")}`} className="flex items-center gap-3 rounded-lg border border-rule p-3.5 hover:bg-bg">
                 <Icon name="phone" size={18} className="shrink-0 text-primary" />

@@ -18,7 +18,7 @@ const periods = ["December 2026", "Winter term", "Next 12 months"] as const;
 function Assumptions({ items }: { items: string[] }) {
   return (
     <div className="flex flex-col gap-2 rounded-md bg-bg p-4">
-      <p className="overline text-ink-muted">Assumptions & data used</p>
+      <p className="overline text-ink-muted">How we worked this out</p>
       <ul className="flex list-disc flex-col gap-1 pl-4 caption text-ink-soft marker:text-ink-faint">
         {items.map((a) => (
           <li key={a}>{a}</li>
@@ -57,7 +57,7 @@ export default function PlanPage() {
         <section aria-labelledby="budget-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
           <div className="flex items-start gap-4">
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <h2 id="budget-h" className="title text-ink">Monthly budget · {period === "December 2026" ? "December" : period}</h2>
+              <h2 id="budget-h" className="title text-ink">{period === "December 2026" ? "December budget" : `Budget for ${period === "Winter term" ? "the winter term" : "the next 12 months"}`}</h2>
               <p className="caption text-ink-muted">{budget.caption}</p>
             </div>
             <button type="button" className="inline-flex shrink-0 items-center gap-1 caption-strong text-primary hover:underline">
@@ -120,8 +120,6 @@ export default function PlanPage() {
         <section aria-labelledby="reserve-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
           <div className="flex items-center gap-2">
             <TierBadge tier={1} />
-            <span className="flex-1" />
-            <span className="mono text-ink-subtle">FR-PLN-02</span>
           </div>
           <h2 id="reserve-h" className="heading-3 text-ink">Emergency reserve</h2>
           <p className="flex items-baseline gap-2">
@@ -146,8 +144,8 @@ export default function PlanPage() {
 
       <div className="grid gap-6 [&>*]:min-w-0 lg:grid-cols-2">
         <section aria-labelledby="tuition-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
-          <CardHeader title="Tuition savings schedule" caption="One savings line per instalment (FR-PLN-03)" link="Fee invoices" href="/plan" />
-          <span id="tuition-h" className="sr-only">Tuition savings schedule</span>
+          <CardHeader title="Tuition savings" caption="How you’re saving for each instalment." link="Fee invoices" href="/plan" />
+          <span id="tuition-h" className="sr-only">Tuition savings</span>
           {tuitionSchedule.map((t) => {
             const pct = Math.round((t.saved / t.total) * 100);
             return (
@@ -182,8 +180,8 @@ export default function PlanPage() {
 
         <section aria-labelledby="hours-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
           <div className="flex flex-col gap-0.5">
-            <h2 id="hours-h" className="title text-ink">Working-hours check</h2>
-            <p className="caption text-ink-muted">Planned shifts vs. your visa limit and study-protection threshold (FR-PLN-04)</p>
+            <h2 id="hours-h" className="title text-ink">Work hours</h2>
+            <p className="caption text-ink-muted">Your planned shifts against your visa limit.</p>
           </div>
           <WorkHoursChart weeks={workHours.weeks} limit={workHours.limit} protection={workHours.protection} />
           <p className="flex items-start gap-2 rounded-md bg-caution-tint px-4 py-3 caption text-ink-soft">
@@ -196,7 +194,7 @@ export default function PlanPage() {
       <section aria-labelledby="compare-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
         <div className="flex items-start gap-4">
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <h2 id="compare-h" className="title text-ink">Single vs. staged transfer · Winter tuition</h2>
+            <h2 id="compare-h" className="title text-ink">One transfer or three?</h2>
             <p className="caption text-ink-muted">{transferCompare.caption}</p>
           </div>
           <TierBadge tier={1} />
@@ -238,10 +236,8 @@ export default function PlanPage() {
       <section aria-labelledby="grad-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
         <div className="flex items-start gap-4">
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <h2 id="grad-h" className="title text-ink">After graduation · job-search fund</h2>
-            <p className="caption text-ink-muted">
-              Scholarship ends Aug 2028 · post-graduation work permit applied for · planning for your first salary (FR-EMP-01–03)
-            </p>
+            <h2 id="grad-h" className="title text-ink">After you graduate</h2>
+            <p className="caption text-ink-muted">A fund to carry you from the end of your scholarship in August 2028 to your first salary.</p>
           </div>
           <TierBadge tier={1} />
         </div>
@@ -257,7 +253,7 @@ export default function PlanPage() {
           ))}
         </div>
         <Link href="/scenarios" className="inline-flex items-center gap-1 self-start caption-strong text-primary hover:underline">
-          Stress-test with S10 · post-graduation gap
+          See the post-graduation gap scenario
           <Icon name="arrow-right" size={14} />
         </Link>
       </section>

@@ -134,7 +134,7 @@ function TrendCell({ trend, threshold }: { trend: TrendPoint[]; threshold: numbe
   return (
     <div className="flex flex-1 flex-col gap-1">
       <dt className="flex items-center gap-2">
-        <span className="board-label text-board-muted">90-day trend</span>
+        <span className="board-label text-board-muted">Since September</span>
         <button
           type="button"
           aria-expanded={asTable}
@@ -147,7 +147,7 @@ function TrendCell({ trend, threshold }: { trend: TrendPoint[]; threshold: numbe
       </dt>
       <dd className="flex items-center gap-3">
         <span className={cn("board-row", last < first ? "text-board-stop" : "text-board-go")}>
-          {first.toFixed(1)} → {last.toFixed(1)} mo {last < first ? "▼" : "▲"}
+          {first.toFixed(1)} → {last.toFixed(1)} months
         </span>
         <svg viewBox="0 0 100 24" preserveAspectRatio="none" className="h-6 w-20 shrink-0" role="img" aria-label={summary}>
           <polyline points={pts} fill="none" stroke="var(--board-stop)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
@@ -221,7 +221,7 @@ export default function RunwayBoard({
 
   return (
     <section
-      aria-label="Continuity runway board"
+      aria-label="Your runway"
       className={cn(
         "flex flex-col overflow-hidden bg-board-bg",
         compact ? "gap-4 rounded-xl p-[18px]" : "gap-[22px] rounded-xl px-5 py-6 sm:px-8 sm:py-7",
@@ -230,7 +230,7 @@ export default function RunwayBoard({
     >
       <div className="flex flex-wrap items-center gap-2.5">
         <span aria-hidden className={cn("rounded-pill bg-board-go", compact ? "size-1.5" : "size-[7px]")} />
-        <h2 className="board-label text-board-muted">{compact ? "Continuity runway" : "Continuity runway · departures"}</h2>
+        <h2 className="board-label text-board-muted">Your runway</h2>
         {!compact && updated && (
           <>
             <span className="flex-1" />
@@ -248,20 +248,20 @@ export default function RunwayBoard({
           </div>
         </div>
         {compact ? (
-          <p className={cn("board-row", tone[statusTone])}>● {statusText}</p>
+          <p className={cn("board-row", tone[statusTone])}>{statusText}</p>
         ) : (
           <dl className="flex min-w-0 flex-1 flex-col gap-2.5">
             <div className="flex flex-col gap-0.5">
               <dt className="board-label text-board-muted">Status</dt>
-              <dd className={cn("board-row", tone[statusTone])}>● {statusText}</dd>
+              <dd className={cn("board-row", tone[statusTone])}>{statusText}</dd>
             </div>
             <div className="flex flex-col gap-0.5">
-              <dt className="board-label text-board-muted">Threshold</dt>
-              <dd className="board-row text-board-amber">{threshold.toFixed(1)} mo · alert below this</dd>
+              <dt className="board-label text-board-muted">Alert below</dt>
+              <dd className="board-row text-board-amber">{Number.isInteger(threshold) ? threshold : threshold.toFixed(1)} months</dd>
             </div>
             {worstCase && (
               <div className="flex flex-col gap-0.5">
-                <dt className="board-label text-board-muted">Worst case</dt>
+                <dt className="board-label text-board-muted">If things go wrong</dt>
                 <dd className="board-row text-board-ink">{worstCase}</dd>
               </div>
             )}

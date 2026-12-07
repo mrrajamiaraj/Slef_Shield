@@ -91,7 +91,7 @@ export default function ProjectionChart({
                     <td className="py-2 pr-4 text-right mono text-ink-soft">{cadFmt(d.base)}</td>
                     <td className="py-2 pr-4 text-right mono text-ink-soft">{cadFmt(d.worst)}</td>
                     <td className={cn("py-2 text-right caption-strong", below ? "text-critical" : "text-secure")}>
-                      {below ? "▲ Below" : "✓ Above"}
+                      {below ? "Below" : "Above"}
                     </td>
                   </tr>
                 );
@@ -112,7 +112,7 @@ export default function ProjectionChart({
                 tickFormatter={(i: number) => rows[i]?.month ?? ""}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fill: "var(--ink-muted)", fontSize: 12, fontFamily: "var(--font-code)" }}
+                tick={{ fill: "var(--ink-muted)", fontSize: 12, fontFamily: "var(--font-board-mono)" }}
                 interval={0}
                 dy={8}
               />
@@ -123,7 +123,7 @@ export default function ProjectionChart({
                 tickFormatter={kFmt}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fill: "var(--ink-muted)", fontSize: 12, fontFamily: "var(--font-code)" }}
+                tick={{ fill: "var(--ink-muted)", fontSize: 12, fontFamily: "var(--font-board-mono)" }}
               />
               {shortIdx >= 0 && (
                 <ReferenceArea x1={shortIdx - 0.5} x2={shortIdx + 0.5} fill="var(--critical-tint)" fillOpacity={1} stroke="none" />
@@ -161,19 +161,19 @@ export default function ProjectionChart({
       <ul className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Legend">
         <li className="flex items-center gap-2 caption text-ink-soft">
           <span aria-hidden className="h-0.5 w-4 bg-primary" />
-          Base plan · confirmed money only
+          Base plan, confirmed money only
         </li>
         <li className="flex items-center gap-2 caption text-ink-soft">
           <span aria-hidden className="w-4 border-t-2 border-dashed border-ink" />
-          Worst case · S02 transfer delayed 60 days
+          Worst case, money from home 60 days late
         </li>
         <li className="flex items-center gap-2 caption text-ink-soft">
           <span aria-hidden className="w-4 border-t-2 border-dotted border-brass" />
-          Essential spending due · CAD {essentials.toLocaleString("en-CA")} / mo
+          Essentials, CAD {essentials.toLocaleString("en-CA")} a month
         </li>
         <li className="flex items-center gap-2 caption text-ink-soft">
           <span aria-hidden className="size-2.5 rounded-pill bg-critical" />
-          Shortfall · {shortfallMonth}
+          First shortfall in {shortfallMonth}
         </li>
       </ul>
     </figure>

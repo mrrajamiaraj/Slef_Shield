@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* SelfShield / Tokens — generated from Figma variable collection (Light + Dark modes). */
+/* SelfShield / Tokens: generated from Figma variable collection (Light + Dark modes). */
 :root {
   --bg: #fffaf6;
   --surface: #ffffff;
@@ -114,7 +114,7 @@
 }
 
 /*
- * Terminal colours (lib/terminals.ts): wayfinding and mood only — never status, never primary buttons.
+ * Terminal colours (lib/terminals.ts): wayfinding and mood only. Never status, never primary buttons.
  * zone-accent: decorative only (bands, bars, rings, borders, fills; 3:1, never body text).
  * zone-deep: the only zone colour for text on light backgrounds.
  * Gate chips: zone-chip-bg + zone-chip-text (4.5:1 in both themes). Never colour alone.

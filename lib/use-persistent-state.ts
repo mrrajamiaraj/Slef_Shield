@@ -15,7 +15,7 @@ export function usePersistentState<T>(key: string, initial: T) {
       const raw = localStorage.getItem(key);
       if (raw !== null) setValue({ ...initial, ...JSON.parse(raw) });
     } catch {
-      /* storage unavailable — keep defaults */
+      /* storage unavailable: keep defaults */
     }
     setLoaded(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -26,7 +26,7 @@ export function usePersistentState<T>(key: string, initial: T) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      /* storage unavailable — state still works for this session */
+      /* storage unavailable: state still works for this session */
     }
   }, [key, value, loaded]);
 

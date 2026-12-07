@@ -9,9 +9,6 @@ const statusStyle: Record<DepartureStatus, string> = {
   Delayed: "border-board-stop text-board-stop",
 };
 
-// Shape glyph per status, so status never relies on colour alone.
-const glyph: Record<DepartureStatus, string> = { Paid: "●", Boarding: "◐", "On time": "○", Delayed: "▲" };
-
 /** Upcoming obligation as a departures-board row: date, destination, amount, account, status. */
 export default function DepartureRow({
   date,
@@ -45,7 +42,6 @@ export default function DepartureRow({
           statusStyle[status],
         )}
       >
-        <span aria-hidden>{glyph[status]}&nbsp;</span>
         {statusText ?? status}
       </span>
       <span className="board-row col-start-2 text-board-ink sm:w-24 sm:shrink-0">{amount}</span>

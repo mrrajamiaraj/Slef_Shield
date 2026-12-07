@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** Secondary figure tile. Every figure is traceable — caption names the source. */
+/** Secondary figure tile. The caption says where the figure comes from. */
 export default function StatTile({
   label,
   value,

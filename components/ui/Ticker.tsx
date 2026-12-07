@@ -1,15 +1,12 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
-import type { TerminalId } from "@/lib/terminals";
 
 export type TickerItem = {
   label: string;
   value: string;
-  tone?: "ink" | "amber" | "go" | "stop" | "zone";
-  /** With tone "zone": the terminal whose accent colours the value. */
-  terminal?: TerminalId;
+  tone?: "ink" | "amber" | "go" | "stop";
 };
 
 const toneClass = {
@@ -17,7 +14,6 @@ const toneClass = {
   amber: "text-board-amber",
   go: "text-board-go",
   stop: "text-board-stop",
-  zone: "text-zone-accent",
 } as const;
 
 function useClock(timeZone: string) {
@@ -32,33 +28,20 @@ function useClock(timeZone: string) {
   return now;
 }
 
-function Item({ label, value, tone = "ink", terminal }: TickerItem) {
-  const text = (
-    <span
-      data-terminal={terminal}
-      className={cn("font-board-mono text-[12px] font-bold uppercase leading-5 tracking-[0.48px]", toneClass[tone])}
-    >
-      {value}
-    </span>
-  );
+function Item({ label, value, tone = "ink" }: TickerItem) {
   return (
     <span className="flex shrink-0 items-center gap-2 whitespace-nowrap">
       <span className="board-label text-board-muted">{label}</span>
-      {/* The board is dark in both themes, so zone text uses the dark-theme accent (≥ 6:1 on the board). */}
-      {tone === "zone" ? <span data-theme="dark">{text}</span> : text}
+      <span className={cn("font-board-mono text-[12px] font-bold uppercase leading-5 tracking-[0.48px]", toneClass[tone])}>
+        {value}
+      </span>
     </span>
   );
 }
 
-const Diamond = () => (
-  <span aria-hidden className="board-label shrink-0 text-board-glow">
-    ◆
-  </span>
-);
-
 /**
- * Flight-info strip across the top of every screen: live Dhaka + Toronto clocks,
- * BDT/CAD rate, runway, next due. Marquee pauses on hover/focus; static under reduced motion.
+ * Flight-info strip across the top of every screen: live Dhaka and Toronto clocks,
+ * BDT/CAD rate, runway and what's due next. Marquee pauses on hover/focus; static under reduced motion.
  */
 export default function Ticker({ items, className }: { items: TickerItem[]; className?: string }) {
   const dhaka = useClock("Asia/Dhaka");
@@ -71,14 +54,11 @@ export default function Ticker({ items, className }: { items: TickerItem[]; clas
 
   const row = (dup: boolean) => (
     <div
-      className={cn("flex shrink-0 items-center gap-5 pr-5", dup && "marquee-dup")}
+      className={cn("flex shrink-0 items-center gap-7 pr-7", dup && "marquee-dup")}
       aria-hidden={dup || undefined}
     >
       {all.map((it, i) => (
-        <Fragment key={`${it.label}-${i}`}>
-          <Item {...it} />
-          <Diamond />
-        </Fragment>
+        <Item key={`${it.label}-${i}`} {...it} />
       ))}
     </div>
   );
@@ -88,7 +68,7 @@ export default function Ticker({ items, className }: { items: TickerItem[]; clas
       role="region"
       aria-label="Flight-info strip: clocks, rate and runway"
       tabIndex={0}
-      className={cn("marquee flex h-9 items-center gap-5 overflow-hidden bg-board-bg pl-4 sm:pl-6", className)}
+      className={cn("marquee flex h-9 items-center gap-7 overflow-hidden bg-board-bg pl-4 sm:pl-6", className)}
     >
       <span className="flex shrink-0 items-center gap-1.5">
         <span aria-hidden className="size-[7px] rounded-pill bg-board-go" />
@@ -106,7 +86,7 @@ export default function Ticker({ items, className }: { items: TickerItem[]; clas
 
 /**
  * Mobile flight-info strip (Figma 79:413): short and fixed, no marquee.
- * "DAC 10:52  YYZ 23:52  BDT/CAD 88.40 ▼" — clocks stay live.
+ * "DAC 10:52  YYZ 23:52  BDT/CAD 88.40, down". The clocks stay live.
  */
 export function TickerCompact({ rate, trend = "down", className }: { rate: string; trend?: "down" | "up"; className?: string }) {
   const dhaka = useClock("Asia/Dhaka");
@@ -129,8 +109,7 @@ export function TickerCompact({ rate, trend = "down", className }: { rate: strin
       <span className="flex items-center gap-[5px]">
         <span className="board-label text-board-muted">BDT/CAD</span>
         <span className={cn(value, trend === "down" ? "text-board-stop" : "text-board-go")}>
-          {rate} {trend === "down" ? "▼" : "▲"}
-          <span className="sr-only">{trend === "down" ? " falling" : " rising"}</span>
+          {rate}, {trend}
         </span>
       </span>
     </div>

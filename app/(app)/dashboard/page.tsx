@@ -36,7 +36,7 @@ export default function DashboardPage() {
         setCountUp(true);
       }
     } catch {
-      /* storage unavailable — show the figure without animation */
+      /* storage unavailable: show the figure without animation */
     }
   }, []);
 
@@ -60,9 +60,9 @@ export default function DashboardPage() {
         mobileTitle={runwayWarning.mobileTitle}
         mobileCause={runwayWarning.mobileCause}
         actions={[
-          { label: "Send tuition in 3 transfers · +0.7 mo", onClick: () => router.push("/actions") },
-          { label: "Ask for a payment plan · +1.1 mo", variant: "Secondary", onClick: () => router.push("/actions") },
-          { label: "Why am I seeing this?", variant: "Ghost", onClick: openAssistant, hideOnMobile: true },
+          { label: "Send tuition in 3 parts (+0.7 mo)", onClick: () => router.push("/actions") },
+          { label: "Ask for a payment plan (+1.1 mo)", variant: "Secondary", onClick: () => router.push("/actions") },
+          { label: "Why?", variant: "Ghost", onClick: openAssistant, hideOnMobile: true },
         ]}
       />
 
@@ -72,14 +72,14 @@ export default function DashboardPage() {
           runway={runway.months}
           threshold={runway.threshold}
           axis={runway.axis}
-          statusText="On schedule · above threshold"
+          statusText="On schedule"
           worstCase={runway.worstCase}
           sentence={runway.sentence}
           updated={runway.updated}
           trend={runwayTrend}
           countUp={countUp}
           footer={[
-            { label: "Next departure", value: "Tuition · 15 Jan", tone: "amber" },
+            { label: "Next big payment", value: "Tuition, 15 Jan", tone: "amber" },
             { label: "Covered until", value: runway.coveredUntil, tone: "go" },
           ]}
         />
@@ -89,7 +89,7 @@ export default function DashboardPage() {
           runway={runway.months}
           threshold={runway.threshold}
           axis={runway.axis.slice(0, 6)}
-          statusText={`On schedule · threshold ${runway.threshold.toFixed(1)} mo`}
+          statusText="On schedule"
           sentence={runway.sentence}
           countUp={countUp}
         />
@@ -97,7 +97,7 @@ export default function DashboardPage() {
         <div className="flex flex-col gap-4 max-md:contents md:grid md:grid-cols-2 xl:flex">
           <p className="flex items-start gap-2.5 rounded-md bg-zone-soft px-4 py-3 caption-strong text-ink max-md:order-2 md:col-span-2">
             {/* zone-deep, not zone-accent: Home's amber accent is under 3:1 on its own soft fill. */}
-            <Icon name="sparkle" size={18} className="mt-px shrink-0 text-zone-deep" />
+            <Icon name="check-circle" size={18} className="mt-px shrink-0 text-zone-deep" />
             <span className="md:hidden">{goodNewsShort}</span>
             <span className="max-md:hidden">{goodNews}</span>
           </p>
@@ -105,7 +105,7 @@ export default function DashboardPage() {
           <section aria-labelledby="shortage-h" className="flex flex-col gap-2 rounded-lg bg-critical-tint p-5 max-md:order-5">
             <p id="shortage-h" className="flex items-center gap-2 overline text-critical">
               <Icon name="calendar" size={16} />
-              Earliest expected shortage
+              First possible shortfall
             </p>
             <p className="heading-2 text-ink">{runway.earliestShortage.date}</p>
             <p className="body-sm text-ink-soft">{runway.earliestShortage.text}</p>
@@ -149,8 +149,8 @@ export default function DashboardPage() {
       <section aria-labelledby="proj-h" className={cn(card, "flex flex-col gap-4 p-5 max-md:order-7 sm:p-6")}>
         <div className="flex items-start gap-4">
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <h2 id="proj-h" className="title text-ink">12-month cash projection</h2>
-            <p className="caption text-ink-muted">Daily position, rolled up by month · CAD equivalent · pending money excluded (FR-PIC-04)</p>
+            <h2 id="proj-h" className="title text-ink">Next 12 months</h2>
+            <p className="caption text-ink-muted">Shown in CAD. Money you’re still waiting on isn’t counted.</p>
           </div>
           <Link href="/plan" className="inline-flex shrink-0 items-center gap-1 caption-strong text-zone-deep hover:underline">
             Open in Plan
@@ -160,9 +160,9 @@ export default function DashboardPage() {
         <ProjectionChart data={projection} essentials={essentialsPerMonth} shortfallIndex={projectionShortfallIndex} yDomain={projectionYDomain} />
         <div className="flex flex-col gap-3 rounded-md bg-info-tint px-4 py-3 sm:flex-row sm:items-center">
           {pendingConfirmed ? (
-            <StatusPill status="Safe" label="Confirmed · added to plan" />
+            <StatusPill status="Safe" label="Confirmed and added" />
           ) : (
-            <StatusPill status="Info" label="Pending · not in plan" />
+            <StatusPill status="Info" label="Waiting on" />
           )}
           <p className="flex-1 caption text-ink-soft">{pendingIncome.text}</p>
           {!pendingConfirmed && (
@@ -171,10 +171,10 @@ export default function DashboardPage() {
               variant="Ghost"
               onClick={() => {
                 setPendingConfirmed(true);
-                toast("GST/HST credit confirmed · runway recalculating");
+                toast("GST/HST credit confirmed. Updating your runway.");
               }}
             >
-              Mark as confirmed
+              Confirm
             </Button>
           )}
         </div>
@@ -183,8 +183,8 @@ export default function DashboardPage() {
       <div className="grid gap-6 [&>*]:min-w-0 max-md:order-4 xl:grid-cols-[minmax(0,1fr)_430px]">
         <section aria-labelledby="dep-h" className={cn(card, "flex flex-col gap-4 p-5 sm:p-6")}>
           <CardHeader
-            title="Departures · next 60 days"
-            caption="Every essential payment, like a departures board: paid, boarding (saving), on time or at risk."
+            title="Coming up"
+            caption="Rent, tuition and bills for the next two months."
             link="View all"
             href="/plan"
             linkClassName="text-zone-deep"
@@ -204,7 +204,7 @@ export default function DashboardPage() {
             </ul>
           </div>
           <div className="flex flex-wrap items-center gap-3 rounded-md bg-primary-wash px-4 py-3">
-            <span className="flex-1 body-sm-strong text-primary-pressed">Essentials due in the next 60 days</span>
+            <span className="flex-1 body-sm-strong text-primary-pressed">Due in the next two months</span>
             <span className="figure-m text-primary-pressed">{departuresSummary.total}</span>
             <StatusPill status="Safe" label={departuresSummary.covered} />
           </div>
@@ -214,8 +214,8 @@ export default function DashboardPage() {
           <section aria-labelledby="await-h" className={cn(card, "flex flex-col gap-4 p-5")}>
             <div className="flex items-start gap-4">
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <h2 id="await-h" className="title text-ink">Awaiting your approval</h2>
-                <p className="caption text-ink-muted">Nothing moves until you approve</p>
+                <h2 id="await-h" className="title text-ink">Waiting for you</h2>
+                <p className="caption text-ink-muted">Nothing moves until you say so</p>
               </div>
               <Link href="/actions" className="inline-flex shrink-0 items-center gap-1 caption-strong text-zone-deep hover:underline">
                 Action centre
@@ -241,8 +241,8 @@ export default function DashboardPage() {
           <section aria-labelledby="hard-h" className={cn(card, "flex flex-col gap-4 p-5")}>
             <div className="flex items-start gap-4">
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <h2 id="hard-h" className="title text-ink">Hardest-hitting scenarios</h2>
-                <p className="caption text-ink-muted">Library re-ran today at 06:00 · 10 scenarios</p>
+                <h2 id="hard-h" className="title text-ink">What could hurt most</h2>
+                <p className="caption text-ink-muted">Checked this morning</p>
               </div>
               <Link href="/scenarios" className="inline-flex shrink-0 items-center gap-1 caption-strong text-zone-deep hover:underline">
                 All scenarios

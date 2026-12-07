@@ -11,7 +11,7 @@ const config: Record<Status, { bg: string; fg: string; icon: IconName; label: st
   Blocked: { bg: "bg-prohibited-tint", fg: "text-prohibited", icon: "lock", label: "Blocked" },
 };
 
-/** Always colour + word + glyph — never colour alone. */
+/** Always colour, word and icon. Never colour alone. */
 export default function StatusPill({
   status = "Safe",
   label,

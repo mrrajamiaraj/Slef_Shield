@@ -3,8 +3,8 @@ import { accounts, approvalLimitCad, pendingTransfer as t, student } from "./moc
 
 /** BoardingPass props for the pending REQ-7F3A21 transfer, derived from mock data. */
 export const transferPassProps = {
-  from: { code: "BDT", account: `${accounts.savings.name} (sim)`, place: `${accounts.savings.city} · ••${accounts.savings.last4}`, tone: "home", shortAccount: accounts.savings.name, shortPlace: "DAC · sim" } as PassEnd,
-  to: { code: "CAD", account: `${accounts.chequing.name} (sim)`, place: `${accounts.chequing.city} · ••${accounts.chequing.last4}`, tone: "host", shortAccount: "Lakeshore Chq.", shortPlace: "YYZ · sim" } as PassEnd,
+  from: { code: "BDT", account: accounts.savings.name, place: `${accounts.savings.city} · ••${accounts.savings.last4}`, tone: "home", shortPlace: "DAC" } as PassEnd,
+  to: { code: "CAD", account: accounts.chequing.name, place: `${accounts.chequing.city} · ••${accounts.chequing.last4}`, tone: "host", shortAccount: "Lakeshore Chq.", shortPlace: "YYZ" } as PassEnd,
   fields: [
     { label: "Send", value: `BDT ${t.sendBdt.toLocaleString("en-CA")}` },
     { label: "Receive", value: `CAD ${t.receiveCad.toLocaleString("en-CA", { minimumFractionDigits: 2 })}` },
@@ -16,7 +16,7 @@ export const transferPassProps = {
     { label: "Leg", value: t.leg },
   ] as PassField[],
   reason: "three smaller transfers cost CAD 18 more in fees than one, but cut your exposure to a further fall in the taka by two-thirds.",
-  checks: t.checks.map((c) => ({ label: c.label, rule: c.rule })),
+  checks: t.checks,
   tier: t.tier,
   expiry: t.expiresIn,
   passenger: student.name,

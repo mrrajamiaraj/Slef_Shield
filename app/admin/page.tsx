@@ -31,9 +31,9 @@ const rules = [
 ];
 
 const channels = [
-  { name: "BridgeRemit (sim)", detail: "BDT → CAD · 0.3% + BDT 0 · 2 days", ok: true },
-  { name: "Padma Bank SWIFT (sim)", detail: "BDT → CAD · BDT 1,500 flat · 3–5 days", ok: true },
-  { name: "Informal hundi", detail: "Not a lawful channel · blocked by SR-05", ok: false },
+  { name: "BridgeRemit", detail: "BDT → CAD · 0.3% + BDT 0 · 2 days", ok: true },
+  { name: "Padma Bank SWIFT", detail: "BDT → CAD · BDT 1,500 flat · 3–5 days", ok: true },
+  { name: "Informal hundi", detail: "Not a lawful channel, so it’s never suggested", ok: false },
 ];
 
 const personas = [
@@ -42,7 +42,7 @@ const personas = [
   { name: "Mai · Vietnam → Australia", detail: "PhD · stipend · post-study gap" },
 ];
 
-/** Admin console — separate dark-sidebar layout. Admins configure rules; they never see students’ documents. */
+/** Admin console: separate dark-sidebar layout. Admins configure rules; they never see students’ documents. */
 export default function AdminPage() {
   const toast = useToast();
   const [active, setActive] = useState("rules");
@@ -86,7 +86,7 @@ export default function AdminPage() {
         <ThemeToggle className="border-ink-soft bg-ink-soft text-on-primary max-md:hidden" />
         <p className="flex items-start gap-2 rounded-md bg-ink-soft px-3.5 py-3 caption text-ink-faint max-md:hidden">
           <Icon name="lock" size={14} className="mt-0.5 shrink-0" />
-          Admins cannot open students’ documents (FR-ADM-03).
+          Admins can’t open students’ documents.
         </p>
       </aside>
 
@@ -97,13 +97,13 @@ export default function AdminPage() {
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <TerminalBadge terminal={terminal("settings")} className="mb-1" />
             <h1 className="heading-2 text-ink">Country rules</h1>
-            <p className="body-sm text-ink-muted">Work-hour limits by host country and visa · versioned configuration, never hard-coded (NFR-MNT-03)</p>
+            <p className="body-sm text-ink-muted">Work-hour limits by host country and visa. Every change is kept as a new version.</p>
           </div>
           <SimulatedBadge />
           <Button size="Small" variant="Secondary" onClick={() => toast("Version history: v1 Aug 2025 · v2 Mar 2026 · v3 Oct 2026", "info")}>
             Version history
           </Button>
-          <Button size="Small" onClick={() => toast("New draft rule version created · needs a second reviewer", "info")}>
+          <Button size="Small" onClick={() => toast("New draft created. It needs a second reviewer.", "info")}>
             New rule version
           </Button>
         </div>
@@ -139,7 +139,7 @@ export default function AdminPage() {
             <div className="flex items-start gap-4">
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <h2 id="ch-h" className="title text-ink">Approved payment channels</h2>
-                <p className="caption text-ink-muted">Only these can be suggested or used (FR-PAY-04, SR-05)</p>
+                <p className="caption text-ink-muted">Only these can be suggested or used.</p>
               </div>
               <button type="button" className="inline-flex items-center gap-1 caption-strong text-primary hover:underline">
                 Manage
@@ -153,7 +153,7 @@ export default function AdminPage() {
                     <span className="body-sm-strong text-ink">{c.name}</span>
                     <span className="caption text-ink-muted">{c.detail}</span>
                   </span>
-                  <StatusPill status={c.ok ? "Safe" : "Blocked"} label={c.ok ? "Lawful · approved" : "Never suggested"} />
+                  <StatusPill status={c.ok ? "Safe" : "Blocked"} label={c.ok ? "Approved" : "Never suggested"} />
                 </li>
               ))}
             </ul>
@@ -161,8 +161,8 @@ export default function AdminPage() {
 
           <section id="sandbox" aria-labelledby="sb-h" className={cn(card, "flex scroll-mt-6 flex-col gap-3 p-5 sm:p-6")}>
             <div className="flex flex-col gap-0.5">
-              <h2 id="sb-h" className="title text-ink">Sandbox & demonstration personas</h2>
-              <p className="caption text-ink-muted">Synthetic data only (FR-ADM-02)</p>
+              <h2 id="sb-h" className="title text-ink">Sandbox and demo personas</h2>
+              <p className="caption text-ink-muted">Made-up data only.</p>
             </div>
             <ul className="flex flex-col gap-2">
               {personas.map((p) => (
@@ -189,8 +189,8 @@ export default function AdminPage() {
               ))}
             </ul>
             <div className="flex items-center gap-3 pt-1">
-              <span className="flex-1 mono text-ink-muted">Seed 42 · last reset 06:00</span>
-              <Button size="Small" variant="Danger" onClick={() => toast("Sandbox reset to seed 42", "info")}>
+              <span className="flex-1 caption text-ink-muted">Last reset at 6:00 am</span>
+              <Button size="Small" variant="Danger" onClick={() => toast("Sandbox reset.", "info")}>
                 Reset sandbox
               </Button>
             </div>
@@ -199,8 +199,8 @@ export default function AdminPage() {
 
         <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-2">
           <section id="library" aria-labelledby="lib-h" className={cn(card, "flex scroll-mt-6 flex-col gap-2 p-5 sm:p-6")}>
-            <h2 id="lib-h" className="title text-ink">Scenario library · Appendix A</h2>
-            <p className="caption text-ink-muted">Each scenario is based on a documented real event · picture v128</p>
+            <h2 id="lib-h" className="title text-ink">Scenario library</h2>
+            <p className="caption text-ink-muted">Each scenario is based on a real, documented event.</p>
             <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
               {scenarios.map((s) => (
                 <li key={s.id} className="flex items-center gap-3 border-b border-rule py-2.5">
@@ -212,7 +212,7 @@ export default function AdminPage() {
           </section>
           <section id="support" aria-labelledby="sup-h" className={cn(card, "flex scroll-mt-6 flex-col gap-2 p-5 sm:p-6")}>
             <h2 id="sup-h" className="title text-ink">Support directory</h2>
-            <p className="caption text-ink-muted">Shown in Recovery · reviewed every term</p>
+            <p className="caption text-ink-muted">Shown in Recovery and reviewed every term.</p>
             <ul className="flex flex-col">
               {recovery.contacts.map((c) => (
                 <li key={c.name} className="flex items-center gap-3 border-b border-rule py-3">

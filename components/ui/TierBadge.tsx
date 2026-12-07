@@ -4,10 +4,10 @@ import Icon, { type IconName } from "./Icon";
 export type Tier = 0 | 1 | 2 | 3;
 
 const config: Record<Tier, { bg: string; fg: string; icon: IconName; label: string }> = {
-  0: { bg: "bg-surface-alt", fg: "text-ink-muted", icon: "eye", label: "Tier 0 · Observe" },
-  1: { bg: "bg-info-tint", fg: "text-info", icon: "document", label: "Tier 1 · Advise" },
-  2: { bg: "bg-caution-tint", fg: "text-caution", icon: "shield-check", label: "Tier 2 · Act with approval" },
-  3: { bg: "bg-prohibited-tint", fg: "text-prohibited", icon: "lock", label: "Tier 3 · Prohibited" },
+  0: { bg: "bg-surface-alt", fg: "text-ink-muted", icon: "eye", label: "Observe" },
+  1: { bg: "bg-info-tint", fg: "text-info", icon: "document", label: "Advise" },
+  2: { bg: "bg-caution-tint", fg: "text-caution", icon: "shield-check", label: "Act with approval" },
+  3: { bg: "bg-prohibited-tint", fg: "text-prohibited", icon: "lock", label: "Prohibited" },
 };
 
 /** Permission tier badge: 0 Observe, 1 Advise, 2 Act with approval, 3 Prohibited. */

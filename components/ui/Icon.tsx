@@ -1,8 +1,8 @@
 import {
   Activity, ArrowDownRight, ArrowLeftRight, ArrowRight, Bell, Briefcase, Calendar, CalendarDays,
-  Check, ChevronDown, ChevronLeft, ChevronRight, Clock, CreditCard, Download, Eye, FileText, Globe,
+  Check, CircleCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, CreditCard, Download, Eye, FileText, Globe,
   GraduationCap, Heart, House, Info, Landmark, LifeBuoy, Lock, LogOut, MessageSquareMore, Moon,
-  Phone, Plane, Plus, Search, Send, Shield, ShieldCheck, SlidersHorizontal, Sparkles, SquareCheck,
+  Phone, Plane, Plus, Search, Send, Shield, ShieldCheck, SlidersHorizontal, SquareCheck,
   Sun, TrendingDown, TrendingUp, TriangleAlert, Users, X, type LucideProps,
 } from "lucide-react";
 
@@ -26,6 +26,7 @@ export const icons = {
   family: Users,
   bell: Bell,
   check: Check,
+  "check-circle": CircleCheck,
   x: X,
   search: Search,
   send: Send,
@@ -43,7 +44,6 @@ export const icons = {
   calendar: Calendar,
   heart: Heart,
   bank: Landmark,
-  sparkle: Sparkles,
   eye: Eye,
   "trend-down": TrendingDown,
   "trend-up": TrendingUp,
