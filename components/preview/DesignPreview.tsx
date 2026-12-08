@@ -107,7 +107,11 @@ export default function DesignPreview() {
       } catch {
         /* cross-origin: stay on the current page */
       }
-      if (target !== window.location.pathname + window.location.search) router.push(target);
+      if (target !== window.location.pathname + window.location.search) {
+        // router.push adds the base path itself (GitHub Pages serves the app under /<repo>).
+        const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+        router.push(base && target.startsWith(base) ? target.slice(base.length) || "/" : target);
+      }
       setSrc(null);
     }
     setPrefs((p) => ({ ...p, mode }));
