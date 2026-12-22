@@ -18,7 +18,7 @@ const tone = {
 /** Eased steps from 0.0 to the target, shown once; reduced motion jumps straight to the value. */
 let flapsShown = false;
 
-function useCountUp(target: number, enabled: boolean) {
+export function useCountUp(target: number, enabled: boolean) {
   const [value, setValue] = useState(target);
   useEffect(() => {
     if (!enabled) return;

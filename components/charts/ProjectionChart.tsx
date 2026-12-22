@@ -89,8 +89,8 @@ export default function ProjectionChart({
                 return (
                   <tr key={d.month} className={cn("border-b border-rule", d.month === shortfallMonth && "bg-critical-tint")}>
                     <th scope="row" className="py-2 pr-4 body-sm-strong text-ink">{d.month}</th>
-                    <td className="py-2 pr-4 text-right mono text-ink-soft">{cadFmt(d.base)}</td>
-                    <td className="py-2 pr-4 text-right mono text-ink-soft">{cadFmt(d.worst)}</td>
+                    <td className="py-2 pr-4 text-right body-sm tabular-nums text-ink-soft">{cadFmt(d.base)}</td>
+                    <td className="py-2 pr-4 text-right body-sm tabular-nums text-ink-soft">{cadFmt(d.worst)}</td>
                     <td className={cn("py-2 text-right caption-strong", below ? "text-critical" : "text-secure")}>
                       {below ? "Below" : "Above"}
                     </td>
@@ -118,7 +118,7 @@ export default function ProjectionChart({
                 tickFormatter={(i: number) => rows[i]?.month ?? ""}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fill: "var(--ink-muted)", fontSize: 12, fontFamily: "var(--font-board-mono)" }}
+                tick={{ fill: "var(--ink-muted)", fontSize: 12, fontFamily: "var(--font-sans)", style: { fontVariantNumeric: "tabular-nums" } }}
                 interval={0}
                 dy={8}
               />
@@ -129,7 +129,7 @@ export default function ProjectionChart({
                 tickFormatter={kFmt}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fill: "var(--ink-muted)", fontSize: 12, fontFamily: "var(--font-board-mono)" }}
+                tick={{ fill: "var(--ink-muted)", fontSize: 12, fontFamily: "var(--font-sans)", style: { fontVariantNumeric: "tabular-nums" } }}
               />
               {shortIdx >= 0 && (
                 <ReferenceArea x1={shortIdx - 0.5} x2={shortIdx + 0.5} fill="var(--critical-tint)" fillOpacity={1} stroke="none" />
@@ -165,8 +165,8 @@ export default function ProjectionChart({
                   return (
                     <div className="rounded-md border border-rule bg-surface px-3 py-2 shadow-level-2">
                       <p className="caption-strong text-ink">{d.month}</p>
-                      <p className="mono text-ink-soft">Base {cadFmt(d.base)}</p>
-                      <p className={cn("mono", d.worst < essentials ? "text-critical" : "text-ink-soft")}>Worst {cadFmt(d.worst)}</p>
+                      <p className="caption tabular-nums text-ink-soft">Base plan {cadFmt(d.base)}</p>
+                      <p className={cn("caption tabular-nums", d.worst < essentials ? "text-critical" : "text-ink-soft")}>Worst case {cadFmt(d.worst)}</p>
                     </div>
                   );
                 }}

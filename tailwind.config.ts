@@ -32,12 +32,12 @@ const boardMono = "var(--font-board-mono), ui-monospace, monospace";
 
 // Figma text styles → utilities (e.g. `heading-1`, `board-row`).
 const typeStyles: Record<string, Record<string, string>> = {
-  ".display-runway": { fontFamily: serif, fontWeight: "600", fontSize: "56px", lineHeight: "64px", letterSpacing: "-1px" },
+  ".display-runway": { fontFamily: serif, fontWeight: "600", fontSize: "56px", lineHeight: "64px", letterSpacing: "-1px", fontVariantNumeric: "tabular-nums" },
   ".heading-1": { fontFamily: serif, fontWeight: "600", fontSize: "34px", lineHeight: "42px", letterSpacing: "-0.4px" },
   ".heading-2": { fontFamily: serif, fontWeight: "600", fontSize: "26px", lineHeight: "34px", letterSpacing: "-0.2px" },
   ".heading-3": { fontFamily: serif, fontWeight: "600", fontSize: "20px", lineHeight: "28px" },
-  ".figure-l": { fontFamily: serif, fontWeight: "600", fontSize: "24px", lineHeight: "32px" },
-  ".figure-m": { fontFamily: sans, fontWeight: "600", fontSize: "16px", lineHeight: "24px" },
+  ".figure-l": { fontFamily: serif, fontWeight: "600", fontSize: "24px", lineHeight: "32px", fontVariantNumeric: "tabular-nums" },
+  ".figure-m": { fontFamily: sans, fontWeight: "600", fontSize: "16px", lineHeight: "24px", fontVariantNumeric: "tabular-nums" },
   ".title": { fontFamily: sans, fontWeight: "600", fontSize: "17px", lineHeight: "24px" },
   ".body": { fontFamily: sans, fontWeight: "400", fontSize: "16px", lineHeight: "24px" },
   ".body-sm": { fontFamily: sans, fontWeight: "400", fontSize: "14px", lineHeight: "20px" },

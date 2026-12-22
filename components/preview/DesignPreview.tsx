@@ -30,10 +30,14 @@ function currentPath() {
   return url.pathname + url.search;
 }
 
+const SESSION_KEY = "selfshield-preview-on";
+
 /**
- * Design-review bar shown at the top of every page from 768 px. "Mobile" shows the current page
- * in a phone-sized iframe, so the real mobile breakpoints apply (not a squeezed desktop layout).
- * Link straight to it with `?view=mobile`. Hide the bar with NEXT_PUBLIC_DESIGN_PREVIEW=off.
+ * Design-review bar from 768 px. "Mobile" shows the current page in a phone-sized iframe, so the
+ * real mobile breakpoints apply (not a squeezed desktop layout).
+ * The bar is for reviewers, not part of the product: it only appears when the address has
+ * `?preview`, `?view=mobile` or `?view=desktop`, and then stays on for that browser tab's session.
+ * Disable it entirely with NEXT_PUBLIC_DESIGN_PREVIEW=off.
  */
 export default function DesignPreview() {
   const router = useRouter();
@@ -43,17 +47,27 @@ export default function DesignPreview() {
     device: "iphone-15",
   });
   const [embedded, setEmbedded] = useState(false);
+  const [enabled, setEnabled] = useState(false);
   const [src, setSrc] = useState<string | null>(null);
   const [scale, setScale] = useState(1);
   const frameRef = useRef<HTMLIFrameElement>(null);
 
   const device = devices.find((d) => d.id === prefs.device) ?? devices[0];
-  const mobile = prefs.mode === "mobile" && !embedded;
+  const mobile = enabled && prefs.mode === "mobile" && !embedded;
 
   // Inside the phone iframe this component renders nothing; `?view=` in the URL wins over storage.
   useEffect(() => {
     setEmbedded(window.self !== window.top);
-    const view = new URLSearchParams(window.location.search).get("view");
+    const q = new URLSearchParams(window.location.search);
+    const view = q.get("view");
+    let on = false;
+    try {
+      if (q.has("preview") || view === "mobile" || view === "desktop") sessionStorage.setItem(SESSION_KEY, "1");
+      on = sessionStorage.getItem(SESSION_KEY) === "1";
+    } catch {
+      on = q.has("preview") || view === "mobile" || view === "desktop";
+    }
+    setEnabled(on);
     if (view === "mobile" || view === "desktop") setPrefs((p) => ({ ...p, mode: view }));
   }, [setPrefs]);
 
@@ -117,7 +131,7 @@ export default function DesignPreview() {
     setPrefs((p) => ({ ...p, mode }));
   };
 
-  if (embedded) return null;
+  if (embedded || !enabled) return null;
 
   const fw = device.w + BEZEL * 2;
   const fh = device.h + BEZEL * 2;

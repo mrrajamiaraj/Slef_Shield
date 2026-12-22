@@ -1,15 +1,15 @@
 import type { IconName } from "@/components/ui/Icon";
-import { student } from "./mock-data";
+import { awaitingApproval, student } from "./mock-data";
 import type { TerminalId } from "./terminals";
 
 export type NavEntry = { href: string; label: string; icon: IconName; terminal: TerminalId; count?: number };
 
-/** Gates A–F in order; the Assistant (G) and Settings (H) follow in the sidebar. */
+/** Sidebar destinations in order. Settings sits at the foot; the Assistant opens from the header (⌘K). */
 export const primaryNav: NavEntry[] = [
   { href: "/dashboard", label: "Dashboard", icon: "dashboard", terminal: "home" },
   { href: "/plan", label: "Plan", icon: "plan", terminal: "plan" },
   { href: "/scenarios", label: "Scenarios", icon: "scenarios", terminal: "scenarios" },
-  { href: "/actions", label: "Action centre", icon: "actions", terminal: "actions", count: 2 },
+  { href: "/actions", label: "Action centre", icon: "actions", terminal: "actions", count: awaitingApproval.length },
   { href: "/recovery", label: "Recovery", icon: "recovery", terminal: "recovery" },
   { href: "/credit", label: "Credit", icon: "credit", terminal: "credit" },
 ];
@@ -18,7 +18,7 @@ export const primaryNav: NavEntry[] = [
 export const pageMeta: Record<string, { title: string; subtitle: string }> = {
   "/dashboard": {
     title: `Good morning, ${student.firstName}`,
-    subtitle: `${student.today}. ${student.term}.`,
+    subtitle: `${student.today} · ${student.term}`,
   },
   "/plan": {
     title: "Plan",

@@ -18,6 +18,8 @@ export const student = {
   hostCountry: "Canada",
   homeCountry: "Bangladesh",
   today: "Tuesday, 1 December",
+  /** The demo's "today", for day counts. */
+  todayIso: "2026-12-01",
   term: "Week 13 of the fall term",
   permitValidTo: "25 Jul 2028",
   daysLeftUnderVisa: 608,
@@ -34,6 +36,10 @@ export const runway = {
   axis: ["Today", "Jan", "Feb", "Mar", "Apr", "May", "Jun"],
   earliestShortage: {
     date: "15 April 2027",
+    bill: "April rent",
+    billAmount: 1150,
+    short: 410,
+    condition: "If your transfer from home arrives 60 days late",
     text: "April rent (CAD 1,150) would be short by CAD 410 in the worst case. Your January tuition saving pulls cash forward, and a delayed transfer from home would land too late to refill it.",
   },
 };
@@ -68,7 +74,16 @@ export const reservePct = Math.round((accounts.reserve.balance / accounts.reserv
 
 // ─── Fixed obligations ─────────────────────────────────────────────────────
 export const rent = { amount: 1150, address: "Harbord St. flat" };
-export const tuition = { amount: 6500, due: "15 Jan", saved: 3900, term: "Winter term" };
+export const tuition = {
+  amount: 6500,
+  due: "15 Jan",
+  dueLong: "15 January",
+  dueIso: "2027-01-15",
+  saved: 3900,
+  term: "Winter term",
+  payee: "Lakeshore fee office",
+  coveredBy: "14 December",
+};
 export const essentialsPerMonth = 2150;
 export const approvalLimitCad = 1500;
 
@@ -103,6 +118,8 @@ export const paymentPlanRequest = {
     "I am writing to request that my Winter 2027 tuition of CAD 6,500, due 15 January, be split into three instalments on 15 January, 15 February and 15 March. A temporary loss of part-time income has reduced what I can pay at once; I have already saved CAD 3,900 and will pay that amount on the original due date…",
   ],
   consent: "Shares your name, student ID and this letter with the fee office only. We record your consent when you approve.",
+  /** Estimated runway gain shown on the dashboard. */
+  runwayGain: 1.1,
 };
 
 // ─── Ticker ────────────────────────────────────────────────────────────────
@@ -114,16 +131,17 @@ export const tickerItems = [
 ];
 
 // ─── Departures (next 60 days) ─────────────────────────────────────────────
-export const departures: Array<{ date: string; destination: string; amount: string; gate: string; status: DepartureStatus; statusText: string }> = [
-  { date: "1 Dec", destination: "Rent · December", amount: "CAD 1,150", gate: "CHQ", status: "Paid", statusText: "Paid" },
-  { date: "1 Dec", destination: "Phone + transit pass", amount: "CAD 201", gate: "CHQ", status: "Paid", statusText: "Paid" },
-  { date: "15 Dec", destination: "Health insurance", amount: "CAD 74", gate: "CHQ", status: "On time", statusText: "On time" },
-  { date: "1 Jan", destination: "Rent · January", amount: "CAD 1,150", gate: "CHQ", status: "On time", statusText: "On time" },
-  { date: "15 Jan", destination: "Tuition · Winter term", amount: "CAD 6,500", gate: "CHQ", status: "Boarding", statusText: "Saving 60%" },
-  { date: "15 Apr", destination: "Rent · April (worst case)", amount: "CAD 1,150", gate: "CHQ", status: "Delayed", statusText: "At risk" },
+// `worstCase` marks a payment that is only at risk in a scenario; it is not a confirmed bill in this period.
+export const departures: Array<{
+  date: string; destination: string; amount: string; amountCad: number; gate: string; status: DepartureStatus; statusText: string; worstCase?: boolean;
+}> = [
+  { date: "1 Dec", destination: "Rent · December", amount: "CAD 1,150", amountCad: 1150, gate: "CHQ", status: "Paid", statusText: "Paid" },
+  { date: "1 Dec", destination: "Phone + transit pass", amount: "CAD 201", amountCad: 201, gate: "CHQ", status: "Paid", statusText: "Paid" },
+  { date: "15 Dec", destination: "Health insurance", amount: "CAD 74", amountCad: 74, gate: "CHQ", status: "On time", statusText: "Scheduled" },
+  { date: "1 Jan", destination: "Rent · January", amount: "CAD 1,150", amountCad: 1150, gate: "CHQ", status: "On time", statusText: "Scheduled" },
+  { date: "15 Jan", destination: "Tuition · Winter term", amount: "CAD 6,500", amountCad: 6500, gate: "CHQ", status: "Boarding", statusText: "60% saved" },
+  { date: "15 Apr", destination: "Rent · April", amount: "CAD 1,150", amountCad: 1150, gate: "CHQ", status: "Delayed", statusText: "Could be short", worstCase: true },
 ];
-
-export const departuresSummary = { total: "CAD 11,036.00", covered: "72% covered today" };
 
 /** Details for the bill sheet, in the same order as `departures`. */
 export const billDetails: Array<{ payee: string; method: string; note: string; history: string }> = [
@@ -319,8 +337,8 @@ export const jobSearchFund = [
 
 // ─── Approvals & action record ─────────────────────────────────────────────
 export const awaitingApproval = [
-  { title: "Convert BDT 180,000 → CAD 2,036", meta: "Transfer 1 of 3 · expires in 23 h" },
-  { title: "Send payment-plan request to fee office", meta: "Draft ready for your edits · expires in 19 h" },
+  { title: "Convert BDT 180,000 → CAD 2,036", detail: "Transfer 1 of 3 for January tuition", expiresIn: "23 h" },
+  { title: "Send payment-plan request to fee office", detail: "Draft ready for your edits", expiresIn: "19 h" },
 ];
 
 export type ScheduledItem = { id: string; title: string; when: string; amount: string; tier: Tier };

@@ -15,6 +15,7 @@ export default function Popover({
   children,
   variant = "Ghost",
   className,
+  buttonClassName,
   panelClassName,
 }: {
   label: string;
@@ -22,6 +23,8 @@ export default function Popover({
   children: ReactNode;
   variant?: ButtonVariant;
   className?: string;
+  /** Replaces the button's variant styling, e.g. a text link on a dark panel. */
+  buttonClassName?: string;
   panelClassName?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -59,7 +62,7 @@ export default function Popover({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className={buttonClasses(variant, "Small")}
+        className={buttonClassName ?? buttonClasses(variant, "Small")}
       >
         {label}
       </button>

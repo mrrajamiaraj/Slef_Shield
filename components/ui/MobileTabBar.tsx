@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useAssistant } from "@/components/assistant/AssistantContext";
 import { cn } from "@/lib/cn";
-import { terminal, type TerminalId } from "@/lib/terminals";
+import { awaitingApproval } from "@/lib/mock-data";
+import type { TerminalId } from "@/lib/terminals";
 import Dialog from "./Dialog";
-import GateChip from "./GateChip";
 import Icon, { type IconName } from "./Icon";
 import ThemeToggle from "./ThemeToggle";
 
@@ -26,21 +26,21 @@ const moreLinks: Array<{ href: string; label: string; icon: IconName; terminal: 
 ];
 
 /**
- * Bottom tab bar below 768 px: Home, Plan, Actions, Recovery, More. Each tab carries its own
- * data-terminal; the active one gets a 3 px zone-accent top indicator and zone-deep icon and label.
- * "More" takes the colours of the page it is on.
+ * Bottom tab bar below 768 px: Home, Plan, Actions, Recovery, Ask, More. The active tab has ink text
+ * and a 3 px primary bar on top. "Ask" is the assistant's one entry point on phones, so nothing
+ * floats over the page content.
  */
 export default function MobileTabBar({ className }: { className?: string }) {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
-  const { openAssistant } = useAssistant();
+  const { open: assistantOpen, openAssistant } = useAssistant();
   const moreActive = moreLinks.some((l) => pathname.startsWith(l.href));
 
   const itemCls = (active: boolean) =>
     cn(
       "relative flex h-full flex-1 flex-col items-center justify-center gap-1 caption",
       active
-        ? "caption-strong text-zone-deep before:absolute before:inset-x-3 before:top-0 before:h-[3px] before:rounded-b-sm before:bg-zone-accent"
+        ? "caption-strong text-ink before:absolute before:inset-x-3 before:top-0 before:h-[3px] before:rounded-b-sm before:bg-primary"
         : "text-ink-muted",
     );
 
@@ -64,10 +64,15 @@ export default function MobileTabBar({ className }: { className?: string }) {
                 )}
               </span>
               {t.label}
-              {t.dot && <span className="sr-only">, 2 waiting</span>}
+              {t.dot && <span className="sr-only">, {awaitingApproval.length} waiting</span>}
             </Link>
           );
         })}
+        <button type="button" onClick={openAssistant} className={itemCls(assistantOpen)} aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
+          <Icon name="assistant" size={22} />
+          Ask
+          <span className="sr-only"> SelfShield</span>
+        </button>
         <button type="button" onClick={() => setMoreOpen(true)} className={itemCls(moreActive)} aria-haspopup="dialog">
           <Icon name="settings" size={22} />
           More
@@ -86,25 +91,10 @@ export default function MobileTabBar({ className }: { className?: string }) {
               >
                 <Icon name={l.icon} size={20} className="text-ink-muted" />
                 <span className="flex-1">{l.label}</span>
-                <GateChip gate={terminal(l.terminal).gate} variant="outline" />
+                <Icon name="chevron-right" size={16} className="text-ink-muted" />
               </Link>
             </li>
           ))}
-          <li>
-            <button
-              type="button"
-              data-terminal="assistant"
-              onClick={() => {
-                setMoreOpen(false);
-                openAssistant();
-              }}
-              className="flex h-12 w-full items-center gap-3 rounded-md px-2 text-left body-sm text-ink hover:bg-surface-alt"
-            >
-              <Icon name="assistant" size={20} className="text-ink-muted" />
-              <span className="flex-1">Assistant</span>
-              <GateChip gate={terminal("assistant").gate} variant="outline" />
-            </button>
-          </li>
         </ul>
         <div className="flex items-center justify-between border-t border-rule pt-4">
           <span className="body-sm text-ink-soft">Theme</span>
