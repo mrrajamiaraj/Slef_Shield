@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SelfShield
 
-## Getting Started
+[![CI](https://github.com/mrrajamiaraj/Slef_Shield/actions/workflows/ci.yml/badge.svg)](https://github.com/mrrajamiaraj/Slef_Shield/actions/workflows/ci.yml)
 
-First, run the development server:
+A clickable prototype of a money assistant for international students. It answers one question first: **how many months can you keep studying if something goes wrong?** Then it shows what you could do about it, and asks before anything moves.
+
+**[Open the live demo](https://mrrajamiaraj.github.io/Slef_Shield/)**
+
+![The dashboard: 4.6 months of runway on a dark airport-style board, with a warning, account balances and the first possible shortfall](docs/dashboard.png)
+
+> **This is a front-end prototype.** The student, accounts, balances and transfers are made up, there is no server, and no real money or bank is involved.
+
+## What you can try
+
+| Screen | What it shows |
+|---|---|
+| Dashboard | Months of "runway" left, the earliest shortage, and upcoming payments on a departure board |
+| Scenarios | Ten setbacks, such as a blocked transfer, a falling home currency, illness or lost work. Change how long one lasts, combine it with others, and compare responses |
+| Action centre | Suggested transfers as boarding passes, each needing your approval |
+| Recovery | A step-by-step plan after a setback |
+| Plan, Credit, Settings | Budget and work hours, credit history, limits and family sharing |
+| Assistant | A chat panel with prepared answers |
+
+It has light and dark themes, works by keyboard and swipe, and respects the reduced-motion setting.
+
+## How the scenario numbers work
+
+`lib/scenario-model.ts` does not simulate a budget. The design defines results for losing work for 4, 8 and 12 weeks; other lengths are interpolated between those points, and other setbacks shift the same curve. The figures show how the interface behaves and are not financial advice.
+
+## Run it
+
+You need Node.js 20 or newer.
 
 ```bash
+git clone https://github.com/mrrajamiaraj/Slef_Shield.git
+cd Slef_Shield
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Built with
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js 14, React 18, TypeScript, Tailwind CSS and Recharts, exported as a static site. Pushing to `main` publishes it to GitHub Pages.
 
-## Learn More
+| Folder | Contents |
+|---|---|
+| `app/` | One folder per screen |
+| `components/ui/` | Building blocks such as the split-flap board, boarding pass and status pills |
+| `components/sections/` | Larger parts of each screen |
+| `lib/mock-data.ts` | Every name and number shown |
+| `lib/scenario-model.ts` | The scenario curves |
 
-To learn more about Next.js, take a look at the following resources:
+## Author
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Designed and built by [Md. Raja Mia Raj](https://github.com/mrrajamiaraj).
